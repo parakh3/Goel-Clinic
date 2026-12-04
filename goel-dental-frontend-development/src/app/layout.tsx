@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { Inter, Manrope, Fraunces } from "next/font/google";
+import "./globals.css";
+import { FloatingCtaDock } from "@/components/ui/floating-cta-dock";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.goeldentalcare.com"),
+  title: {
+    default: "Goel Dental | Expert Dental Care with Advanced Technology in South Delhi",
+    template: "%s | Goel Dental",
+  },
+  description:
+    "World-class dental treatments, microscope endodontics, CEREC same-day crowns, robotic dental implants, Invisalign, and Philips Zoom! whitening in Malviya Nagar & Kalkaji, South Delhi. 4.8★ (719+ Google Reviews).",
+  keywords: [
+    "Goel Dental",
+    "Dentist in Malviya Nagar",
+    "Best Dentist South Delhi",
+    "Teeth Whitening Malviya Nagar",
+    "Microscopic Root Canal Delhi",
+    "CEREC Same Day Crown",
+    "Dental Implants Delhi",
+    "Dr Shikha Goel",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Goel Dental",
+    title: "Goel Dental | Expert Dental Care with Advanced Technology in South Delhi",
+    description:
+      "QCI-certified multispecialty dental clinic in Malviya Nagar & Kalkaji, South Delhi. 4.8★ (719+ Reviews).",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Goel Dental | Advanced Dentistry in South Delhi",
+    description:
+      "Microscope root canals, CEREC same-day crowns, robotic implants & Zoom! whitening in South Delhi.",
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${inter.variable} ${manrope.variable} ${fraunces.variable}`}>
+      <body>
+        {children}
+        <FloatingCtaDock />
+      </body>
+    </html>
+  );
+}

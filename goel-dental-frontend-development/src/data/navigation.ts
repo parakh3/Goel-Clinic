@@ -1,0 +1,67 @@
+import { ADVANCED_TREATMENTS, STANDARD_TREATMENTS } from "@/data/treatments";
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+  group?: string;
+}
+
+/**
+ * Single Source of Truth for ALL navigation menus (Desktop Hover Dropdowns,
+ * Mega Menus, Mobile Off-Canvas Drawer, and Footer) aligned with the Goel Dental
+ * Web Structure spreadsheet.
+ */
+export const ABOUT_NAV_ITEMS: NavLinkItem[] = [
+  { label: "About Goel Dental", href: "/about" },
+  { label: "Team of Dentists", href: "/about/team" },
+  { label: "Technology", href: "/about/technology" },
+  { label: "Sterilization", href: "/about/sterilization" },
+  { label: "Clinic Images / Tour", href: "/about/clinic-tour" },
+  { label: "Credibility", href: "/about/credibility" },
+];
+
+export const TREATMENTS_NAV_ITEMS: NavLinkItem[] = [
+  { label: "General Dentistry", href: "/treatments/general-dentistry", group: "Preventive Care" },
+  { label: "Teeth Whitening", href: "/treatments/teeth-whitening", group: "Cosmetic Dentistry" },
+  ...STANDARD_TREATMENTS.map((t) => ({
+    label: t.shortTitle,
+    href: `/treatments/${t.slug}`,
+    group: t.group,
+  })),
+];
+
+export const ADVANCED_NAV_ITEMS: NavLinkItem[] = ADVANCED_TREATMENTS.map((t) => ({
+  label: t.shortTitle,
+  href: `/advanced-dentistry/${t.slug}`,
+  group: t.group,
+}));
+
+export const TOP_LEVEL_NAV = [
+  { label: "Home", href: "/" },
+  { label: "About Goel Dental", href: "/about", key: "about" as const },
+  { label: "Treatments", href: "/treatments", key: "treatments" as const },
+  { label: "Advanced Dentistry", href: "/advanced-dentistry", key: "advanced" as const },
+  { label: "Emergency Dental Care", href: "/emergency-dental-care" },
+  { label: "International Patients", href: "/international-patients" },
+  { label: "Gallery", href: "/gallery" },
+];
+
+export const FOOTER_EXPLORE_LINKS: NavLinkItem[] = [
+  { label: "Home", href: "/" },
+  ...ABOUT_NAV_ITEMS,
+  { label: "International Patients", href: "/international-patients" },
+  { label: "2026 Fee Guide", href: "/fees" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+export const FOOTER_POPULAR_LINKS: NavLinkItem[] = [
+  { label: "General Dentistry", href: "/treatments/general-dentistry" },
+  { label: "Teeth Whitening", href: "/treatments/teeth-whitening" },
+  { label: "EMS GBT Airflow Cleaning", href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning" },
+  { label: "Microscopic Root Canal", href: "/advanced-dentistry/microscopic-root-canal" },
+  { label: "Same-Day CAD/CAM Crown", href: "/advanced-dentistry/same-day-cad-cam-crown" },
+  { label: "Dental Implants", href: "/treatments/dental-implants" },
+  { label: "Invisalign", href: "/treatments/invisalign" },
+  { label: "Emergency Dental Care", href: "/emergency-dental-care" },
+];
+

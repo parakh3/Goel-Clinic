@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
               maxWidth: "860px",
             }}
           >
-            Malviya Nagar &amp; Kalkaji, South Delhi | Microscope Endodontics, Same-Day CEREC Crowns, Robotic Implants &amp; Philips Zoom! Whitening
+            Malviya Nagar, South Delhi | Microscope Endodontics, Same-Day CEREC Crowns, Robotic Implants &amp; Philips Zoom! Whitening
           </div>
         </div>
 

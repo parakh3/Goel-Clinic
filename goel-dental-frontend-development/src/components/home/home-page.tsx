@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -12,27 +9,28 @@ import {
   Clock,
   Globe,
   HeartHandshake,
+  Mail,
   MapPin,
   Microscope,
   Phone,
   ShieldCheck,
-  Smile,
   Sparkles,
-  Stethoscope,
+  Star,
   Users,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ConcernTriage } from "@/components/ui/concern-triage";
+import { TreatmentsShowcase } from "@/components/home/treatments-showcase";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { AppointmentForm } from "@/components/forms/appointment-form";
-import { IconCard } from "@/components/ui/icon-card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { ClinicStatusBadge } from "@/components/ui/clinic-status-badge";
 import { SmileCostEstimator } from "@/components/ui/smile-cost-estimator";
 import { ReviewsGrid } from "@/components/ui/reviews-grid";
 import { VideoTestimonialsGrid } from "@/components/ui/video-testimonials-grid";
+import { InternationalBanner } from "@/components/home/international-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   BEFORE_AFTER_CASES,
@@ -40,114 +38,45 @@ import {
   DOCTORS,
 } from "@/data/clinic";
 
-const FEATURED_TREATMENTS = [
-  {
-    title: "Teeth Cleaning & EMS GBT",
-    category: "Preventive",
-    popular: true,
-    icon: HeartHandshake,
-    price: "₹1,500 – ₹4,500",
-    detail: "Ultrasonic scaling and warm-water Swiss EMS Airflow to clear plaque and tobacco/coffee stains.",
-    href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
-  },
-  {
-    title: "Teeth Whitening",
-    category: "Cosmetic",
-    popular: true,
-    icon: Sparkles,
-    price: "₹6,000 – ₹18,000",
-    detail: "Dentist-supervised Pola Office, Philips Dash & Zoom! WhiteSpeed LED whitening in 45–60 mins.",
-    href: "/treatments/teeth-whitening",
-  },
-  {
-    title: "Microscopic Root Canal",
-    category: "Restorative",
-    popular: true,
-    icon: Microscope,
-    price: "₹4,500 – ₹8,500",
-    detail: "Single-sitting & 25× microscope-assisted root canals with rotary NiTi files and 3D warm seal.",
-    href: "/advanced-dentistry/microscopic-root-canal",
-  },
-  {
-    title: "Dental Implants",
-    category: "Restorative",
-    popular: true,
-    icon: ShieldCheck,
-    price: "₹17,000 onward",
-    detail: "Free CBCT consult, Claronav robotic placement, and Adin, Osstem, Nobel Biocare & Straumann.",
-    href: "/treatments/dental-implants",
-  },
-  {
-    title: "Same-Day CAD/CAM Crowns",
-    category: "Restorative",
-    popular: true,
-    icon: Stethoscope,
-    price: "₹8,000 – ₹14,000",
-    detail: "3D optical scan and chairside CEREC ceramic/zirconia crowns delivered permanently in 1 visit.",
-    href: "/advanced-dentistry/same-day-cad-cam-crown",
-  },
-  {
-    title: "E.max Porcelain Veneers",
-    category: "Cosmetic",
-    popular: true,
-    icon: Sparkles,
-    price: "₹10,000 – ₹14,000",
-    detail: "Ultra-thin stain-proof porcelain veneers with RayFace 3D smile preview and 10-year warranty.",
-    href: "/treatments/dental-veneers",
-  },
-  {
-    title: "Invisalign & Clear Aligners",
-    category: "Cosmetic",
-    popular: false,
-    icon: Smile,
-    price: "₹80,000 onward",
-    detail: "Removable invisible aligner therapy planned with radiation-free 3D intraoral digital scanning.",
-    href: "/treatments/invisalign",
-  },
-  {
-    title: "Tooth-Coloured Fillings",
-    category: "Preventive",
-    popular: false,
-    icon: Check,
-    price: "₹800 onward",
-    detail: "Mercury-free nano-hybrid composite restorations shade-matched to blend seamlessly.",
-    href: "/treatments/tooth-coloured-fillings",
-  },
-];
-
-const FILTER_TABS = ["Popular", "All", "Cosmetic", "Restorative", "Preventive"] as const;
-
 export function HomePage() {
-  const [activeFilter, setActiveFilter] = useState<(typeof FILTER_TABS)[number]>("Popular");
-
-  const visibleTreatments = FEATURED_TREATMENTS.filter((item) => {
-    if (activeFilter === "All") return true;
-    if (activeFilter === "Popular") return item.popular;
-    return item.category === activeFilter;
-  });
-
   const dentistSchema = {
     "@context": "https://schema.org",
     "@type": "Dentist",
+    "@id": "https://www.goeldentalcare.com/#dentist",
     name: "Goel Dental",
     url: "https://www.goeldentalcare.com/",
+    image: "https://www.goeldentalcare.com/images/clinic/tour-reception.webp",
+    logo: "https://www.goeldentalcare.com/goel-dental-logo.png",
     telephone: "+919310207552",
     email: "info@goeldentalcare.com",
     priceRange: "₹₹",
+    founder: {
+      "@type": "Person",
+      name: "Dr. Shikha Goel",
+      jobTitle: "Founder & Clinical Director",
+    },
     medicalSpecialty: [
       "Endodontics",
       "Cosmetic Dentistry",
       "Implantology",
       "Orthodontics",
+      "Prosthodontics",
+      "Periodontics",
+      "Oral Surgery",
       "Pediatric Dentistry",
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "14/185, Ground Floor, Main Shivalik Road",
+      streetAddress: "14/185-186, Lower Ground Floor, Main Shivalik Road",
       addressLocality: "Malviya Nagar, New Delhi",
       postalCode: "110017",
       addressRegion: "Delhi",
       addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 28.5355,
+      longitude: 77.2116,
     },
     openingHoursSpecification: [
       {
@@ -161,22 +90,30 @@ export function HomePage() {
       "@type": "AggregateRating",
       ratingValue: "4.8",
       reviewCount: "719",
+      bestRating: "5",
     },
+    sameAs: [
+      CLINIC_INFO.social.facebook,
+      CLINIC_INFO.social.instagram,
+      CLINIC_INFO.social.youtube,
+      CLINIC_INFO.malviyaNagar.mapUrl,
+    ],
   };
 
   return (
     <>
       <SiteHeader />
       <main id="top">
-        {/* Seamless Blended Full-Bleed Hero matching UI Design System */}
+        {/* Seamless Blended Full-Bleed Hero */}
         <section className="gd-hero-shell">
           <div className="gd-hero-backdrop">
             <Image
               src="/goel-reference-hero.png"
-              alt="Happy patient smiling during dental care at Goel Dental South Delhi"
+              alt="Happy patient smiling during dental care at Goel Dental Malviya Nagar, South Delhi"
               fill
               priority
-              sizes="100vw"
+              fetchPriority="high"
+              sizes="(max-width: 1460px) 100vw, 1460px"
               className="gd-hero-bg-img"
             />
             <div className="gd-hero-gradient" aria-hidden="true" />
@@ -189,11 +126,10 @@ export function HomePage() {
                 <ClinicStatusBadge />
               </div>
 
-              <h1>
-                Expert Dental Care with Advanced Technology
-              </h1>
+              <h1>Expert Dental Care with Advanced Technology</h1>
               <p>
-                World-class dental treatments, advanced technology and a patient-centric experience – all in one trusted clinic in Malviya Nagar &amp; Kalkaji, South Delhi.
+                World-class dental treatments, advanced technology and a patient-centric experience – all in one trusted
+                clinic in Malviya Nagar, South Delhi.
               </p>
 
               <div className="gd-hero-actions">
@@ -204,6 +140,24 @@ export function HomePage() {
                   Explore Treatments
                 </Link>
               </div>
+            </div>
+          </div>
+
+          {/* Continuous Trust Credentials Ticker Strip */}
+          <div className="gd-trust-marquee" aria-label="Clinic credentials and verified patient review milestones">
+            <div className="gd-trust-marquee-track">
+              {[0, 1].map((dup) => (
+                <div className="gd-trust-marquee-group" key={dup} aria-hidden={dup === 1}>
+                  {CLINIC_INFO.trustTickerItems.map((item) => (
+                    <span key={`${dup}-${item}`} className="gd-trust-marquee-item">
+                      <span className="gd-trust-marquee-star" aria-hidden="true">
+                        ★
+                      </span>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 
@@ -249,7 +203,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Interactive Symptom / Concern Triage */}
+        {/* 11-Tab Interactive Symptom Guide */}
         <section className="section-pad gd-triage-section">
           <div className="container">
             <RevealOnScroll>
@@ -311,20 +265,26 @@ export function HomePage() {
                   Where clinical precision meets a <em>gentler touch.</em>
                 </h2>
                 <p className="lead">
-                  Founded by Dr. Shikha Goel (MDS, former Research Officer at AIIMS), Goel Dental brings MDS specialists from every branch of dentistry together in Malviya Nagar and Kalkaji.
+                  Founded by Dr. Shikha Goel (BDS, MDS Conservative Dentistry &amp; Endodontics, Reg. No. A-15208), Goel
+                  Dental brings MDS specialists from every branch of dentistry together under one roof in Malviya Nagar,
+                  South Delhi.
                 </p>
                 <p>
-                  Whether you need painless EMS GBT stain removal, a microscope-assisted single-sitting root canal, same-day CEREC porcelain crowns, or robotic-guided dental implants, every treatment starts with honest diagnosis and a written fee estimate before anything begins.
+                  Whether you need gentle Swiss EMS GBT stain removal, a microscope-assisted single-sitting root canal,
+                  same-day CEREC porcelain crowns, or 3D CBCT-guided dental implants, every visit begins with an honest
+                  diagnosis and a clear written fee plan before treatment starts.
                 </p>
                 <div className="general-points">
                   <span>
-                    <BadgeCheck size={17} /> 16+ years serving South Delhi families &amp; global visitors
+                    <BadgeCheck size={17} /> 16+ years serving Delhi, NCR &amp; international visitors with full-time
+                    Director care
                   </span>
                   <span>
-                    <BadgeCheck size={17} /> Transparent 2026 fee schedule with zero counter surprises
+                    <BadgeCheck size={17} /> In-house 3D CBCT, CEREC &amp; Erkoform lab — zero outside scan trips or
+                    multi-week lab delays
                   </span>
                   <span>
-                    <BadgeCheck size={17} /> Dedicated Class-B sterilization &amp; child-friendly suite
+                    <BadgeCheck size={17} /> QCI-certified Class-B sterilization &amp; dedicated child-friendly operatory
                   </span>
                 </div>
                 <Link href="/about" className="text-link">
@@ -335,15 +295,15 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Treatments Icon Card Grid with Category Filter Tabs */}
+        {/* 6-Tab Treatment Cards (100% Synced With Locked 2026 Fees + Mobile Horizontal Scroll) */}
         <section className="treatments-section section-pad" id="services">
           <div className="container">
             <RevealOnScroll>
               <SectionHeader
-                eyebrow="CARE FOR EVERY SMILE"
+                eyebrow="21 SPECIALIST TREATMENTS UNDER ONE ROOF"
                 title={
                   <>
-                    Find the care <em>you need.</em>
+                    Specialist Treatments. <em>Transparent 2026 Fees.</em>
                   </>
                 }
                 action={
@@ -352,35 +312,7 @@ export function HomePage() {
                   </Link>
                 }
               />
-
-              <div className="filter-pills" role="tablist" aria-label="Filter treatments by category">
-                {FILTER_TABS.map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeFilter === tab}
-                    className={`filter-pill${activeFilter === tab ? " active" : ""}`}
-                    onClick={() => setActiveFilter(tab)}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              <div className="general-service-grid">
-                {visibleTreatments.map((item, i) => (
-                  <IconCard
-                    key={item.title}
-                    href={item.href}
-                    icon={item.icon}
-                    title={item.title}
-                    price={item.price}
-                    subtitle={item.detail}
-                    index={i}
-                  />
-                ))}
-              </div>
+              <TreatmentsShowcase />
             </RevealOnScroll>
           </div>
         </section>
@@ -394,7 +326,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* The Goel Approach (Navy Contrast Section) */}
+        {/* The Goel Dental Approach (Navy Contrast Section) */}
         <section className="difference-section section-pad">
           <div className="container difference-grid">
             <RevealOnScroll>
@@ -406,7 +338,8 @@ export function HomePage() {
                   <em>Meaningful care.</em>
                 </h2>
                 <p>
-                  We bring together specialist training, 19 world-class clinical technologies, and honest guidance so every visit feels calm and transparent.
+                  We bring together experienced MDS dentists, advanced digital &amp; microscopic technology, and clear
+                  guidance so every visit feels calm and transparent.
                 </p>
                 <Link href="/about/sterilization" className="button button-light">
                   Our 7-Step Sterilization <ArrowUpRight size={16} />
@@ -418,8 +351,8 @@ export function HomePage() {
                 {[
                   {
                     icon: Microscope,
-                    title: "25× Microscopic & Robotic Precision",
-                    text: "Dental operating microscopes and Claronav EVO robotic navigation protect healthy enamel, nerves, and bone.",
+                    title: "25× Microscopic & Digital CAD/CAM Precision",
+                    text: "Dental operating microscopes, 3D CBCT imaging, and chairside CEREC CAD/CAM protect healthy enamel, nerves, and bone.",
                   },
                   {
                     icon: HeartHandshake,
@@ -429,7 +362,7 @@ export function HomePage() {
                   {
                     icon: ShieldCheck,
                     title: "QCI-Certified Hygiene & Comfort",
-                    text: "Class-B vacuum autoclaves, dedicated kids' suite, and Nitrous Oxide relaxation for nervous patients.",
+                    text: "Class-B vacuum autoclaves, gentle child-friendly care, and Nitrous Oxide relaxation for nervous patients.",
                   },
                 ].map(({ icon: Icon, title, text }, i) => (
                   <div className="benefit-item" key={title}>
@@ -456,13 +389,13 @@ export function HomePage() {
               <div className="technology-image">
                 <Image
                   src="/images/clinic/tour-digital-zone.webp"
-                  alt="CEREC CAD/CAM digital dentistry studio at Goel Dental Malviya Nagar"
+                  alt="In-house Dentsply Sirona CEREC milling unit digital OPG X-ray and 3D intraoral scanner at Goel Dental Malviya Nagar South Delhi"
                   fill
                   sizes="(max-width: 960px) 100vw, 48vw"
                 />
                 <div className="technology-image-overlay">
                   <span>
-                    <BadgeCheck size={16} /> 19 ADVANCED SYSTEMS IN-HOUSE
+                    <BadgeCheck size={16} /> ALL-IN-ONE IN-HOUSE DIGITAL SUITE
                   </span>
                 </div>
               </div>
@@ -476,24 +409,27 @@ export function HomePage() {
                   <em>More comfortable care.</em>
                 </h2>
                 <p>
-                  From 3D RayFace smile previews and no-putty intraoral scans to same-day CEREC ceramic milling and Swiss EMS GBT warm-water cleaning, our equipment makes visits faster and gentler.
+                  From 3D digital smile previews and no-putty intraoral scans to same-day CEREC E.max milling and Swiss
+                  EMS GBT warm-water cleaning, our in-house diagnostic and digital lab makes visits faster, gentler, and
+                  free of outside scan-center delays.
                 </p>
                 <ul>
                   <li>
-                    <BadgeCheck size={17} /> CEREC CAD/CAM Same-Day Ceramic &amp; Zirconia Crowns
+                    <BadgeCheck size={17} /> CEREC CAD/CAM Same-Day E.max Crowns, Inlays &amp; Veneers
                   </li>
                   <li>
-                    <BadgeCheck size={17} /> Claronav EVO Robotic Implant Guidance &amp; 3D CBCT
+                    <BadgeCheck size={17} /> In-House 3D CBCT, Digital OPG &amp; 3D-Printed Implant Guides
                   </li>
                   <li>
-                    <BadgeCheck size={17} /> Philips Zoom! LED Whitening &amp; EMS GBT Airflow
+                    <BadgeCheck size={17} /> 25× Dental Operating Microscope &amp; Rotary Endodontics
                   </li>
                   <li>
-                    <BadgeCheck size={17} /> RayFace 3D Smile Analysis &amp; 3D Printing Lab
+                    <BadgeCheck size={17} /> Swiss EMS GBT Airflow, Philips Zoom! &amp; German Erkoform 3D &amp; Sand
+                    Blasting Lab
                   </li>
                 </ul>
                 <Link href="/about/technology" className="text-link">
-                  Explore all 19 technologies <ArrowUpRight size={16} />
+                  Explore our clinic technology <ArrowUpRight size={16} />
                 </Link>
               </div>
             </RevealOnScroll>
@@ -507,15 +443,15 @@ export function HomePage() {
               <div className="welcome-photo">
                 <Image
                   src="/images/clinic/kids-checkup.webp"
-                  alt="Child smiling in Goel Dental's dedicated kids dentistry suite"
+                  alt="Gentle pediatric dental checkup for children at Goel Dental Malviya Nagar South Delhi"
                   fill
                   sizes="(max-width: 960px) 100vw, 45vw"
                 />
               </div>
               <div className="experience-card">
-                <span>DEDICATED KIDS SUITE</span>
+                <span>GENTLE KIDS DENTISTRY</span>
                 <strong>
-                  Gentle care
+                  Tear-free care
                   <br />
                   <em>for little smiles.</em>
                 </strong>
@@ -536,10 +472,13 @@ export function HomePage() {
                 A calm, welcoming space for <em>children.</em>
               </h2>
               <p className="lead">
-                Goel Dental features a separate child-friendly operatory led by Dr. Loveleen Gupta (MDS Pedodontics).
+                Pediatric care at Goel Dental is led by Dr. Parvesh Bhardwaj (MDS Pedodontics, Reg. No. A-13171) alongside
+                full-time pulp specialist Dr. Shikha Goel (MDS Endodontics) and Dr. Prince Bedi (MDS Orthodontics).
               </p>
               <p>
-                Designed to help children feel relaxed around dental instruments, many kids undergo cavity fillings, pulpectomies, and habit appliances comfortably with Nitrous Oxide laughing-gas relaxation when needed.
+                Using playful Tell-Show-Do guidance—and mild Nitrous Oxide (laughing gas) comfort care when
+                needed—children undergo fluoride and colorful glitter fillings, gentle kids root canals, and early
+                jaw-growth guidance without fear.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
                 <Link href="/treatments/kids-fillings" className="text-link">
@@ -556,11 +495,11 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Specialist Team Preview */}
+        {/* Specialist Team Preview (6 Doctors in 2 Rows) */}
         <section className="section-pad" id="team">
           <div className="container">
             <SectionHeader
-              eyebrow="SPECIALIST TEAM"
+              eyebrow="OUR SPECIALIST TEAM"
               title={
                 <>
                   Meet the MDS doctors <em>behind your smile.</em>
@@ -576,17 +515,34 @@ export function HomePage() {
               {DOCTORS.slice(0, 6).map((doctor) => (
                 <article className="team-card" key={doctor.slug}>
                   <div className="team-card-photo">
-                    <Image
-                      src={doctor.image}
-                      alt={`${doctor.name} — ${doctor.role}`}
-                      fill
-                      sizes="(max-width: 900px) 50vw, 33vw"
-                    />
+                    {doctor.image ? (
+                      <Image
+                        src={doctor.image}
+                        alt={`${doctor.name} — ${doctor.role}`}
+                        fill
+                        sizes="(max-width: 900px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div className="team-photo-placeholder" aria-label={`${doctor.name} portrait placeholder`}>
+                        <span className="team-initials">{doctor.initials}</span>
+                        <span className="team-placeholder-label">{doctor.name}</span>
+                      </div>
+                    )}
+                    <span
+                      className={`team-employment-badge${
+                        doctor.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
+                      }`}
+                    >
+                      {doctor.employmentBadge}
+                    </span>
                   </div>
                   <div className="team-card-body">
                     <h3>{doctor.name}</h3>
                     <div className="team-role">{doctor.role}</div>
-                    <div className="team-qual">{doctor.qualifications}</div>
+                    <div className="team-qual">
+                      {doctor.qualifications}
+                      {doctor.registration ? ` · ${doctor.registration}` : ""}
+                    </div>
                     <p>{doctor.bio}</p>
                     <div className="team-card-actions">
                       <a className="team-phone" href={`tel:${CLINIC_INFO.phoneRaw}`}>
@@ -631,7 +587,7 @@ export function HomePage() {
         <section className="section-pad" id="testimonials">
           <div className="container">
             <SectionHeader
-              eyebrow="4.8★ ON GOOGLE · 719+ PATIENT REVIEWS"
+              eyebrow="4.8★ ON GOOGLE • 719+ PATIENT REVIEWS"
               title={
                 <>
                   Real experiences. <em>More reasons to smile.</em>
@@ -654,76 +610,75 @@ export function HomePage() {
         {/* International Patients Banner */}
         <section className="section-pad" style={{ paddingTop: 0 }}>
           <div className="container">
-            <div className="intl-banner">
-              <div>
-                <span className="eyebrow eyebrow-light">
-                  <Globe size={14} /> YOUR SMILE HAS NO BORDERS
-                </span>
-                <h2>Travelling to India for dental implants or a smile makeover?</h2>
-                <p>
-                  Save 65–75% compared to US, UK, and Australian fees with CEREC same-day crowns, Claronav robotic implants, video pre-consults, airport transfers, and dedicated Malviya Nagar stay support.
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
-                  <Link href="/international-patients" className="button button-light">
-                    International Patients Guide <ArrowUpRight size={16} />
-                  </Link>
-                  <Link href="/fees" className="button button-accent">
-                    Compare 2026 Fees <ArrowUpRight size={16} />
-                  </Link>
-                </div>
-              </div>
-              <div className="intl-stats">
-                <div className="intl-stat-card">
-                  <strong>65–75%</strong>
-                  <span>Typical savings vs US/UK/AU</span>
-                </div>
-                <div className="intl-stat-card">
-                  <strong>1–5 Days</strong>
-                  <span>Same-day CEREC &amp; fast-track smiles</span>
-                </div>
-                <div className="intl-stat-card">
-                  <strong>QCI</strong>
-                  <span>Certified sterilization standards</span>
-                </div>
-                <div className="intl-stat-card">
-                  <strong>Free</strong>
-                  <span>Online video &amp; X-ray pre-assessment</span>
-                </div>
-              </div>
-            </div>
+            <InternationalBanner />
           </div>
         </section>
 
-        {/* Visit & Quick Booking Form */}
+        {/* Visit & Direct Clinic Scheduling */}
         <section className="section-pad" style={{ background: "#fff3e9" }} id="appointment">
-          <div className="container td-main-layout" style={{ alignItems: "center" }}>
-            <div>
+          <div className="container gd-visit-layout">
+            <div className="gd-visit-left">
               <span className="eyebrow">VISIT US IN SOUTH DELHI</span>
-              <h2 style={{ font: "700 clamp(30px, 3.6vw, 44px)/1.15 var(--heading)", margin: "12px 0 18px" }}>
-                Your best smile starts with{" "}
-                <em style={{ fontFamily: "var(--serif)", color: "var(--primary)", fontWeight: 500 }}>hello.</em>
+              <h2 className="gd-visit-h2">
+                Your best smile starts with <em>hello.</em>
               </h2>
-              <div style={{ display: "grid", gap: 16 }}>
-                <div className="gd-card">
-                  <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <MapPin size={18} color="#ed741f" /> {CLINIC_INFO.malviyaNagar.name}
-                  </h3>
-                  <p>{CLINIC_INFO.malviyaNagar.address}</p>
-                  <p style={{ fontSize: 12, marginTop: 4 }}>{CLINIC_INFO.malviyaNagar.landmark}</p>
+
+              <div className="gd-map-card">
+                <iframe
+                  title="Goel Dental Malviya Nagar Google Business Profile Map"
+                  src={CLINIC_INFO.malviyaNagar.mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="gd-map-iframe"
+                />
+              </div>
+
+              <div className="gd-card gd-location-details">
+                <h3 className="gd-location-title">
+                  <MapPin size={18} color="#ed741f" /> {CLINIC_INFO.malviyaNagar.name}
+                </h3>
+                <p className="gd-location-addr">{CLINIC_INFO.malviyaNagar.address}</p>
+                <p className="gd-location-landmark">{CLINIC_INFO.malviyaNagar.landmark}</p>
+
+                <div className="gd-location-rating">
+                  <Star size={14} fill="#f59e0b" color="#f59e0b" />
+                  <strong>Goel Dental · 4.8★ (719+ Reviews)</strong>
                 </div>
-                <div className="gd-card">
-                  <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <MapPin size={18} color="#ed741f" /> {CLINIC_INFO.kalkaji.name}
-                  </h3>
-                  <p>{CLINIC_INFO.kalkaji.address}</p>
-                </div>
-                <div className="gd-card">
-                  <h3>Hours &amp; Direct Helpline</h3>
+
+                <ul className="gd-location-bullets">
+                  {CLINIC_INFO.malviyaNagar.facilities.map((item) => (
+                    <li key={item}>
+                      <Check size={14} color="#ed741f" /> {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={CLINIC_INFO.malviyaNagar.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-outline gd-directions-btn"
+                >
+                  Get Directions <ArrowUpRight size={15} />
+                </a>
+
+                <div className="gd-timings-block">
+                  <h4>Timings &amp; Contact Details</h4>
                   <p>
-                    {CLINIC_INFO.hoursPrimary} · {CLINIC_INFO.hoursNote}
+                    <Clock size={14} /> {CLINIC_INFO.hoursPrimary} · Friday: Closed · Sunday: Open
                   </p>
-                  <p style={{ marginTop: 6, fontWeight: 700, color: "#0b2b4a" }}>
-                    Appointments: {CLINIC_INFO.phoneDisplay} · Emergency: {CLINIC_INFO.emergencyPhoneDisplay}
+                  <p>
+                    <Phone size={14} />{" "}
+                    <a href={`tel:${CLINIC_INFO.phoneRaw}`}>{CLINIC_INFO.phoneDisplay}</a>,{" "}
+                    <a href={`tel:${CLINIC_INFO.emergencyPhoneRaw}`}>{CLINIC_INFO.emergencyPhoneDisplay}</a>
+                  </p>
+                  <p className="gd-landline-note">
+                    Landline:{" "}
+                    <a href={`tel:${CLINIC_INFO.landlineRaw}`}>{CLINIC_INFO.landlineDisplay}</a> (Only for calls made
+                    in business hours)
+                  </p>
+                  <p>
+                    <Mail size={14} /> <a href={`mailto:${CLINIC_INFO.email}`}>{CLINIC_INFO.email}</a>
                   </p>
                 </div>
               </div>

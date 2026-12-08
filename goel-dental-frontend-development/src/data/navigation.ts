@@ -48,20 +48,27 @@ export const TOP_LEVEL_NAV = [
 
 export const FOOTER_EXPLORE_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
-  ...ABOUT_NAV_ITEMS,
+  { label: "About Goel Dental", href: "/about" },
+  { label: "Team of Dentists", href: "/about/team" },
+  { label: "Clinic Technology", href: "/about/technology" },
+  { label: "7-Step Sterilization", href: "/about/sterilization" },
+  { label: "Before & After Gallery", href: "/gallery" },
+  { label: "Credibility & Reviews", href: "/about/credibility" },
   { label: "International Patients", href: "/international-patients" },
   { label: "2026 Fee Guide", href: "/fees" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 export const FOOTER_POPULAR_LINKS: NavLinkItem[] = [
-  { label: "General Dentistry", href: "/treatments/general-dentistry" },
+  { label: "Teeth Cleaning & EMS GBT", href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning" },
   { label: "Teeth Whitening", href: "/treatments/teeth-whitening" },
-  { label: "EMS GBT Airflow Cleaning", href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning" },
   { label: "Microscopic Root Canal", href: "/advanced-dentistry/microscopic-root-canal" },
-  { label: "Same-Day CAD/CAM Crown", href: "/advanced-dentistry/same-day-cad-cam-crown" },
+  { label: "Same-Day CEREC Crowns", href: "/advanced-dentistry/same-day-cad-cam-crown" },
   { label: "Dental Implants", href: "/treatments/dental-implants" },
-  { label: "Invisalign", href: "/treatments/invisalign" },
+  { label: "Porcelain Veneers", href: "/treatments/dental-veneers" },
+  { label: "Invisalign & Clear Aligners", href: "/treatments/invisalign" },
+  { label: "Dental Braces", href: "/treatments/braces" },
+  { label: "Kids Dentistry", href: "/treatments/kids-fillings" },
   { label: "Emergency Dental Care", href: "/emergency-dental-care" },
 ];
 

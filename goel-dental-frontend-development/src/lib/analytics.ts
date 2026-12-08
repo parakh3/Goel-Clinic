@@ -9,15 +9,35 @@ declare global {
 
 export function trackEvent(eventName: string, params: TrackingParams = {}): void {
   if (typeof window === "undefined") return;
-  const payload = { event: eventName, ...params };
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push(payload);
+  window.dataLayer = window.dataLayer ?? [];
+  const payload = {
+    event: eventName,
+    page_path: window.location.pathname,
+    ...params,
+  };
+  window.dataLayer.push(payload);
+  window.gtag?.("event", eventName, payload);
+}
+
+export function getAttributionParams(): {
+  pagePath: string;
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+} {
+  if (typeof window === "undefined") {
+    return { pagePath: "/", utmSource: "", utmMedium: "", utmCampaign: "" };
   }
-  window.gtag?.("event", eventName, params);
+  const url = new URL(window.location.href);
+  return {
+    pagePath: window.location.pathname,
+    utmSource: url.searchParams.get("utm_source") ?? "",
+    utmMedium: url.searchParams.get("utm_medium") ?? "",
+    utmCampaign: url.searchParams.get("utm_campaign") ?? "",
+  };
 }
 
 export function generateReferenceCode(): string {
   const random = Math.floor(10000 + Math.random() * 90000);
   return `GD-${random}`;
 }
-

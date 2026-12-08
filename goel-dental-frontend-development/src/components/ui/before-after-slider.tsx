@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 interface BeforeAfterSliderProps {
   title: string;
+  href?: string;
   system: string;
   shadeOrResult: string;
   summary: string;
@@ -18,6 +21,7 @@ interface BeforeAfterSliderProps {
 
 export function BeforeAfterSlider({
   title,
+  href,
   system,
   shadeOrResult,
   summary,
@@ -69,10 +73,17 @@ export function BeforeAfterSlider({
           <span>{system}</span>
           <strong>{shadeOrResult}</strong>
         </div>
-        <h3>{title}</h3>
+        <h3>
+          {href ? (
+            <Link href={href} className="ba-title-link">
+              {title} <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
         <p>{summary}</p>
       </div>
     </article>
   );
 }
-

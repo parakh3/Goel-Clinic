@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, Sparkles, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
-import { generateReferenceCode, trackEvent } from "@/lib/analytics";
+import { getAttributionParams, trackEvent } from "@/lib/analytics";
+import { validatePhoneNumber } from "@/lib/validation";
 
 interface GatedOfferModalProps {
   onClose: () => void;
@@ -21,23 +22,80 @@ export function GatedOfferModal({
   const [mobile, setMobile] = useState("");
   const [treatment, setTreatment] = useState(defaultTreatment);
   const [consent, setConsent] = useState(false);
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [refCode, setRefCode] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const loadedAtRef = useRef<number>(0);
 
   const isWhitening = mode === "whitening";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    loadedAtRef.current = Date.now();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const code = generateReferenceCode();
-    setRefCode(code);
-    trackEvent(isWhitening ? "check_offer" : "quote_unlock", {
-      event_category: isWhitening ? "teeth_whitening" : "fee_quote",
-      reference_code: code,
-      treatment,
-    });
-    trackEvent("lead_generated", {
-      source: isWhitening ? "check_offer_modal" : "quote_unlock_modal",
-      reference_code: code,
-    });
+    setErrorMsg("");
+
+    if (name.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    const phoneCheck = validatePhoneNumber("+91", mobile);
+    if (!phoneCheck.valid) {
+      setErrorMsg(phoneCheck.error ?? "Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    if (!consent) {
+      setErrorMsg("Please accept the consent checkbox to reveal your clinic voucher.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: isWhitening ? "offer_unlock" : "fee_guide",
+          name: name.trim(),
+          mobile: phoneCheck.digits,
+          treatment,
+          website_url: websiteUrl,
+          loadedAt: loadedAtRef.current,
+          ...getAttributionParams(),
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; referenceCode?: string; error?: string };
+      if (!res.ok || !data.ok || !data.referenceCode) {
+        setErrorMsg(data.error ?? "Unable to unlock right now. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      setRefCode(data.referenceCode);
+      trackEvent(isWhitening ? "check_offer" : "quote_unlock", {
+        event_category: isWhitening ? "teeth_whitening" : "fee_quote",
+        reference_code: data.referenceCode,
+        treatment,
+      });
+      trackEvent("lead_generated", {
+        source: isWhitening ? "check_offer_modal" : "quote_unlock_modal",
+        reference_code: data.referenceCode,
+      });
+    } catch {
+      setErrorMsg("Network error. Please call +91 93102 07552.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const waMessage = encodeURIComponent(
@@ -71,7 +129,19 @@ export function GatedOfferModal({
                 ? "Enter your name and mobile number to reveal our Hygiene + Whitening combo privileges instantly."
                 : "Share your name and mobile number to unlock our full published 2026 treatment fee table and clinic offer."}
             </p>
-            <form className="gd-modal-form" onSubmit={handleSubmit}>
+            <form className="gd-modal-form" onSubmit={handleSubmit} noValidate>
+              <div className="gd-honeypot" aria-hidden="true">
+                <label htmlFor="gd-offer-website">Website</label>
+                <input
+                  id="gd-offer-website"
+                  name="website_url"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                />
+              </div>
               <label className="gd-field">
                 <span>Your full name *</span>
                 <input
@@ -88,10 +158,10 @@ export function GatedOfferModal({
                   <input
                     required
                     inputMode="tel"
-                    pattern="[0-9\s-]{10,13}"
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                     placeholder="10-digit mobile number"
+                    maxLength={13}
                   />
                 </div>
               </label>
@@ -119,10 +189,23 @@ export function GatedOfferModal({
                   I agree to be contacted by Goel Dental via WhatsApp or phone regarding my fee quote and appointment.
                 </span>
               </label>
-              <button className="button button-primary gd-modal-submit" type="submit">
-                {isWhitening ? "Check Offer & Reveal Vouchers" : "Unlock 2026 Fee Guide"}{" "}
-                <ArrowUpRight size={16} />
+              <button className="button button-primary gd-modal-submit" type="submit" disabled={submitting}>
+                {submitting ? (
+                  <>
+                    <Loader2 size={16} className="gd-spin" /> Unlocking...
+                  </>
+                ) : (
+                  <>
+                    {isWhitening ? "Check Offer & Reveal Vouchers" : "Unlock 2026 Fee Guide"}{" "}
+                    <ArrowUpRight size={16} />
+                  </>
+                )}
               </button>
+              {errorMsg && (
+                <p className="gd-form-error" role="alert">
+                  {errorMsg}
+                </p>
+              )}
             </form>
           </>
         ) : (
@@ -146,7 +229,7 @@ export function GatedOfferModal({
               </div>
             </div>
             <p className="gd-modal-note">
-              Show reference <strong>{refCode}</strong> at our Malviya Nagar or Kalkaji front desk. Written final fees are always confirmed after examination.
+              Show reference <strong>{refCode}</strong> at our Malviya Nagar front desk. Written final fees are always confirmed after examination.
             </p>
             <div className="gd-modal-actions">
               <a
@@ -159,7 +242,7 @@ export function GatedOfferModal({
                 Send Voucher on WhatsApp <ArrowUpRight size={16} />
               </a>
               <Link href="/fees" className="button button-outline" onClick={onClose}>
-                View Full 2026 Fee Guide
+                Full 2026 Fee Sheet
               </Link>
             </div>
           </div>
@@ -168,4 +251,3 @@ export function GatedOfferModal({
     </div>
   );
 }
-

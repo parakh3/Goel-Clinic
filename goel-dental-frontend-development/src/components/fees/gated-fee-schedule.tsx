@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Lock, MessageCircle, Unlock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Loader2, Lock, MessageCircle, Unlock } from "lucide-react";
 import { CLINIC_INFO, FEE_CATEGORIES } from "@/data/clinic";
-import { generateReferenceCode, trackEvent } from "@/lib/analytics";
+import { getAttributionParams, trackEvent } from "@/lib/analytics";
+import { validatePhoneNumber } from "@/lib/validation";
 
 export function GatedFeeSchedule() {
   const [unlocked, setUnlocked] = useState(false);
@@ -11,22 +12,74 @@ export function GatedFeeSchedule() {
   const [mobile, setMobile] = useState("");
   const [treatment, setTreatment] = useState("All Treatments / General Check-up");
   const [consent, setConsent] = useState(false);
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [refCode, setRefCode] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const loadedAtRef = useRef<number>(0);
 
-  const handleUnlock = (e: React.FormEvent) => {
+  useEffect(() => {
+    loadedAtRef.current = Date.now();
+  }, []);
+
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    const code = generateReferenceCode();
-    setRefCode(code);
-    setUnlocked(true);
-    trackEvent("quote_unlock", {
-      event_category: "fees",
-      treatment,
-      reference_code: code,
-    });
-    trackEvent("lead_generated", {
-      source: "fee_list_gate",
-      reference_code: code,
-    });
+    setErrorMsg("");
+
+    if (name.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    const phoneCheck = validatePhoneNumber("+91", mobile);
+    if (!phoneCheck.valid) {
+      setErrorMsg(phoneCheck.error ?? "Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    if (!consent) {
+      setErrorMsg("Please accept the consent checkbox to unlock the 2026 fee sheet.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "fee_guide",
+          name: name.trim(),
+          mobile: phoneCheck.digits,
+          treatment,
+          website_url: websiteUrl,
+          loadedAt: loadedAtRef.current,
+          ...getAttributionParams(),
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; referenceCode?: string; error?: string };
+      if (!res.ok || !data.ok || !data.referenceCode) {
+        setErrorMsg(data.error ?? "Unable to unlock fees right now. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      setRefCode(data.referenceCode);
+      setUnlocked(true);
+      trackEvent("quote_unlock", {
+        event_category: "fees",
+        treatment,
+        reference_code: data.referenceCode,
+      });
+      trackEvent("lead_generated", {
+        source: "fee_list_gate",
+        reference_code: data.referenceCode,
+      });
+    } catch {
+      setErrorMsg("Network error. Please call +91 93102 07552.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const waText = encodeURIComponent(
@@ -35,7 +88,6 @@ export function GatedFeeSchedule() {
 
   return (
     <div style={{ display: "grid", gap: 28 }}>
-      {/* Gate Form Card (visible until unlocked) */}
       {!unlocked ? (
         <div className="fee-gate-banner">
           <div style={{ maxWidth: 500 }}>
@@ -46,11 +98,24 @@ export function GatedFeeSchedule() {
               See every exact 2026 fee &amp; combo offer immediately.
             </h2>
             <p style={{ fontSize: 14, color: "#46596e" }}>
-              Treatment descriptions remain visible below for clarity. Enter your name and 10-digit mobile number to unlock all 2026 INR fee tables on screen right away plus receive your reference code.
+              Treatment descriptions remain visible below for clarity. Enter your name and 10-digit mobile number to
+              unlock all 2026 INR fee tables on screen right away plus receive your reference code.
             </p>
           </div>
 
-          <form className="gd-form-card" style={{ minWidth: "min(100%, 420px)" }} onSubmit={handleUnlock}>
+          <form className="gd-form-card" style={{ minWidth: "min(100%, 420px)" }} onSubmit={handleUnlock} noValidate>
+            <div className="gd-honeypot" aria-hidden="true">
+              <label htmlFor="gd-fee-website">Website</label>
+              <input
+                id="gd-fee-website"
+                name="website_url"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteUrl}
+                onChange={(e) => setWebsiteUrl(e.target.value)}
+              />
+            </div>
             <label className="gd-field">
               <span>Your name *</span>
               <input
@@ -67,10 +132,10 @@ export function GatedFeeSchedule() {
                 <input
                   required
                   inputMode="tel"
-                  pattern="[0-9\s-]{10,13}"
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="93102 07552"
+                  maxLength={13}
                 />
               </div>
             </label>
@@ -94,14 +159,35 @@ export function GatedFeeSchedule() {
               />
               <span>I agree to receive my 2026 fee guide and clinic location via WhatsApp or phone.</span>
             </label>
-            <button type="submit" className="button button-primary gd-modal-submit">
-              Unlock 2026 Fees Now <ArrowUpRight size={16} />
+            {errorMsg && (
+              <p className="gd-form-error" role="alert">
+                {errorMsg}
+              </p>
+            )}
+            <button type="submit" disabled={submitting} className="button button-primary gd-modal-submit">
+              {submitting ? (
+                <>
+                  <Loader2 size={16} className="gd-spin" /> Unlocking Fees...
+                </>
+              ) : (
+                <>
+                  Unlock 2026 Fees Now <ArrowUpRight size={16} />
+                </>
+              )}
             </button>
           </form>
         </div>
       ) : (
         <div className="gd-card" style={{ borderColor: "#ed741f", background: "#fff5ec" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 16,
+            }}
+          >
             <div>
               <span className="eyebrow">
                 <Unlock size={13} /> 2026 FEE GUIDE UNLOCKED · REF {refCode}
@@ -110,7 +196,8 @@ export function GatedFeeSchedule() {
                 Full 2026 fee schedule unlocked for {name}.
               </h2>
               <p>
-                Save reference <strong>{refCode}</strong> to claim ₹2,500 OFF EMS GBT + Whitening or 10% OFF Implants &amp; RCT.
+                Save reference <strong>{refCode}</strong> to claim ₹2,500 OFF EMS GBT + Whitening or 10% OFF Implants
+                &amp; RCT.
               </p>
             </div>
             <a
@@ -126,7 +213,6 @@ export function GatedFeeSchedule() {
         </div>
       )}
 
-      {/* Fee Categories (descriptions visible for SEO; exact INR numbers unlock immediately on submit) */}
       {FEE_CATEGORIES.map((category) => (
         <section key={category.id} className="gd-card" style={{ padding: 0, overflow: "hidden" }}>
           <div style={{ padding: "22px 24px", borderBottom: "1px solid var(--line)" }}>
@@ -147,9 +233,7 @@ export function GatedFeeSchedule() {
                   <tr key={row.item}>
                     <td style={{ fontWeight: 600 }}>{row.item}</td>
                     <td style={{ color: "var(--muted)" }}>{row.note}</td>
-                    <td className={!unlocked ? "fee-blurred" : undefined}>
-                      {unlocked ? row.fee : "₹XX,XXX"}
-                    </td>
+                    <td className={!unlocked ? "fee-blurred" : undefined}>{unlocked ? row.fee : "₹XX,XXX"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -157,14 +241,6 @@ export function GatedFeeSchedule() {
           </div>
         </section>
       ))}
-
-      <div className="gd-card" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <CheckCircle2 size={20} color="#ed741f" />
-        <p style={{ margin: 0 }}>
-          <strong>Transparent Written Policy:</strong> Final treatment fees are always confirmed in writing after examination &amp; X-rays—zero surprise add-ons at checkout. Credit card EMI available.
-        </p>
-      </div>
     </div>
   );
 }
-

@@ -1,0 +1,300 @@
+"use client";
+
+import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Baby,
+  Check,
+  HeartHandshake,
+  Layers,
+  Microscope,
+  ShieldCheck,
+  Smile,
+  Sparkles,
+  Stethoscope,
+} from "lucide-react";
+import { IconCard } from "@/components/ui/icon-card";
+import { trackEvent } from "@/lib/analytics";
+
+type SpecialtyTab =
+  | "Popular"
+  | "Restorative & Implants"
+  | "Cosmetic"
+  | "Orthodontics"
+  | "Preventive & Appliances"
+  | "Kids & Surgical";
+
+interface TreatmentCardData {
+  title: string;
+  price: string;
+  detail: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+const TAB_LIST: SpecialtyTab[] = [
+  "Popular",
+  "Restorative & Implants",
+  "Cosmetic",
+  "Orthodontics",
+  "Preventive & Appliances",
+  "Kids & Surgical",
+];
+
+const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
+  Popular: [
+    {
+      title: "Teeth Cleaning & EMS GBT",
+      price: "₹1,800 – ₹8,000",
+      detail:
+        "Ultrasonic scaling and warm-water Swiss EMS GBT Airflow to clear plaque, tartar, and tobacco/coffee stains gently.",
+      href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
+      icon: HeartHandshake,
+    },
+    {
+      title: "Teeth Whitening",
+      price: "₹6,000 – ₹18,000",
+      detail:
+        "Dentist-supervised Pola Office, Philips Dash, and Zoom! WhiteSpeed LED whitening in 45–60 mins.",
+      href: "/treatments/teeth-whitening",
+      icon: Sparkles,
+    },
+    {
+      title: "Microscopic Root Canal",
+      price: "₹8,500",
+      detail:
+        "Single-sitting & 25× microscope-assisted root canals with flexible rotary NiTi files and 3D warm seal.",
+      href: "/advanced-dentistry/microscopic-root-canal",
+      icon: Microscope,
+    },
+    {
+      title: "Dental Implants",
+      price: "₹17,000 onward",
+      detail:
+        "In-house 3D CBCT planning, 3D-printed surgical guides, and Osstem, Dentium, Nobel Biocare & Straumann (Lifetime fixture warranty).",
+      href: "/treatments/dental-implants",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Dental Crowns & Tooth Caps",
+      price: "₹2,500 – ₹18,000",
+      detail:
+        "Metal, PFM, lab Zirconia/3M, and chairside CEREC Emax crowns delivered in 1 visit with up to a 10-year warranty.",
+      href: "/treatments/dental-crowns",
+      icon: Stethoscope,
+    },
+    {
+      title: "Porcelain & CAD/CAM Veneers",
+      price: "₹8,000 – ₹18,000",
+      detail:
+        "Ultra-thin Emax Porcelain & CAD/CAM Composite veneers with 3D Digital Smile Preview and up to a 10-year warranty.",
+      href: "/treatments/dental-veneers",
+      icon: Sparkles,
+    },
+  ],
+  "Restorative & Implants": [
+    {
+      title: "Microscopic Root Canal",
+      price: "₹8,000",
+      detail:
+        "25× microscope-assisted 1–2 visit RCT with electronic apex locators and Post & Core reinforcement when needed.",
+      href: "/advanced-dentistry/microscopic-root-canal",
+      icon: Microscope,
+    },
+    {
+      title: "Dental Implants",
+      price: "₹17,000 onward",
+      detail:
+        "3D CBCT-guided single & multiple implants (Osstem, Dentium, Nobel, Straumann) with Lifetime fixture warranty.",
+      href: "/treatments/dental-implants",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Dental Crowns & Tooth Caps",
+      price: "₹2,500 – ₹18,000",
+      detail:
+        "Same-day CEREC Emax, 3M™, Zirconia, and PFM caps with up to a 10-year CAD/CAM warranty.",
+      href: "/treatments/dental-crowns",
+      icon: Stethoscope,
+    },
+    {
+      title: "Dental Bridges",
+      price: "₹2,500/unit onward",
+      detail:
+        "Non-surgical fixed tooth replacement (₹24,000 onwards for a 3-unit Zirconia bridge) with 5–10 year warranty options.",
+      href: "/treatments/dental-bridge",
+      icon: Layers,
+    },
+    {
+      title: "Dental Inlays & Onlays",
+      price: "₹14,000 per tooth",
+      detail:
+        "Same-day CEREC Emax partial ceramic restorations that save weakened molars without full crown grinding (7-yr warranty).",
+      href: "/treatments/inlays-and-onlays",
+      icon: Stethoscope,
+    },
+  ],
+  Cosmetic: [
+    {
+      title: "Teeth Whitening",
+      price: "₹6,000 – ₹18,000",
+      detail:
+        "Pola Office (₹6k), Philips Dash (₹8k), and Philips Zoom! LED (₹18k) with ₹2,500 off GBT + Whitening combos.",
+      href: "/treatments/teeth-whitening",
+      icon: Sparkles,
+    },
+    {
+      title: "Porcelain & CAD/CAM Veneers",
+      price: "₹8,000 – ₹18,000",
+      detail:
+        "Same-day CEREC Emax (₹14k), Lab Emax Press (₹18k), Digital Mock Up and CAD/CAM Composite (₹8k) veneers with 3D Smile Preview.",
+      href: "/treatments/dental-veneers",
+      icon: Sparkles,
+    },
+    {
+      title: "Dental Bonding",
+      price: "₹2,500 per tooth",
+      detail:
+        "Single-visit, drill-free gap closure and chipped front-tooth repair backed by a 3-year warranty.",
+      href: "/treatments/dental-bonding",
+      icon: Check,
+    },
+    {
+      title: "Invisalign® & Clear Aligners",
+      price: "₹80,000 onward",
+      detail:
+        "USA-engineered Invisalign® and Indian-made Novoalign (₹80k–₹1.3L) with 3D digital smile simulation.",
+      href: "/treatments/invisalign",
+      icon: Smile,
+    },
+  ],
+  Orthodontics: [
+    {
+      title: "Invisalign® & Clear Aligners",
+      price: "₹80,000 onward",
+      detail:
+        "Discreet removable aligners (Invisalign® & Novoalign) supervised by MDS Orthodontists with EMI options.",
+      href: "/treatments/invisalign",
+      icon: Smile,
+    },
+    {
+      title: "Dental Braces (Metal, Ceramic & Lingual)",
+      price: "₹35,000 onward",
+      detail:
+        "All-inclusive Metal (₹35k+), Ceramic (₹45k+), and Lingual (₹75k+) packages with part-payment plans.",
+      href: "/treatments/braces",
+      icon: Smile,
+    },
+    {
+      title: "Custom Teeth Retainers",
+      price: "₹2,500 per arch",
+      detail:
+        "Crystal-clear removable retainers fabricated in-house within 24 hours on our German Erkoform 3D Motion system.",
+      href: "/treatments/teeth-retainer",
+      icon: ShieldCheck,
+    },
+  ],
+  "Preventive & Appliances": [
+    {
+      title: "Teeth Cleaning & EMS GBT",
+      price: "₹1,800 – ₹8,000",
+      detail:
+        "Ultrasonic scaling and warm-water Swiss EMS GBT Airflow biofilm and stain removal.",
+      href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
+      icon: HeartHandshake,
+    },
+    {
+      title: "Tooth-Coloured Fillings",
+      price: "₹1,500 – ₹4,500",
+      detail:
+        "Mercury-free 3M™ & Dentsply nano-hybrid composite restorations shade-matched in one sitting.",
+      href: "/treatments/tooth-coloured-fillings",
+      icon: Check,
+    },
+    {
+      title: "Custom Night Guards (Bruxism)",
+      price: "₹2,500 onward",
+      detail:
+        "In-house Erkoform 3D Motion soft, dual-laminate, and hard splints to stop teeth grinding and protect crowns.",
+      href: "/treatments/night-guard",
+      icon: ShieldCheck,
+    },
+  ],
+  "Kids & Surgical": [
+    {
+      title: "Kids Fillings & Fluoride Sealants",
+      price: "Gentle Care",
+      detail:
+        "Tear-free cavity protection and tooth-colored fillings in our dedicated child-friendly suite.",
+      href: "/treatments/kids-fillings",
+      icon: Baby,
+    },
+    {
+      title: "Kids Root Canal (Pulpectomy)",
+      price: "Specialist Care",
+      detail:
+        "Gentle baby-tooth nerve therapy by Dr. Parvesh Bhardwaj (MDS Pedodontics) to preserve space for permanent teeth.",
+      href: "/treatments/kids-root-canal",
+      icon: Baby,
+    },
+    {
+      title: "Kids Orthodontics",
+      price: "Growth Guidance",
+      detail:
+        "Early jaw alignment and habit-breaking appliances by Dr. Prince Bedi (MDS Orthodontics).",
+      href: "/treatments/kids-orthodontics",
+      icon: Smile,
+    },
+    {
+      title: "Wisdom Tooth & Simple Extractions",
+      price: "In-House OPG",
+      detail:
+        "Atraumatic tooth and impacted wisdom molar removal by Dr. Saloni Gupta (MDS Oral Surgeon) with PRF healing support.",
+      href: "/treatments/wisdom-teeth-extraction",
+      icon: Layers,
+    },
+  ],
+};
+
+export function TreatmentsShowcase() {
+  const [activeTab, setActiveTab] = useState<SpecialtyTab>("Popular");
+  const visibleTreatments = TREATMENTS_BY_TAB[activeTab];
+
+  return (
+    <>
+      <div className="filter-pills" role="tablist" aria-label="Filter treatments by specialty">
+        {TAB_LIST.map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab}
+            className={`filter-pill${activeTab === tab ? " active" : ""}`}
+            onClick={() => {
+              setActiveTab(tab);
+              trackEvent("homepage_treatment_tab", { tab });
+            }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      <div className="general-service-grid gd-home-treatment-grid" aria-label={`${activeTab} treatments`}>
+        {visibleTreatments.map((item, i) => (
+          <IconCard
+            key={`${activeTab}-${item.title}`}
+            href={item.href}
+            icon={item.icon}
+            title={item.title}
+            price={item.price}
+            subtitle={item.detail}
+            index={i}
+          />
+        ))}
+      </div>
+      <p className="gd-mobile-swipe-hint">Swipe horizontally to explore treatments →</p>
+    </>
+  );
+}
+

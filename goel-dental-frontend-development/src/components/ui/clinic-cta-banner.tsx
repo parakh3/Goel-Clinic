@@ -12,7 +12,7 @@ interface ClinicCtaBannerProps {
 }
 
 export function ClinicCtaBanner({
-  eyebrow = "GOEL DENTAL · MALVIYA NAGAR & KALKAJI",
+  eyebrow = "GOEL DENTAL · MALVIYA NAGAR, SOUTH DELHI",
   heading,
   primaryCtaLabel = "Book Consultation",
   primaryCtaHref = "/contact",

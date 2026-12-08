@@ -261,12 +261,20 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
               <aside className="td-sidebar">
                 <div className="td-specialist-card">
                   <div className="td-specialist-photo">
-                    <Image
-                      src={specialist.image}
-                      alt={specialist.name}
-                      width={92}
-                      height={92}
-                    />
+                    {specialist.image ? (
+                      <Image
+                        src={specialist.image}
+                        alt={specialist.name}
+                        width={92}
+                        height={92}
+                      />
+                    ) : (
+                      <div className="team-photo-placeholder" style={{ width: 92, height: 92, borderRadius: "50%" }}>
+                        <span className="team-initials" style={{ width: 64, height: 64, fontSize: 20 }}>
+                          {specialist.initials}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <span className="eyebrow">LEAD SPECIALIST</span>
                   <h3>{specialist.name}</h3>

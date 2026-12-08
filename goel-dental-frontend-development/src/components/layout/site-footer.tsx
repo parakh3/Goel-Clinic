@@ -13,24 +13,54 @@ export function SiteFooter() {
             <Image src="/goel-dental-logo.png" alt="Goel Dental" width={150} height={48} />
           </Link>
           <p>
-            Thoughtful, advanced dental care designed around you in South Delhi. Microscope endodontics, same-day CEREC crowns, robotic implants, and transparent written fees.
+            Thoughtful, advanced dental care designed around you in South Delhi. Microscope endodontics, same-day CEREC
+            crowns, 3D CBCT-guided implants, and transparent written fees.
           </p>
-          <div className="social-links">
+          <div className="social-links" aria-label="Goel Dental social and review profiles">
             <a
-              href="https://www.facebook.com/goel.dental"
-              aria-label="Facebook"
+              href={CLINIC_INFO.social.googleReviews}
+              aria-label="Google Reviews"
+              title="Google Reviews"
               target="_blank"
               rel="noopener noreferrer"
             >
-              f
+              G★
+            </a>
+            <a
+              href={CLINIC_INFO.social.youtube}
+              aria-label="YouTube"
+              title="YouTube"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YT
+            </a>
+            <a
+              href={CLINIC_INFO.social.instagram}
+              aria-label="Instagram"
+              title="Instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              IG
             </a>
             <a
               href={CLINIC_INFO.whatsappBase}
               aria-label="WhatsApp"
+              title="WhatsApp"
               target="_blank"
               rel="noopener noreferrer"
             >
               WA
+            </a>
+            <a
+              href={CLINIC_INFO.social.facebook}
+              aria-label="Facebook"
+              title="Facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              f
             </a>
           </div>
         </div>
@@ -60,24 +90,19 @@ export function SiteFooter() {
             <strong>Malviya Nagar</strong>
             <span>{CLINIC_INFO.malviyaNagar.address}</span>
           </span>
-          <span className="footer-address">
-            <MapPin size={16} />
-            <strong>Kalkaji</strong>
-            <span>{CLINIC_INFO.kalkaji.address}</span>
-          </span>
           <span>
-            Hours: {CLINIC_INFO.hoursPrimary}
+            Hours: Saturday – Thursday: 9:30 AM – 8:00 PM
             <br />
-            {CLINIC_INFO.hoursNote}
+            Friday: Closed (Prior appointment / emergency only)
           </span>
           <a href={`tel:${CLINIC_INFO.phoneRaw}`}>
-            <Phone size={15} /> {CLINIC_INFO.phoneDisplay}
+            <Phone size={15} /> Direct: +91 9310207552
           </a>
           <a href={`tel:${CLINIC_INFO.emergencyPhoneRaw}`}>
-            <Phone size={15} /> Emergency: {CLINIC_INFO.emergencyPhoneDisplay}
+            <Phone size={15} /> Emergency: +91 8826948621
           </a>
           <a href={`tel:${CLINIC_INFO.landlineRaw}`}>
-            <Phone size={15} /> {CLINIC_INFO.landlineDisplay}
+            <Phone size={15} /> Landline: {CLINIC_INFO.landlineDisplay}
           </a>
           <a href={`mailto:${CLINIC_INFO.email}`}>
             <Mail size={15} /> {CLINIC_INFO.email}
@@ -89,9 +114,10 @@ export function SiteFooter() {
       </div>
 
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Goel Dental Care. All rights reserved.</span>
+        <span>© 2026 Goel Dental. All rights reserved.</span>
         <div className="footer-bottom-links">
-          <Link href="/about/credibility">QCI Certified · 4.8★ (719+ Reviews)</Link>
+          <Link href="/about/credibility">QCI Certified</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

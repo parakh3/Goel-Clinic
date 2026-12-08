@@ -101,7 +101,7 @@ export default function InternationalPatientsPage() {
         </section>
 
         {/* Section 2: Understand Pricing Comparison */}
-        <section className="section-pad" style={{ background: "#fff3e9" }}>
+        <section className="section-pad" id="cost-comparison" style={{ background: "#fff3e9" }}>
           <div className="container">
             <div className="section-heading">
               <div>
@@ -174,7 +174,7 @@ export default function InternationalPatientsPage() {
               <span className="eyebrow" style={{ marginBottom: 12 }}>
                 04 · QUICK CONNECT
               </span>
-              <AppointmentForm defaultConcern="Dental implants" />
+              <AppointmentForm defaultConcern="Implants" />
             </div>
           </div>
         </section>

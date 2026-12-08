@@ -1,57 +1,282 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Calendar as CalendarIcon,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Lock,
+  MessageCircle,
+  Plus,
+} from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
-import { generateReferenceCode, trackEvent } from "@/lib/analytics";
+import { getAttributionParams, trackEvent } from "@/lib/analytics";
+import { COUNTRY_CODES, validatePhoneNumber } from "@/lib/validation";
+import { InvisibleTurnstile } from "@/components/forms/invisible-turnstile";
 
-const CONCERNS = [
-  "Tooth pain / check-up",
-  "Root canal",
-  "Dental implants",
-  "Teeth whitening / cosmetic",
-  "Cleaning / EMS GBT",
-  "Invisalign / braces",
-  "Wisdom tooth / extraction",
-  "Child's dental visit",
+const QUICK_CONCERNS = [
+  "Tooth Pain",
+  "Cleaning/GBT",
+  "Implants",
+  "Veneers/Crowns",
+  "Aligners/Braces",
+  "Kids",
 ];
 
-const TIME_SLOTS = ["Any time", "Today", "Tomorrow morning", "Tomorrow evening", "This week", "Weekend"];
+const TIME_SLOTS = [
+  "09:30 AM",
+  "10:00 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "11:30 AM",
+  "12:00 PM",
+  "12:30 PM",
+  "01:00 PM",
+  "01:30 PM",
+  "02:00 PM",
+  "02:30 PM",
+  "03:00 PM",
+  "03:30 PM",
+  "04:00 PM",
+  "04:30 PM",
+  "05:00 PM",
+  "05:30 PM",
+  "06:00 PM",
+  "06:30 PM",
+  "07:00 PM",
+  "07:30 PM",
+];
+
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const FULL_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function getIstTodayParts(): { year: number; month: number; day: number } {
+  const now = new Date();
+  const ist = new Date(now.getTime() + 330 * 60 * 1000);
+  return {
+    year: ist.getUTCFullYear(),
+    month: ist.getUTCMonth(),
+    day: ist.getUTCDate(),
+  };
+}
+
+function makeDateKey(year: number, month: number, day: number): string {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function parseDateKey(key: string): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+function isFridayKey(key: string): boolean {
+  return parseDateKey(key).getUTCDay() === 5;
+}
+
+function formatReadableDate(key: string): string {
+  const date = parseDateKey(key);
+  const dayName = SHORT_DAYS[date.getUTCDay()];
+  const dayNum = date.getUTCDate();
+  const monthName = SHORT_MONTHS[date.getUTCMonth()];
+  return `${dayName}, ${dayNum} ${monthName}`;
+}
+
+function addMonths(year: number, month: number, offset: number): { year: number; month: number } {
+  const total = year * 12 + month + offset;
+  return { year: Math.floor(total / 12), month: total % 12 };
+}
+
+function getNextOpenDateKey(todayParts: { year: number; month: number; day: number }): string {
+  const start = new Date(Date.UTC(todayParts.year, todayParts.month, todayParts.day));
+  for (let i = 0; i < 14; i++) {
+    const candidate = new Date(start.getTime() + i * 86_400_000);
+    if (candidate.getUTCDay() !== 5) {
+      return makeDateKey(candidate.getUTCFullYear(), candidate.getUTCMonth(), candidate.getUTCDate());
+    }
+  }
+  return makeDateKey(todayParts.year, todayParts.month, todayParts.day);
+}
 
 interface AppointmentFormProps {
   defaultConcern?: string;
   compact?: boolean;
 }
 
-export function AppointmentForm({ defaultConcern = "Tooth pain / check-up", compact = false }: AppointmentFormProps) {
-  const [concern, setConcern] = useState(defaultConcern);
-  const [preferredTime, setPreferredTime] = useState("Any time");
-  const [clinic, setClinic] = useState("Malviya Nagar (Main Clinic)");
-  const [name, setName] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [notes, setNotes] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [refCode, setRefCode] = useState("");
+export function AppointmentForm({ defaultConcern = "", compact = false }: AppointmentFormProps) {
+  const today = useMemo(() => getIstTodayParts(), []);
+  const todayKey = useMemo(() => makeDateKey(today.year, today.month, today.day), [today]);
+  const maxMonth = useMemo(() => addMonths(today.year, today.month, 5), [today]); // Current month + 5 = 6 months visible
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [concern, setConcern] = useState<string>(defaultConcern);
+  const [selectedDate, setSelectedDate] = useState<string>(() => getNextOpenDateKey(today));
+  const [viewMonth, setViewMonth] = useState<{ year: number; month: number }>(() => ({
+    year: today.year,
+    month: today.month,
+  }));
+  const [selectedTime, setSelectedTime] = useState<string>("12:00 PM");
+  const [name, setName] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
+  const [mobile, setMobile] = useState("");
+  const [showNote, setShowNote] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [websiteUrl, setWebsiteUrl] = useState(""); // Hidden Honeypot
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [refCode, setRefCode] = useState("");
+  const loadedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    loadedAtRef.current = Date.now();
+  }, []);
+
+  const countryConfig = COUNTRY_CODES.find((c) => c.code === countryCode) ?? COUNTRY_CODES[0];
+
+  // Quick 5-day strip starting from today (showing Fri-OFF clearly)
+  const quickDates = useMemo(() => {
+    const base = new Date(Date.UTC(today.year, today.month, today.day));
+    return Array.from({ length: 5 }, (_, idx) => {
+      const d = new Date(base.getTime() + idx * 86_400_000);
+      const key = makeDateKey(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+      const dow = d.getUTCDay();
+      return {
+        key,
+        dayName: SHORT_DAYS[dow],
+        dayNum: d.getUTCDate(),
+        isFriday: dow === 5,
+      };
+    });
+  }, [today]);
+
+  // Monthly calendar cells
+  const calendarCells = useMemo(() => {
+    const firstDow = new Date(Date.UTC(viewMonth.year, viewMonth.month, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(viewMonth.year, viewMonth.month + 1, 0)).getUTCDate();
+    const cells: Array<{
+      key: string;
+      day: number;
+      isPast: boolean;
+      isFriday: boolean;
+      disabled: boolean;
+    } | null> = [];
+
+    for (let i = 0; i < firstDow; i++) {
+      cells.push(null);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = makeDateKey(viewMonth.year, viewMonth.month, d);
+      const isPast = key < todayKey;
+      const friday = isFridayKey(key);
+      cells.push({
+        key,
+        day: d,
+        isPast,
+        isFriday: friday,
+        disabled: isPast || friday,
+      });
+    }
+    return cells;
+  }, [viewMonth, todayKey]);
+
+  const canGoPrev =
+    viewMonth.year > today.year || (viewMonth.year === today.year && viewMonth.month > today.month);
+  const canGoNext =
+    viewMonth.year < maxMonth.year || (viewMonth.year === maxMonth.year && viewMonth.month < maxMonth.month);
+
+  const shiftMonth = (delta: number) => {
+    setViewMonth((prev) => addMonths(prev.year, prev.month, delta));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const code = generateReferenceCode();
-    setRefCode(code);
-    trackEvent("book_appointment_submit", {
-      concern,
-      preferred_time: preferredTime,
-      clinic,
-      reference_code: code,
-    });
-    trackEvent("lead_generated", {
-      source: "appointment_form",
-      reference_code: code,
-    });
+    setErrorMsg("");
+
+    if (name.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    const phoneValidation = validatePhoneNumber(countryCode, mobile);
+    if (!phoneValidation.valid) {
+      setErrorMsg(phoneValidation.error ?? "Please enter a valid mobile number.");
+      return;
+    }
+
+    if (Date.now() - loadedAtRef.current < 2500) {
+      setErrorMsg("Please take a moment to review your selected time and details before submitting.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          countryCode,
+          mobile: phoneValidation.digits,
+          concern: concern || "General Consultation",
+          selectedDate: formatReadableDate(selectedDate),
+          selectedTime,
+          notes: notes.slice(0, 150),
+          website_url: websiteUrl,
+          turnstileToken,
+          loadedAt: loadedAtRef.current,
+          ...getAttributionParams(),
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; referenceCode?: string; error?: string };
+
+      if (!res.ok || !data.ok || !data.referenceCode) {
+        setErrorMsg(data.error ?? "Could not confirm request. Please call +91 93102 07552.");
+        setSubmitting(false);
+        return;
+      }
+
+      setRefCode(data.referenceCode);
+      trackEvent("book_appointment_submit", {
+        concern: concern || "General Consultation",
+        preferred_date: selectedDate,
+        preferred_time: selectedTime,
+        reference_code: data.referenceCode,
+      });
+      trackEvent("lead_generated", {
+        source: "direct_clinic_scheduler",
+        reference_code: data.referenceCode,
+      });
+    } catch {
+      setErrorMsg("Network error. Please call +91 93102 07552 or message us on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (refCode) {
+    const readableDate = formatReadableDate(selectedDate);
     const waText = encodeURIComponent(
-      `Hi Goel Dental, I submitted an appointment request (${refCode}) for ${concern} at ${clinic} (${preferredTime}). Name: ${name}, Phone: +91 ${mobile}.`
+      `Hi Goel Dental, I booked an appointment (${refCode}) for ${readableDate} at ${selectedTime}${
+        concern ? ` (${concern})` : ""
+      }. Name: ${name}, Phone: ${countryCode} ${mobile}.`
     );
 
     return (
@@ -59,13 +284,15 @@ export function AppointmentForm({ defaultConcern = "Tooth pain / check-up", comp
         <span className="eyebrow">
           <CheckCircle2 size={15} /> REQUEST RECEIVED
         </span>
-        <h3>Thank you, {name}. We will call you to confirm.</h3>
+        <h3>Thank you, {name}. We will confirm shortly.</h3>
         <div className="gd-ref-box">
           <span>Reference Number</span>
           <strong>{refCode}</strong>
         </div>
         <p>
-          For <strong>{concern}</strong> at <strong>{clinic}</strong> ({preferredTime}). During clinic hours (Sat–Thu, 9:30 AM – 8:00 PM), our front desk calls back within 30 minutes.
+          Requested slot: <strong>{readableDate} · {selectedTime}</strong>
+          {concern ? ` for ${concern}` : ""} at <strong>Goel Dental, Malviya Nagar</strong>. During clinic hours
+          (Sat–Thu, 9:30 AM – 8:00 PM), our desk confirms via phone/WhatsApp within 30 minutes.
         </p>
         <div className="gd-form-success-actions">
           <a
@@ -85,7 +312,8 @@ export function AppointmentForm({ defaultConcern = "Tooth pain / check-up", comp
               setName("");
               setMobile("");
               setNotes("");
-              setConsent(false);
+              setShowNote(false);
+              loadedAtRef.current = Date.now();
             }}
           >
             Book another visit
@@ -96,102 +324,258 @@ export function AppointmentForm({ defaultConcern = "Tooth pain / check-up", comp
   }
 
   return (
-    <form className="gd-form-card" onSubmit={handleSubmit}>
+    <form className="gd-form-card gd-scheduler-card" onSubmit={handleSubmit} noValidate>
       <div className="gd-form-header">
-        <span className="eyebrow">BOOK IN UNDER A MINUTE</span>
-        <h3>Request your appointment</h3>
-        <p>No advance payment required. Written fee plan provided before treatment begins.</p>
+        <span className="eyebrow">DIRECT CLINIC SCHEDULING</span>
+        <h3>Book your visit in under 30 seconds.</h3>
+        <div className="gd-scheduler-checks">
+          <span>
+            <Check size={14} /> Written fee plan before starting
+          </span>
+          <span>
+            <Check size={14} /> Instant WhatsApp &amp; SMS confirmation
+          </span>
+        </div>
       </div>
 
+      {/* Hidden Honeypot Field for automated spam bots */}
+      <div className="gd-honeypot" aria-hidden="true">
+        <label htmlFor="gd-website-url">Website</label>
+        <input
+          id="gd-website-url"
+          name="website_url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={websiteUrl}
+          onChange={(e) => setWebsiteUrl(e.target.value)}
+        />
+      </div>
+
+      {/* 1. Optional Concern */}
       <div className="gd-field">
-        <span className="gd-label">What brings you in?</span>
+        <span className="gd-label">1. WHAT BRINGS YOU IN? (Optional 1-tap)</span>
         <div className="gd-chip-select">
-          {CONCERNS.map((item) => (
-            <button
-              type="button"
-              key={item}
-              className={`gd-select-chip${concern === item ? " active" : ""}`}
-              onClick={() => setConcern(item)}
-            >
-              {item}
-            </button>
-          ))}
+          {QUICK_CONCERNS.map((item) => {
+            const active = concern === item;
+            return (
+              <button
+                type="button"
+                key={item}
+                aria-pressed={active}
+                className={`gd-select-chip${active ? " active" : ""}`}
+                onClick={() => setConcern(active ? "" : item)}
+              >
+                {item}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {!compact && (
-        <div className="gd-form-two-col">
-          <label className="gd-field">
-            <span className="gd-label">Preferred clinic</span>
-            <select value={clinic} onChange={(e) => setClinic(e.target.value)}>
-              <option>Malviya Nagar (Main Clinic)</option>
-              <option>Kalkaji (Irene Hospital)</option>
-              <option>Video / International Consultation</option>
-            </select>
-          </label>
-          <label className="gd-field">
-            <span className="gd-label">Preferred time</span>
-            <select value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)}>
-              {TIME_SLOTS.map((slot) => (
-                <option key={slot}>{slot}</option>
-              ))}
-            </select>
-          </label>
+      {/* 2. Date Selection with Monthly Calendar (Fridays Auto-Disabled, 6 Months Window) */}
+      <div className="gd-field">
+        <div className="gd-scheduler-row-head">
+          <span className="gd-label">2. SELECT DATE (Fridays Auto-Disabled)</span>
+          <small className="gd-fri-note">Friday: Closed (Prior appointment / emergency)</small>
         </div>
-      )}
 
-      <div className="gd-form-two-col">
-        <label className="gd-field">
-          <span className="gd-label">Your name *</span>
+        {/* Quick 5-day strip */}
+        <div className="gd-quick-dates" role="group" aria-label="Quick upcoming dates">
+          {quickDates.map((d) => {
+            const active = selectedDate === d.key;
+            return (
+              <button
+                type="button"
+                key={d.key}
+                disabled={d.isFriday}
+                className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
+                onClick={() => {
+                  setSelectedDate(d.key);
+                  const parsed = parseDateKey(d.key);
+                  setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
+                }}
+              >
+                <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Monthly Calendar */}
+        {!compact && (
+          <div className="gd-calendar">
+            <div className="gd-cal-head">
+              <button
+                type="button"
+                className="gd-cal-nav"
+                onClick={() => shiftMonth(-1)}
+                disabled={!canGoPrev}
+                aria-label="Previous month"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <strong>
+                <CalendarIcon size={14} /> {FULL_MONTHS[viewMonth.month]} {viewMonth.year}
+              </strong>
+              <button
+                type="button"
+                className="gd-cal-nav"
+                onClick={() => shiftMonth(1)}
+                disabled={!canGoNext}
+                aria-label="Next month"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+            <div className="gd-cal-weekdays">
+              {WEEKDAYS.map((w) => (
+                <span key={w} className={w === "Fr" ? "fri" : undefined}>
+                  {w}
+                </span>
+              ))}
+            </div>
+            <div className="gd-cal-grid">
+              {calendarCells.map((cell, idx) =>
+                cell === null ? (
+                  <span key={`empty-${idx}`} className="gd-cal-empty" />
+                ) : (
+                  <button
+                    type="button"
+                    key={cell.key}
+                    disabled={cell.disabled}
+                    aria-pressed={selectedDate === cell.key}
+                    aria-label={
+                      cell.isFriday
+                        ? `${formatReadableDate(cell.key)} — Clinic closed on Fridays`
+                        : formatReadableDate(cell.key)
+                    }
+                    className={`gd-cal-day${selectedDate === cell.key ? " active" : ""}${
+                      cell.isFriday ? " friday" : ""
+                    }${cell.isPast ? " past" : ""}`}
+                    onClick={() => setSelectedDate(cell.key)}
+                  >
+                    {cell.day}
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 3. Horizontal Half-Hour Time Slots (09:30 AM to 07:30 PM) */}
+      <div className="gd-field">
+        <span className="gd-label">3. SELECT PREFERRED TIME</span>
+        <div className="gd-time-strip" role="radiogroup" aria-label="Preferred appointment time slots">
+          {TIME_SLOTS.map((slot) => {
+            const active = selectedTime === slot;
+            return (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={active}
+                key={slot}
+                className={`gd-time-chip${active ? " active" : ""}`}
+                onClick={() => setSelectedTime(slot)}
+              >
+                {slot}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 4. Patient Details */}
+      <div className="gd-field">
+        <span className="gd-label">4. YOUR DETAILS</span>
+        <div className="gd-form-two-col">
           <input
             required
+            aria-label="Full Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Full name"
+            placeholder="Full Name *"
+            maxLength={80}
           />
-        </label>
-        <label className="gd-field">
-          <span className="gd-label">Mobile number *</span>
-          <div className="gd-phone-wrap">
-            <span>+91</span>
+          <div className="gd-phone-intl-wrap">
+            <select
+              aria-label="Country dialing code"
+              value={countryCode}
+              onChange={(e) => setCountryCode(e.target.value)}
+            >
+              {COUNTRY_CODES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
             <input
               required
+              aria-label="Mobile number"
               inputMode="tel"
-              pattern="[0-9\s-]{10,13}"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              placeholder="10-digit number"
+              placeholder={`${countryConfig.placeholder} *`}
+              maxLength={15}
             />
           </div>
-        </label>
+        </div>
       </div>
 
-      {!compact && (
-        <label className="gd-field">
-          <span className="gd-label">Any notes or symptoms? (optional)</span>
-          <textarea
-            rows={2}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="E.g. tooth sensitivity on upper right, interested in same-day crown..."
-          />
-        </label>
+      {/* Optional 150-char Note */}
+      <div>
+        {!showNote ? (
+          <button type="button" className="gd-note-toggle" onClick={() => setShowNote(true)}>
+            <Plus size={14} /> Add optional note / symptoms
+          </button>
+        ) : (
+          <label className="gd-field">
+            <span className="gd-label-row">
+              <span>Optional note / symptoms</span>
+              <small>{notes.length}/150</small>
+            </span>
+            <textarea
+              rows={2}
+              maxLength={150}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value.slice(0, 150))}
+              placeholder="Brief note or tooth location (max 150 characters)..."
+            />
+          </label>
+        )}
+      </div>
+
+      <div className="gd-selected-summary">
+        Your Selected Time and Date:{" "}
+        <strong>
+          {formatReadableDate(selectedDate)} · {selectedTime}
+        </strong>
+      </div>
+
+      {errorMsg && (
+        <p className="gd-form-error" role="alert">
+          {errorMsg}
+        </p>
       )}
 
-      <label className="gd-consent">
-        <input
-          type="checkbox"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          required
-        />
-        <span>I agree to be contacted by Goel Dental via phone or WhatsApp to confirm this visit.</span>
-      </label>
-
-      <button type="submit" className="button button-primary gd-modal-submit">
-        Confirm Appointment Request <ArrowUpRight size={17} />
+      <button type="submit" disabled={submitting} className="button button-primary gd-modal-submit">
+        {submitting ? (
+          <>
+            <Loader2 size={16} className="gd-spin" /> Confirming...
+          </>
+        ) : (
+          <>
+            Confirm Appointment <ArrowUpRight size={17} />
+          </>
+        )}
       </button>
+
+      <InvisibleTurnstile onToken={setTurnstileToken} />
+
+      <p className="gd-protected-note">
+        <Lock size={12} /> Protected · No spam · Instant callback
+      </p>
     </form>
   );
 }
-

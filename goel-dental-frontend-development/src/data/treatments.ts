@@ -86,7 +86,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     shortTitle: "Tooth Colored Fillings",
     eyebrow: "MINIMALLY INVASIVE RESTORATION",
     summary: "Mercury-free nano-hybrid composite resin fillings shade-matched to disappear seamlessly into your natural tooth.",
-    heroImage: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Tooth-Colored-Fillings.jpg",
+    heroImage: "/images/clinic/patient-dentist.webp",
     heroAlt: "Tooth-coloured composite fillings at Goel Dental South Delhi",
     priceLabel: "₹800 – ₹2,500",
     duration: "25 – 40 Mins",
@@ -135,7 +135,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     heroAlt: "Child smiling during a gentle dental checkup at Goel Dental",
     priceLabel: "₹800 – ₹2,000",
     duration: "20 – 30 Mins",
-    specialistSlug: "dr-loveleen-gupta",
+    specialistSlug: "dr-parvesh-bhardwaj",
     overview: [
       "Baby teeth hold space for permanent adult teeth and guide jaw growth. Treating early decay gently prevents pain, infection, and early tooth loss.",
       "Our dedicated pediatric suite uses kid-friendly language, fluoride-releasing glass ionomer and tooth-coloured compomer fillings, and optional Nitrous Oxide (laughing gas) comfort so most children complete treatment calmly without fear.",
@@ -164,7 +164,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     internalLinks: [
       { label: "Kids Root Canal Treatment", description: "Pulpectomy care to save infected milk teeth", href: "/treatments/kids-root-canal" },
       { label: "Kids Orthodontics", description: "Early jaw guidance & habit-breaking appliances", href: "/treatments/kids-orthodontics" },
-      { label: "Dr. Loveleen Gupta (Pediatric Dentist)", description: "Meet our kids' dentistry specialist", href: "/about/team#dr-loveleen-gupta" },
+      { label: "Dr. Parvesh Bhardwaj (Pediatric Dentist)", description: "Meet our kids' dentistry specialist", href: "/about/team#dr-parvesh-bhardwaj" },
     ],
   },
   {
@@ -310,7 +310,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     shortTitle: "Tooth Crown",
     eyebrow: "PROSTHODONTICS & SAME-DAY CAPS",
     summary: "Custom metal-free Zirconia, 3M Lava, E.max, and same-day CEREC CAD/CAM dental crowns engineered for strength and natural aesthetics.",
-    heroImage: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Dental-Bridge-Tooth-Crown.jpg",
+    heroImage: "/images/clinic/tour-digital-zone.webp",
     heroAlt: "Metal-free Zirconia and CAD/CAM tooth crowns at Goel Dental",
     priceLabel: "₹4,500 – ₹14,000",
     duration: "1 Visit (CEREC) or 2 Visits",
@@ -708,11 +708,11 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     shortTitle: "Dental Bridge",
     eyebrow: "FIXED MISSING TOOTH REPLACEMENT",
     summary: "Strong, metal-free Zirconia and CEREC CAD/CAM dental bridges custom-shaded to replace one or more missing teeth smoothly.",
-    heroImage: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Dental-Bridge-Tooth-Crown.jpg",
+    heroImage: "/images/clinic/tour-digital-zone.webp",
     heroAlt: "Metal-free dental bridge and crown restoration at Goel Dental",
     priceLabel: "₹13,500 – ₹36,000 (3-unit)",
     duration: "1 – 2 Visits",
-    specialistSlug: "dr-lobseng-neegi",
+    specialistSlug: "dr-loveleen-gupta",
     overview: [
       "A fixed dental bridge spans the gap left by one or two missing teeth by anchoring precision ceramic crowns onto neighboring support teeth (or implants).",
       "When patients prefer a non-surgical alternative to dental implants, our CAD/CAM Zirconia and E.max bridges restore chewing efficiency, prevent adjacent teeth from tilting, and blend seamlessly.",
@@ -794,7 +794,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     heroAlt: "Custom denture and prosthodontic care at Goel Dental",
     priceLabel: "₹12,000 – ₹45,000 / arch",
     duration: "3 – 5 Visits",
-    specialistSlug: "dr-lobseng-neegi",
+    specialistSlug: "dr-loveleen-gupta",
     overview: [
       "Modern dentures are nothing like loose, bulky plates of the past. Our Prosthodontist crafts precision acrylic, flexible Valplast, Cobalt-Chrome cast partial, and Ivoclar BPS dentures tailored to your lip line and jaw movement.",
       "For patients tired of lower dentures slipping while speaking or eating, just 2 to 4 dental implants can anchor a rock-solid snap-on overdenture.",
@@ -834,7 +834,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
     heroAlt: "Child-friendly pediatric dental care at Goel Dental",
     priceLabel: "₹2,500 – ₹4,500",
     duration: "30 – 45 Mins",
-    specialistSlug: "dr-loveleen-gupta",
+    specialistSlug: "dr-parvesh-bhardwaj",
     overview: [
       "When a cavity in a milk tooth reaches the inner nerve, simply extracting it too early can cause neighboring teeth to collapse and block permanent teeth.",
       "A gentle pediatric pulpectomy cleans only the infected pulp with resorbable biocompatible paste that naturally dissolves later as the adult tooth pushes up.",
@@ -936,7 +936,7 @@ export const STANDARD_TREATMENTS: TreatmentItem[] = [
       { question: "What is the best age for my child's first orthodontic check-up?", answer: "Age 7 is ideal—not necessarily to put braces on immediately, but to guide jaw growth if an arch is narrow." },
     ],
     internalLinks: [
-      { label: "Dr. Loveleen Gupta & Dr. Prince Bedi", description: "Combined pediatric and orthodontic care", href: "/about/team" },
+      { label: "Dr. Parvesh Bhardwaj & Dr. Prince Bedi", description: "Combined pediatric and orthodontic care", href: "/about/team" },
       { label: "Invisalign & Clear Aligners", description: "Invisalign First & Teen aligner options", href: "/treatments/invisalign" },
     ],
   },
@@ -1243,7 +1243,7 @@ export const ADVANCED_TREATMENTS: TreatmentItem[] = [
     heroAlt: "3D printed dental prosthesis and surgical guides at Goel Dental",
     priceLabel: "Custom Quoted",
     duration: "Same / Next Day",
-    specialistSlug: "dr-lobseng-neegi",
+    specialistSlug: "dr-loveleen-gupta",
     overview: [
       "Medical-grade resin 3D printing allows us to translate digital CBCT and intraoral scan plans directly into physical prostheses, full-arch All-on-4 provisional bridges, occlusal splints, and 3D surgical guides within hours.",
       "Digital archiving means if a denture or splint ever breaks years later, a spare can be reprinted identically from your saved file.",

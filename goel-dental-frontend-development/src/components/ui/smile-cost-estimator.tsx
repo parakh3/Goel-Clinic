@@ -108,7 +108,7 @@ export function SmileCostEstimator() {
   const finalMax = Math.max(0, rawMax - comboDiscount);
 
   return (
-    <div className="gd-estimator">
+    <div className="gd-estimator" id="fee-estimator">
       <div className="gd-estimator-head">
         <div>
           <span className="eyebrow">
@@ -130,7 +130,7 @@ export function SmileCostEstimator() {
             className={currency === "USD" ? "active" : undefined}
             onClick={() => setCurrency("USD")}
           >
-            $ USD Est.
+            $ US$
           </button>
         </div>
       </div>

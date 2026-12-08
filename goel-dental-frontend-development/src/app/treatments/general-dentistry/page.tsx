@@ -82,8 +82,8 @@ export default function GeneralDentistryPage() {
             <div className="general-intro-visual">
               <Image
                 className="general-intro-photo-img"
-                src="https://www.goeldentalcare.com/wp-content/uploads/2019/11/img11-800x762.jpg"
-                alt="General dentistry care at Goel Dental"
+                src="/images/clinic/patient-dentist.webp"
+                alt="General dentistry care at Goel Dental Malviya Nagar"
                 width={600}
                 height={570}
               />
@@ -190,25 +190,25 @@ export default function GeneralDentistryPage() {
                   title: "Scaling and polishing",
                   text: "Gentle ultrasonic cleaning to remove plaque, tartar deposits, and surface stains.",
                   href: "/treatments/scaling-and-polishing",
-                  image: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/scsling-posting.jpg",
+                  image: "/images/clinic/scaling-polishing.webp",
                 },
                 {
                   title: "Dental Bridge & Tooth Crown",
                   text: "Protect weakened teeth or bridge missing gaps with metal-free zirconia ceramics.",
                   href: "/treatments/dental-crowns",
-                  image: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Dental-Bridge-Tooth-Crown.jpg",
+                  image: "/images/clinic/tour-digital-zone.webp",
                 },
                 {
                   title: "Root Canal Treatment",
                   text: "Painless single-sitting and microscope-assisted therapy to save infected natural teeth.",
                   href: "/treatments/root-canal",
-                  image: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Root-Canal-Treatment.jpg",
+                  image: "/images/clinic/rct-model.webp",
                 },
                 {
                   title: "Tooth Colored Fillings",
                   text: "Invisible composite restorations that halt early decay and preserve healthy enamel.",
                   href: "/treatments/tooth-coloured-fillings",
-                  image: "https://www.goeldentalcare.com/wp-content/uploads/2019/10/Tooth-Colored-Fillings.jpg",
+                  image: "/images/clinic/tour-operatories.webp",
                 },
               ].map((item, i) => (
                 <article className="general-service-card general-common-card" key={item.title}>
@@ -246,8 +246,8 @@ export default function GeneralDentistryPage() {
             </div>
             <div className="general-services-feature">
               <Image
-                src="https://images.unsplash.com/photo-1662837625421-5fd8ed6131a0?auto=format&fit=crop&fm=jpg&q=85&w=1800"
-                alt="Dentist talking with a patient in a bright modern dental clinic"
+                src="/images/clinic/tour-consultation.webp"
+                alt="Dentist talking with a patient in a bright modern dental clinic at Goel Dental"
                 width={1400}
                 height={500}
               />

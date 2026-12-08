@@ -27,7 +27,7 @@ export default function FeesPage() {
             </>
           }
           title="Published treatment fees—confirmed in writing before anything starts."
-          lead="Review all diagnostic, restorative, cosmetic, orthodontic, and implant categories at Goel Dental Malviya Nagar & Kalkaji."
+          lead="Review all diagnostic, restorative, cosmetic, orthodontic, and implant categories at Goel Dental Malviya Nagar, South Delhi."
         />
 
         <section className="section-pad">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, Phone, ShieldCheck, Star, X } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Menu, Phone, ShieldCheck, Star, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import {
   ABOUT_NAV_ITEMS,
@@ -132,6 +132,21 @@ export function SiteHeader() {
           >
             {mobileOpen ? <X /> : <Menu />}
           </button>
+        </div>
+      </div>
+
+      {/* Slim Clinic Address Ribbon matching Page 1 Header Spec */}
+      <div className="gd-address-ribbon">
+        <div className="container gd-address-ribbon-inner">
+          <a
+            href={CLINIC_INFO.malviyaNagar.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gd-address-ribbon-link"
+          >
+            <MapPin size={12} />
+            <span>{CLINIC_INFO.malviyaNagar.shortAddress}</span>
+          </a>
         </div>
       </div>
 

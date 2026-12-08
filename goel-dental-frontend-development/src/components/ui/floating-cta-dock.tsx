@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Bot,
@@ -8,16 +8,17 @@ import {
   IndianRupee,
   Mail,
   MessageCircle,
-  MoreHorizontal,
   Phone,
   ScanFace,
   Sparkles,
   Video,
   X,
+  Zap,
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 import { GatedOfferModal } from "./gated-offer-modal";
+import { VideoConsultModal } from "@/components/forms/video-consult-modal";
 
 const QUICK_PROMPTS = [
   {
@@ -40,7 +41,7 @@ const QUICK_PROMPTS = [
   },
   {
     q: "Dental implants & international visits",
-    a: "Implant consultations are free (₹0) with published pricing from ₹17,000 (Adin) to ₹55,000 (Straumann), plus Claronav robotic surgery and travel support for overseas patients.",
+    a: "Implant consultations are free (₹0) with published pricing from ₹17,000 (Adin) to ₹55,000 (Straumann), plus 3D CBCT-guided surgery and pre-travel video consults.",
     href: "/international-patients",
     cta: "International Guide",
   },
@@ -50,200 +51,47 @@ export function FloatingCtaDock() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [videoConsultOpen, setVideoConsultOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState(0);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setAssistantOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const quickWaUrl = `${CLINIC_INFO.whatsappBase}?text=${encodeURIComponent(
     "Hi Goel Dental, I have a quick question about dental treatment."
   )}`;
 
-  const onlineConsultWa = `${CLINIC_INFO.whatsappBase}?text=${encodeURIComponent(
-    "Hi Goel Dental, I would like to book a Free Online Consultation."
-  )}`;
-
   return (
     <>
-      {/* Desktop Floating CTA Dock covering all 9 Sheet CTAs cleanly */}
-      <aside className="gd-dock" aria-label="Quick clinic actions">
-        <a
-          href={`tel:${CLINIC_INFO.phoneRaw}`}
-          className="gd-dock-btn"
-          onClick={() => trackEvent("call_9310207552", { location: "desktop_dock" })}
-        >
-          <Phone size={15} /> <span>Call</span>
-        </a>
-        <a
-          href={quickWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gd-dock-btn gd-dock-wa"
-          onClick={() => trackEvent("whatsapp_us", { location: "desktop_dock" })}
-        >
-          <MessageCircle size={15} /> <span>WhatsApp</span>
-        </a>
-        <button
-          type="button"
-          className="gd-dock-btn"
-          onClick={() => {
-            setQuoteModalOpen(true);
-            trackEvent("get_price_list_click", { location: "desktop_dock" });
-          }}
-        >
-          <IndianRupee size={15} /> <span>Get Price List</span>
-        </button>
-        <button
-          type="button"
-          className="gd-dock-btn"
-          onClick={() => {
-            setAssistantOpen((v) => !v);
-            setMoreOpen(false);
-            trackEvent("try_ai_assistant", { location: "desktop_dock" });
-          }}
-        >
-          <Bot size={15} /> <span>Try AI Assistant</span>
-        </button>
-        <Link
-          href="/contact"
-          className="gd-dock-btn gd-dock-book"
-          onClick={() => trackEvent("book_appointment_click", { location: "desktop_dock" })}
-        >
-          <Calendar size={15} /> <span>Book Appointment</span>
-        </Link>
-        <button
-          type="button"
-          className="gd-dock-btn"
-          aria-expanded={moreOpen}
-          aria-label="More clinic quick actions"
-          onClick={() => {
-            setMoreOpen((v) => !v);
-            setAssistantOpen(false);
-          }}
-        >
-          <MoreHorizontal size={16} />
-        </button>
-      </aside>
+      {/* Left-Edge Sticky Floating AI Assistant Bubble */}
+      <button
+        type="button"
+        className={`gd-ai-bubble${assistantOpen ? " active" : ""}`}
+        aria-expanded={assistantOpen}
+        aria-label="Open Goel Dental AI Assistant"
+        onClick={() => {
+          setAssistantOpen((v) => !v);
+          setMoreOpen(false);
+          trackEvent("try_ai_assistant", { location: "left_floating_bubble" });
+        }}
+      >
+        <span className="gd-ai-bubble-icon">
+          <Bot size={18} />
+        </span>
+        <span className="gd-ai-bubble-text">AI Assistant</span>
+      </button>
 
-      {/* Expandable Drawer for Mail, Free Online Consultation, Smile Analysis & Quick WhatsApp Chat */}
-      {moreOpen && (
-        <section className="gd-more-drawer" role="dialog" aria-label="Additional quick actions">
-          <header className="gd-ai-header">
-            <div>
-              <Sparkles size={15} />
-              <strong>Quick Connect &amp; Tools</strong>
-            </div>
-            <button type="button" onClick={() => setMoreOpen(false)} aria-label="Close quick actions">
-              <X size={17} />
-            </button>
-          </header>
-          <div className="gd-more-list">
-            <a
-              href={`mailto:${CLINIC_INFO.email}?subject=Dental%20Enquiry%20-%20Goel%20Dental`}
-              onClick={() => {
-                trackEvent("mail_click");
-                setMoreOpen(false);
-              }}
-            >
-              <Mail size={16} />
-              <div>
-                <strong>Mail Us</strong>
-                <span>{CLINIC_INFO.email}</span>
-              </div>
-            </a>
-            <a
-              href={onlineConsultWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent("free_online_consultation");
-                setMoreOpen(false);
-              }}
-            >
-              <Video size={16} />
-              <div>
-                <strong>Free Online Consultation</strong>
-                <span>Video &amp; X-ray pre-assessment</span>
-              </div>
-            </a>
-            <Link
-              href="/advanced-dentistry/3d-smile-analysis"
-              onClick={() => {
-                trackEvent("smile_analysis_click");
-                setMoreOpen(false);
-              }}
-            >
-              <ScanFace size={16} />
-              <div>
-                <strong>3D Smile Analysis</strong>
-                <span>Preview your smile with RayFace 3D</span>
-              </div>
-            </Link>
-            <a
-              href={quickWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent("quick_whatsapp_chat");
-                setMoreOpen(false);
-              }}
-            >
-              <MessageCircle size={16} />
-              <div>
-                <strong>Quick WhatsApp Chat</strong>
-                <span>Instant desk reply · +91 93102 07552</span>
-              </div>
-            </a>
-          </div>
-        </section>
-      )}
-
-      {/* Mobile Sticky Bottom Bar covering Mobile Sheet CTAs */}
-      <nav className="gd-mobile-bar" aria-label="Mobile quick actions">
-        <a
-          href={`tel:${CLINIC_INFO.phoneRaw}`}
-          onClick={() => trackEvent("call_9310207552", { location: "mobile_bar" })}
-        >
-          <Phone size={15} /> Call
-        </a>
-        <a
-          href={quickWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="wa"
-          onClick={() => trackEvent("whatsapp_us", { location: "mobile_bar" })}
-        >
-          <MessageCircle size={15} /> WhatsApp
-        </a>
-        <button
-          type="button"
-          className="price"
-          onClick={() => {
-            setQuoteModalOpen(true);
-            trackEvent("get_price_list_click", { location: "mobile_bar" });
-          }}
-        >
-          <IndianRupee size={15} /> Price List
-        </button>
-        <Link
-          href="/contact"
-          className="book"
-          onClick={() => trackEvent("book_appointment_click", { location: "mobile_bar" })}
-        >
-          Book
-        </Link>
-        <button
-          type="button"
-          aria-label="More quick tools"
-          onClick={() => {
-            setMoreOpen((v) => !v);
-            setAssistantOpen(false);
-          }}
-        >
-          <MoreHorizontal size={16} /> More
-        </button>
-      </nav>
-
-      {/* AI Smile Assistant Drawer */}
+      {/* AI Smile Assistant Drawer (opens cleanly above left bubble) */}
       {assistantOpen && (
-        <section className="gd-ai-drawer" role="dialog" aria-label="Goel Dental Quick Smile Assistant">
+        <section className="gd-ai-drawer gd-ai-drawer-left" role="dialog" aria-label="Goel Dental Quick Smile Assistant">
           <header className="gd-ai-header">
             <div>
               <Sparkles size={15} />
@@ -282,7 +130,178 @@ export function FloatingCtaDock() {
         </section>
       )}
 
+      {/* Desktop Floating CTA Dock (AI Assistant removed; Quick Connect clearly visible) */}
+      <aside className="gd-dock" aria-label="Quick clinic actions">
+        <a
+          href={`tel:${CLINIC_INFO.phoneRaw}`}
+          className="gd-dock-btn"
+          onClick={() => trackEvent("call_9310207552", { location: "desktop_dock" })}
+        >
+          <Phone size={15} /> <span>Call</span>
+        </a>
+        <a
+          href={quickWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="gd-dock-btn gd-dock-wa"
+          onClick={() => trackEvent("whatsapp_us", { location: "desktop_dock" })}
+        >
+          <MessageCircle size={15} /> <span>WhatsApp</span>
+        </a>
+        <button
+          type="button"
+          className="gd-dock-btn"
+          onClick={() => {
+            setQuoteModalOpen(true);
+            trackEvent("get_price_list_click", { location: "desktop_dock" });
+          }}
+        >
+          <IndianRupee size={15} /> <span>Get Price List</span>
+        </button>
+        <Link
+          href="/contact"
+          className="gd-dock-btn gd-dock-book"
+          onClick={() => trackEvent("book_appointment_click", { location: "desktop_dock" })}
+        >
+          <Calendar size={15} /> <span>Book Appointment</span>
+        </Link>
+        <button
+          type="button"
+          className={`gd-dock-btn gd-dock-quick${moreOpen ? " active" : ""}`}
+          aria-expanded={moreOpen}
+          aria-label="Open Quick Connect tools"
+          onClick={() => {
+            setMoreOpen((v) => !v);
+            setAssistantOpen(false);
+          }}
+        >
+          <Zap size={15} /> <span>Quick Connect</span>
+        </button>
+      </aside>
+
+      {/* Expandable Drawer for Quick Connect & Tools */}
+      {moreOpen && (
+        <section className="gd-more-drawer" role="dialog" aria-label="Quick Connect tools">
+          <header className="gd-ai-header">
+            <div>
+              <Zap size={15} />
+              <strong>Quick Connect &amp; Tools</strong>
+            </div>
+            <button type="button" onClick={() => setMoreOpen(false)} aria-label="Close Quick Connect">
+              <X size={17} />
+            </button>
+          </header>
+          <div className="gd-more-list">
+            <a
+              href={`mailto:${CLINIC_INFO.email}?subject=Dental%20Enquiry%20-%20Goel%20Dental`}
+              onClick={() => {
+                trackEvent("mail_click");
+                setMoreOpen(false);
+              }}
+            >
+              <Mail size={16} />
+              <div>
+                <strong>Mail Us</strong>
+                <span>{CLINIC_INFO.email}</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              className="gd-more-btn-item"
+              onClick={() => {
+                trackEvent("free_online_consultation");
+                setMoreOpen(false);
+                setVideoConsultOpen(true);
+              }}
+            >
+              <Video size={16} />
+              <div>
+                <strong>Free Video Pre-Consult</strong>
+                <span>Video &amp; X-ray pre-assessment</span>
+              </div>
+            </button>
+            <Link
+              href="/advanced-dentistry/3d-smile-analysis"
+              onClick={() => {
+                trackEvent("smile_analysis_click");
+                setMoreOpen(false);
+              }}
+            >
+              <ScanFace size={16} />
+              <div>
+                <strong>3D Smile Analysis</strong>
+                <span>Preview your smile with RayFace 3D</span>
+              </div>
+            </Link>
+            <a
+              href={quickWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackEvent("quick_whatsapp_chat");
+                setMoreOpen(false);
+              }}
+            >
+              <MessageCircle size={16} />
+              <div>
+                <strong>Quick WhatsApp Chat</strong>
+                <span>Instant desk reply · +91 93102 07552</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      )}
+
+      {/* Mobile Sticky Bottom Bar with visible Quick Connect */}
+      <nav className="gd-mobile-bar" aria-label="Mobile quick actions">
+        <a
+          href={`tel:${CLINIC_INFO.phoneRaw}`}
+          onClick={() => trackEvent("call_9310207552", { location: "mobile_bar" })}
+        >
+          <Phone size={15} /> Call
+        </a>
+        <a
+          href={quickWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="wa"
+          onClick={() => trackEvent("whatsapp_us", { location: "mobile_bar" })}
+        >
+          <MessageCircle size={15} /> WhatsApp
+        </a>
+        <button
+          type="button"
+          className="price"
+          onClick={() => {
+            setQuoteModalOpen(true);
+            trackEvent("get_price_list_click", { location: "mobile_bar" });
+          }}
+        >
+          <IndianRupee size={15} /> Price
+        </button>
+        <Link
+          href="/contact"
+          className="book"
+          onClick={() => trackEvent("book_appointment_click", { location: "mobile_bar" })}
+        >
+          Book
+        </Link>
+        <button
+          type="button"
+          className="quick"
+          aria-expanded={moreOpen}
+          aria-label="Open Quick Connect"
+          onClick={() => {
+            setMoreOpen((v) => !v);
+            setAssistantOpen(false);
+          }}
+        >
+          <Zap size={15} /> Connect
+        </button>
+      </nav>
+
       {quoteModalOpen && <GatedOfferModal mode="quote" onClose={() => setQuoteModalOpen(false)} />}
+      {videoConsultOpen && <VideoConsultModal onClose={() => setVideoConsultOpen(false)} />}
     </>
   );
 }

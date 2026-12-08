@@ -11,7 +11,7 @@ import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
 export const metadata: Metadata = {
   title: "About Goel Dental | Multispecialty Clinic in South Delhi",
   description:
-    "16+ years of clinical excellence in Malviya Nagar & Kalkaji, South Delhi. Led by Dr. Shikha Goel (MDS, former AIIMS Research Officer) with 8 MDS specialists and 19 advanced dental systems.",
+    "16+ years of clinical excellence in Malviya Nagar, South Delhi. Led by Dr. Shikha Goel (MDS, former AIIMS Research Officer) with 8 MDS specialists and 19 advanced dental systems.",
   alternates: { canonical: "/about" },
 };
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
             </>
           }
           title="Thoughtful, specialist-led dentistry built around trust."
-          lead="Goel Dental is a QCI-certified multispecialty dental practice in Malviya Nagar and Kalkaji, New Delhi. Every diagnosis and procedure is performed by MDS specialists using evidence-based protocols and written upfront pricing."
+          lead="Goel Dental is a QCI-certified multispecialty dental practice in Malviya Nagar, New Delhi. Every diagnosis and procedure is performed by MDS specialists using evidence-based protocols and written upfront pricing."
           actions={
             <>
               <Link href="/about/team" className="button button-primary">

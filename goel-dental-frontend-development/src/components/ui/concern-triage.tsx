@@ -2,172 +2,259 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Calendar, Phone, Sparkles } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
+import { GatedOfferModal } from "./gated-offer-modal";
 
 interface ConcernOption {
   id: string;
   label: string;
-  urgency: string;
+  badge: string;
   isUrgent?: boolean;
   specialist: string;
-  recommendation: string;
+  headline: string;
+  description: string;
   primaryHref: string;
   primaryText: string;
+  secondaryType: "book" | "link" | "offer";
   secondaryHref?: string;
-  secondaryText?: string;
+  secondaryText: string;
 }
 
 const CONCERN_OPTIONS: ConcernOption[] = [
   {
     id: "tooth-pain",
     label: "Tooth pain",
-    urgency: "SAME-DAY ASSESSMENT ADVISED",
+    badge: "SAME-DAY ASSESSMENT • In-House Diagnostics",
     isUrgent: true,
     specialist: "Dr. Shikha Goel (MDS Endodontist)",
-    recommendation:
-      "Throbbing pain, hot/cold lingering sensitivity, or pain when biting often points to deep decay or nerve inflammation. Call first—we fit urgent pain relief in the same day whenever possible.",
-    primaryHref: "/advanced-dentistry/single-sitting-root-canal",
-    primaryText: "Explore Single-Sitting RCT",
+    headline: "Thorough Diagnosis & Fast Pain Relief Under One Roof",
+    description:
+      "Every toothache begins with a comprehensive clinical evaluation by Dr. Shikha Goel backed by in-house Sirona Digital RVG X-rays, Digital OPG, and 3D CBCT—pinpointing the exact cause immediately for quick, targeted relief.",
+    primaryHref: "#appointment",
+    primaryText: "Book an Appointment",
+    secondaryType: "link",
     secondaryHref: "/emergency-dental-care",
-    secondaryText: "Emergency Pain Protocol",
+    secondaryText: "Emergency Pain Care",
+  },
+  {
+    id: "tooth-fillings",
+    label: "Tooth fillings",
+    badge: "SINGLE-VISIT REPAIR • From ₹1,500",
+    specialist: "Dr. Shikha Goel (MDS Conservative Dentist)",
+    headline: "Invisible, Biomimetic Tooth-Colored Fillings",
+    description:
+      "Stop small-to-moderate cavities before they reach the nerve. Restored in one gentle visit using German/US 3M™ & Dentsply nano-hybrid composites (or conservative CEREC Emax Inlays for deeper molar decay).",
+    primaryHref: "/treatments/tooth-coloured-fillings",
+    primaryText: "Explore Tooth-Colored Fillings",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
+  },
+  {
+    id: "root-canal",
+    label: "Root canal treatment",
+    badge: "1–2 VISIT MICROSCOPIC RCT • From ₹4,500",
+    specialist: "Dr. Shikha Goel (MDS Endodontist)",
+    headline: "Microscope-Assisted Root Canal & Same-Day Crown",
+    description:
+      "Save an infected or deeply painful tooth comfortably using 25× Dental Microscopy, electronic apex locators, and flexible rotary NiTi instruments—with chairside CEREC Emax caps available right after.",
+    primaryHref: "/advanced-dentistry/microscopic-root-canal",
+    primaryText: "Explore Root Canal Treatment",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
   },
   {
     id: "yellow-stained",
     label: "Stained or yellow teeth",
-    urgency: "PLANNED AESTHETIC VISIT",
-    specialist: "Dr. Shikha Goel (Cosmetic Dentist)",
-    recommendation:
-      "Yellow aging or coffee discoloration responds best to Pola Office (₹6k), Philips Dash (₹8k), or Zoom! LED (₹18k). External tobacco/tar stains need Swiss EMS GBT Airflow cleaning first; chalky fluorosis spots may suit E.max veneers.",
+    badge: "SINGLE-VISIT BRIGHTENING • From ₹6,000",
+    specialist: "Dr. Shikha Goel (MDS Cosmetic Dentist)",
+    headline: "Lift Stubborn Coffee, Tobacco & Age Stains Safely",
+    description:
+      "Tea and tobacco stains clear best with warm-water Swiss EMS GBT Airflow, while deep yellowing brightens 4–10+ shades with Philips Dash & Zoom! LED Whitening.",
     primaryHref: "/treatments/teeth-whitening",
-    primaryText: "Compare Whitening & Offers",
-    secondaryHref: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
-    secondaryText: "EMS GBT Stain Removal",
+    primaryText: "Explore Teeth Whitening",
+    secondaryType: "offer",
+    secondaryText: "Check ₹2,500 Combo Offer",
   },
   {
     id: "broken-chipped",
     label: "Broken or chipped tooth",
-    urgency: "WITHIN 24–48 HOURS",
-    specialist: "Dr. Shikha Goel (Conservative Dentist)",
-    recommendation:
-      "Minor front chips can be rebuilt painlessly in 30 minutes with Dental Bonding (₹2,000–₹3,500). Larger molar fractures can be restored in one visit with a Same-Day CEREC Ceramic Crown.",
-    primaryHref: "/treatments/dental-bonding",
-    primaryText: "Explore Dental Bonding",
-    secondaryHref: "/advanced-dentistry/same-day-cad-cam-crown",
-    secondaryText: "Same-Day CEREC Crown",
+    badge: "1-DAY RESTORATION • From ₹2,500",
+    specialist: "Dr. Shikha Goel (MDS Conservative Dentist)",
+    headline: "Restore Natural Strength & Shape in One Sitting",
+    description:
+      "Minor edge chips are sculpted seamlessly with Composite Bonding (₹2,500), while larger fractures are rebuilt in 60 minutes with CEREC Emax Inlays, Veneers, or Crowns.",
+    primaryHref: "/treatments/dental-crowns",
+    primaryText: "Explore Crowns & Veneers",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
   },
   {
     id: "missing-tooth",
     label: "Missing tooth",
-    urgency: "FREE IMPLANT CONSULTATION",
-    specialist: "Dr. Jatin Kalra (Implantologist)",
-    recommendation:
-      "Book a free implant consultation with 3D CBCT planning. Choose between standalone implants (from ₹17,000), Claronav robotic placement, All-on-4 full-arch teeth, or fixed zirconia bridges.",
+    badge: "3D CBCT-GUIDED • Implants ₹17,000+",
+    specialist: "Dr. Shikha Goel (MDS Implantologist)",
+    headline: "Fixed, Natural-Feeling Tooth Replacement Under One Roof",
+    description:
+      "Replace missing teeth permanently with 3D CBCT-guided Osstem & Straumann Implants (Lifetime fixture warranty) or non-surgical Zirconia Bridges (₹24,000 / 3 units).",
     primaryHref: "/treatments/dental-implants",
     primaryText: "Explore Dental Implants",
-    secondaryHref: "/advanced-dentistry/robotic-dentistry",
-    secondaryText: "Robotic Implant Surgery",
+    secondaryType: "link",
+    secondaryHref: "/treatments/dental-bridge",
+    secondaryText: "Compare Bridges",
   },
   {
     id: "crooked-gaps",
     label: "Crooked or gapped teeth",
-    urgency: "3D SMILE PREVIEW AVAILABLE",
+    badge: "FREE 3D SMILE PREVIEW • From ₹35,000",
     specialist: "Dr. Prince Bedi (MDS Orthodontist)",
-    recommendation:
-      "Close front gaps or straighten crowding with Invisalign clear aligners (with instant 3D scan preview), ceramic braces, or fast aesthetic E.max veneers depending on your timeline.",
+    headline: "Discreet Aligners or Braces Planned in 3D",
+    description:
+      "Preview your future smile before starting with Invisalign® & Novoalign Clear Aligners (₹80,000+), or choose all-inclusive Metal (₹35k+) and Ceramic Braces (₹45k+).",
     primaryHref: "/treatments/invisalign",
     primaryText: "Explore Invisalign & Aligners",
-    secondaryHref: "/treatments/dental-veneers",
-    secondaryText: "Compare E.max Veneers",
+    secondaryType: "link",
+    secondaryHref: "/treatments/braces",
+    secondaryText: "Compare Braces",
+  },
+  {
+    id: "teeth-grinding",
+    label: "Teeth grinding / Jaw pain",
+    badge: "IN-HOUSE 24-HR DELIVERY • Custom Thickness",
+    specialist: "Dr. Shikha Goel (MDS Restorative Dentist)",
+    headline: "Protect Enamel & Crowns with In-House Night Guards",
+    description:
+      "Stop morning headaches, jaw tension, and enamel wear with custom-calibrated Soft, Dual-Laminate, or Hard splints fabricated in-house on our German Erkoform 3D Motion machine.",
+    primaryHref: "/treatments/night-guard",
+    primaryText: "Explore Custom Night Guard",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
   },
   {
     id: "bleeding-gums",
     label: "Bleeding gums",
-    urgency: "HYGIENE & PERIODONTAL CARE",
-    specialist: "Dr. Ambika Sharma (Periodontist)",
-    recommendation:
-      "Bleeding while brushing or persistent bad breath indicates plaque biofilm and tartar below the gumline. Swiss EMS GBT Airflow cleaning removes stubborn biofilm gently without cold sensitivity.",
+    badge: "GENTLE BIOFILM CARE • 1 Visit (45 Mins)",
+    specialist: "Dr. Ambika Sharma (MDS Periodontist)",
+    headline: "Painless Ultrasonic & Swiss EMS GBT Gum Therapy",
+    description:
+      "Bleeding while brushing or persistent bad breath is an early sign of gum inflammation. Warm-water EMS Airflow clears plaque gently without harsh scraping.",
     primaryHref: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
     primaryText: "Explore EMS GBT Cleaning",
-    secondaryHref: "/treatments/scaling-and-polishing",
-    secondaryText: "Ultrasonic Scaling",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
   },
   {
     id: "wisdom-tooth",
     label: "Wisdom tooth pain",
-    urgency: "PROMPT SURGICAL REVIEW",
-    specialist: "Dr. Saloni Gupta (Oral Surgeon)",
-    recommendation:
-      "Swollen gum flaps around a back molar or jaw stiffness need an on-site OPG X-ray to check impaction angle and nerve distance before painless surgical extraction.",
+    badge: "IN-HOUSE OPG X-RAY • Same-Day Care",
+    specialist: "Dr. Saloni Gupta (MDS Oral Surgeon)",
+    headline: "Comfortable, Atraumatic Wisdom Tooth Removal",
+    description:
+      "Jaw swelling or pain at the back of your mouth often points to an impacted wisdom tooth. Diagnosed immediately with our in-house Digital OPG and removed gently with PRF healing support.",
     primaryHref: "/treatments/wisdom-teeth-extraction",
-    primaryText: "Wisdom Tooth Extraction",
-    secondaryHref: "/emergency-dental-care",
-    secondaryText: "Swelling & First Aid",
+    primaryText: "Explore Wisdom Extraction",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book an Appointment",
   },
   {
     id: "my-child",
     label: "My child",
-    urgency: "DEDICATED KIDS SUITE",
-    specialist: "Dr. Loveleen Gupta (Pediatric Dentist)",
-    recommendation:
-      "Our Malviya Nagar clinic includes a calm, child-friendly operatory with topical numbing, fluoride fillings, kids' root canals, and gentle Nitrous Oxide laughing-gas comfort.",
+    badge: "DEDICATED KIDS DENTISTRY • Gentle Care",
+    specialist: "Dr. Parvesh Bhardwaj (MDS Pedodontist)",
+    headline: "Calm, Tear-Free Dentistry Tailored for Little Smiles",
+    description:
+      "With playful Tell-Show-Do guidance and mild Nitrous Oxide comfort care when needed, children undergo painless fluoride fillings, gentle kids root canals, and early jaw-growth checkups.",
     primaryHref: "/treatments/kids-fillings",
-    primaryText: "Kids Dental Care",
-    secondaryHref: "/treatments/kids-orthodontics",
-    secondaryText: "Kids Orthodontics",
+    primaryText: "Explore Kids Dentistry",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book Child's Visit",
   },
 ];
 
 export function ConcernTriage() {
   const [selectedId, setSelectedId] = useState<string>(CONCERN_OPTIONS[0].id);
+  const [offerOpen, setOfferOpen] = useState(false);
   const current = CONCERN_OPTIONS.find((item) => item.id === selectedId) ?? CONCERN_OPTIONS[0];
 
   return (
-    <div className="gd-triage">
-      <div className="gd-triage-chips" role="group" aria-label="Select your dental concern">
-        {CONCERN_OPTIONS.map((item) => {
-          const active = item.id === selectedId;
-          return (
-            <button
-              type="button"
-              key={item.id}
-              aria-pressed={active}
-              className={`gd-triage-chip${active ? " active" : ""}`}
-              onClick={() => {
-                setSelectedId(item.id);
-                trackEvent("triage_select", { concern: item.id });
-              }}
+    <>
+      <div className="gd-triage">
+        <div className="gd-triage-chips" role="group" aria-label="Select your dental concern">
+          {CONCERN_OPTIONS.map((item) => {
+            const active = item.id === selectedId;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={active}
+                className={`gd-triage-chip${active ? " active" : ""}`}
+                onClick={() => {
+                  setSelectedId(item.id);
+                  trackEvent("triage_select", { concern: item.id });
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="gd-triage-panel">
+          <div className="gd-triage-top">
+            <span className={`gd-triage-badge${current.isUrgent ? " urgent" : ""}`}>{current.badge}</span>
+            <span className="gd-triage-doc">
+              <Sparkles size={14} /> Recommended Specialist: <strong>{current.specialist}</strong>
+            </span>
+          </div>
+          <h3 className="gd-triage-headline">{current.headline}</h3>
+          <p>{current.description}</p>
+          <div className="gd-triage-actions">
+            <Link href={current.primaryHref} className="button button-primary">
+              {current.primaryText}{" "}
+              {current.primaryHref.startsWith("#") || current.primaryHref.includes("contact") ? (
+                <Calendar size={16} />
+              ) : (
+                <ArrowUpRight size={16} />
+              )}
+            </Link>
+
+            {current.secondaryType === "offer" ? (
+              <button
+                type="button"
+                className="button button-accent"
+                onClick={() => {
+                  setOfferOpen(true);
+                  trackEvent("check_offer_click", { location: "symptom_triage" });
+                }}
+              >
+                {current.secondaryText} <ArrowUpRight size={16} />
+              </button>
+            ) : current.secondaryHref ? (
+              <Link href={current.secondaryHref} className="button button-outline">
+                {current.secondaryText} {current.secondaryType === "link" && <ArrowUpRight size={15} />}
+              </Link>
+            ) : null}
+
+            <a
+              href={`tel:${CLINIC_INFO.phoneRaw}`}
+              className="gd-triage-call"
+              onClick={() => trackEvent("call_9310207552", { location: "symptom_triage" })}
             >
-              {item.label}
-            </button>
-          );
-        })}
+              <Phone size={15} /> {CLINIC_INFO.phoneDisplay}
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div className="gd-triage-panel">
-        <div className="gd-triage-top">
-          <span className={`gd-triage-badge${current.isUrgent ? " urgent" : ""}`}>{current.urgency}</span>
-          <span className="gd-triage-doc">
-            <Sparkles size={14} /> Recommended Specialist: <strong>{current.specialist}</strong>
-          </span>
-        </div>
-        <p>{current.recommendation}</p>
-        <div className="gd-triage-actions">
-          <Link href={current.primaryHref} className="button button-primary">
-            {current.primaryText} <ArrowUpRight size={16} />
-          </Link>
-          {current.secondaryHref && current.secondaryText && (
-            <Link href={current.secondaryHref} className="button button-outline">
-              {current.secondaryText}
-            </Link>
-          )}
-          <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="gd-triage-call">
-            <Phone size={15} /> {CLINIC_INFO.phoneDisplay}
-          </a>
-        </div>
-      </div>
-    </div>
+      {offerOpen && <GatedOfferModal mode="whitening" onClose={() => setOfferOpen(false)} />}
+    </>
   );
 }
-

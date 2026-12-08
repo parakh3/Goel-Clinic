@@ -4,6 +4,7 @@ import { ADVANCED_TREATMENTS, STANDARD_TREATMENTS } from "@/data/treatments";
 const BASE_URL = "https://www.goeldentalcare.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   const staticRoutes = [
     "",
     "/about",
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gallery",
     "/fees",
     "/contact",
+    "/privacy-policy",
   ];
 
   const treatmentRoutes = STANDARD_TREATMENTS.map((item) => `/treatments/${item.slug}`);
@@ -28,8 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticRoutes, ...treatmentRoutes, ...advancedRoutes].map((route) => ({
     url: `${BASE_URL}${route}`,
-    changeFrequency: "monthly",
+    lastModified: now,
+    changeFrequency: route === "" || route === "/fees" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.includes("teeth-whitening") ? 0.9 : 0.8,
   }));
 }
-

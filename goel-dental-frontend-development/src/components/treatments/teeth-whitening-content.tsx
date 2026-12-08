@@ -468,7 +468,7 @@ export function TeethWhiteningContent() {
           <div className="container">
             <span className="eyebrow eyebrow-light">GOEL DENTAL · MALVIYA NAGAR</span>
             <h2>Get an honest diagnosis and a naturally brighter smile in one visit.</h2>
-            <p>Visit Goel Dental at 14/185, Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
+            <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: {CLINIC_INFO.hoursPrimary}</p>
             <div>
               <Link href="/contact" className="button button-primary" onClick={book}>

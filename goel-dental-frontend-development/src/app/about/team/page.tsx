@@ -11,7 +11,7 @@ import { CLINIC_INFO, DOCTORS } from "@/data/clinic";
 export const metadata: Metadata = {
   title: "Team of Dentists | MDS Specialists in Malviya Nagar, Delhi",
   description:
-    "Meet Goel Dental's MDS specialist team led by Dr. Shikha Goel (Endodontist & Cosmetic Dentist), Dr. Jatin Kalra (Implantologist), Dr. Ambika Sharma, Dr. Prince Bedi, Dr. Saloni Gupta, Dr. Loveleen Gupta, and Dr. Lobseng Neegi.",
+    "Meet Goel Dental's MDS specialist team led by Dr. Shikha Goel (Director, Endodontist & Implantologist), Dr. Loveleen Gupta, Dr. Prince Bedi, Dr. Parvesh Bhardwaj, Dr. Saloni Gupta, Dr. Ambika Sharma, Dr. Jatin Kalra, and Dr. Akansha Uniyal.",
   alternates: { canonical: "/about/team" },
 };
 
@@ -44,14 +44,36 @@ export default function TeamPage() {
                 className="whitening-specialist-grid"
                 style={{ scrollMarginTop: 120 }}
               >
-                <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: 12, overflow: "hidden" }}>
-                  <Image
-                    src={doc.image}
-                    alt={`${doc.name} — ${doc.role}`}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 320px"
-                    style={{ objectFit: "cover", objectPosition: "center top" }}
-                  />
+                <div
+                  style={{
+                    position: "relative",
+                    aspectRatio: "4/5",
+                    borderRadius: 12,
+                    overflow: "hidden",
+                    background: "#f5e9df",
+                  }}
+                >
+                  {doc.image ? (
+                    <Image
+                      src={doc.image}
+                      alt={`${doc.name} — ${doc.role}`}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 320px"
+                      style={{ objectFit: "cover", objectPosition: "center top" }}
+                    />
+                  ) : (
+                    <div className="team-photo-placeholder" aria-label={`${doc.name} portrait placeholder`}>
+                      <span className="team-initials">{doc.initials}</span>
+                      <span className="team-placeholder-label">{doc.name}</span>
+                    </div>
+                  )}
+                  <span
+                    className={`team-employment-badge${
+                      doc.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
+                    }`}
+                  >
+                    {doc.employmentBadge}
+                  </span>
                 </div>
                 <div>
                   <span className="eyebrow">{doc.experience}</span>
@@ -105,4 +127,3 @@ export default function TeamPage() {
     </>
   );
 }
-

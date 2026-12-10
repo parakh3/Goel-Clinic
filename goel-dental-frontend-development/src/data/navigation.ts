@@ -23,6 +23,12 @@ export const ABOUT_NAV_ITEMS: NavLinkItem[] = [
 export const TREATMENTS_NAV_ITEMS: NavLinkItem[] = [
   { label: "General Dentistry", href: "/treatments/general-dentistry", group: "Preventive Care" },
   { label: "Teeth Whitening", href: "/treatments/teeth-whitening", group: "Cosmetic Dentistry" },
+  { label: "Dental Bonding", href: "/treatments/dental-bonding", group: "Cosmetic Dentistry" },
+  { label: "Porcelain Veneers", href: "/treatments/dental-veneers", group: "Cosmetic Dentistry" },
+  { label: "Dental Braces", href: "/treatments/dental-braces", group: "Orthodontics" },
+  { label: "Kids Fillings & Sealants", href: "/treatments/kids-fillings", group: "Kids Dentistry" },
+  { label: "Kids Root Canal Treatment", href: "/treatments/kids-root-canal-treatment", group: "Kids Dentistry" },
+  { label: "Kids Orthodontics", href: "/treatments/kids-orthodontics", group: "Kids Dentistry" },
   ...STANDARD_TREATMENTS.map((t) => ({
     label: t.shortTitle,
     href: `/treatments/${t.slug}`,
@@ -67,7 +73,7 @@ export const FOOTER_POPULAR_LINKS: NavLinkItem[] = [
   { label: "Dental Implants", href: "/treatments/dental-implants" },
   { label: "Porcelain Veneers", href: "/treatments/dental-veneers" },
   { label: "Invisalign & Clear Aligners", href: "/treatments/invisalign" },
-  { label: "Dental Braces", href: "/treatments/braces" },
+  { label: "Dental Braces", href: "/treatments/dental-braces" },
   { label: "Kids Dentistry", href: "/treatments/kids-fillings" },
   { label: "Emergency Dental Care", href: "/emergency-dental-care" },
 ];

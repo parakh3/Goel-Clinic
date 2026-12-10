@@ -2964,6 +2964,7 @@ img {
 .site-footer {
   background: var(--forest);
   color: #fff;
+  padding-bottom: 138px;
 }
 
 .footer-main {
@@ -2974,7 +2975,7 @@ img {
 }
 
 .brand-light img {
-  filter: brightness(0) invert(1);
+  object-fit: contain;
 }
 
 .footer-brand > p {
@@ -3020,7 +3021,8 @@ img {
 
 .footer-column > a,
 .footer-contact > span,
-.footer-contact > a {
+.footer-contact > a,
+.footer-contact > button {
   font-size: 12.5px;
   color: #d2dde8;
   display: flex;
@@ -3047,10 +3049,21 @@ img {
 
 .footer-book {
   margin-top: 6px;
+  background: transparent;
+  border: 0;
   border-bottom: 1px solid #ffb879;
-  padding-bottom: 5px;
+  padding: 0 0 5px;
   color: #ffb879 !important;
   font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 0.18s ease;
+}
+
+.footer-book:hover {
+  opacity: 0.85;
 }
 
 .footer-bottom {
@@ -3071,47 +3084,86 @@ img {
   gap: 18px;
 }
 
-/* Floating CTA Dock & AI Drawer */
+/* Floating Dark-Saffron CTA Dock & Right-Side AI Drawer */
 .gd-dock {
   position: fixed;
   right: 18px;
   bottom: 18px;
   z-index: 70;
   display: flex;
+  align-items: center;
   gap: 8px;
-  background: rgba(11, 43, 74, 0.94);
-  backdrop-filter: blur(10px);
-  padding: 8px;
+  background: linear-gradient(135deg, #c24b08 0%, #8f3102 100%);
+  padding: 7px 9px;
   border-radius: 999px;
-  box-shadow: 0 12px 32px rgba(11, 43, 74, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(11, 43, 74, 0.34), 0 0 0 1px rgba(255, 224, 194, 0.38);
+  border: 1.5px solid rgba(255, 224, 194, 0.55);
 }
 
 .gd-dock-btn {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 15px;
   border-radius: 999px;
-  border: 0;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #0b2b4a;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  transition: background 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(7, 30, 53, 0.28);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .gd-dock-btn:hover {
-  background: var(--primary);
+  transform: translateY(-1px);
+  border-color: #ffffff;
+  background: #133e68;
 }
 
 .gd-dock-wa {
-  background: #157a43;
+  background: #127c42;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.gd-dock-wa:hover {
+  background: #0f6837;
+}
+
+.gd-dock-price {
+  background: #fff5ec;
+  color: #0b2b4a;
+  border-color: #ffd5ae;
+}
+
+.gd-dock-price:hover {
+  background: #ffffff;
+  color: #8f3102;
 }
 
 .gd-dock-book {
-  background: var(--primary);
+  background: #ffffff;
+  color: #8f3102;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(7, 30, 53, 0.25);
+}
+
+.gd-dock-book:hover {
+  background: #fff3e6;
+  color: #0b2b4a;
+  border-color: #ffd5ae;
+}
+
+.gd-dock-quick {
+  background: #0b2b4a;
+  color: #ffffff;
+  border-color: rgba(255, 196, 145, 0.65);
+}
+
+.gd-dock-quick svg {
+  color: #ffb879;
 }
 
 .gd-mobile-bar {
@@ -3121,13 +3173,13 @@ img {
 .gd-ai-drawer {
   position: fixed;
   right: 18px;
-  bottom: 76px;
+  bottom: 138px;
   z-index: 75;
   width: min(370px, calc(100vw - 24px));
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(11, 43, 74, 0.22);
+  box-shadow: 0 20px 50px rgba(11, 43, 74, 0.26);
   overflow: hidden;
 }
 
@@ -3273,9 +3325,11 @@ img {
     font-weight: 600;
     color: var(--ink);
   }
-  .mobile-menu .button {
+  .mobile-menu .button,
+  .mobile-menu .button.button-primary {
     margin-top: 16px;
     justify-content: center;
+    background: var(--forest);
     color: #fff;
     border: 0;
   }
@@ -3322,35 +3376,47 @@ img {
     bottom: 0;
     z-index: 70;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #fff;
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -6px 20px rgba(11, 43, 74, 0.1);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: linear-gradient(135deg, #c24b08 0%, #8f3102 100%);
+    border-top: 2px solid #ffd5ae;
+    box-shadow: 0 -8px 24px rgba(11, 43, 74, 0.24);
   }
   .gd-mobile-bar a,
   .gd-mobile-bar button {
     min-height: 54px;
     border: 0;
-    border-right: 1px solid var(--line);
-    background: #fff;
-    color: var(--ink);
+    border-right: 1px solid rgba(255, 224, 194, 0.35);
+    background: transparent;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    font-size: 12px;
+    gap: 5px;
+    font-size: 11px;
     font-weight: 700;
+    padding: 0 4px;
+    white-space: nowrap;
   }
   .gd-mobile-bar a.wa {
-    color: #157a43;
+    background: #127c42;
+    color: #ffffff;
   }
-  .gd-mobile-bar a.book {
-    background: var(--forest);
-    color: #fff;
+  .gd-mobile-bar button.book {
+    background: #ffffff;
+    color: #8f3102;
+    font-weight: 800;
+  }
+  .gd-mobile-bar button.quick {
+    background: #0b2b4a;
+    color: #ffb879;
     border-right: 0;
   }
+  .gd-mobile-bar button.quick.active {
+    background: #154471;
+    color: #ffffff;
+  }
   .site-footer {
-    padding-bottom: 60px;
+    padding-bottom: 124px;
   }
 }
 
@@ -4194,13 +4260,7 @@ img {
 
 @media (max-width: 960px) {
   .gd-mobile-bar {
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .gd-mobile-bar a,
-  .gd-mobile-bar button {
-    font-size: 11px;
-    gap: 4px;
-    padding: 0 4px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -4889,50 +4949,76 @@ img {
   color: var(--muted);
 }
 
-/* Left-Edge Floating AI Assistant Bubble + Left Drawer + Visible Quick Connect */
+/* Right-Side Sticky Floating AI Assistant Bubble + Right Drawer + Instant Booking Modal */
 .gd-ai-bubble {
   position: fixed;
-  left: 18px;
-  bottom: 18px;
+  right: 18px;
+  bottom: 82px;
   z-index: 72;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 16px 8px 8px;
+  gap: 8px;
+  padding: 6px 15px 6px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 184, 121, 0.65);
   background: var(--forest);
   color: #fff;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 12px 30px rgba(11, 43, 74, 0.28);
-  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 12px 30px rgba(11, 43, 74, 0.34);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .gd-ai-bubble:hover,
 .gd-ai-bubble.active {
-  background: var(--primary-dark);
+  background: #143f69;
+  border-color: #ffffff;
   transform: translateY(-2px);
 }
 
 .gd-ai-bubble-icon {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--primary);
+  background: linear-gradient(135deg, #ed741f 0%, #b84405 100%);
   color: #fff;
   display: grid;
   place-items: center;
 }
 
-.gd-ai-drawer-left {
-  left: 18px;
-  right: auto;
-  bottom: 76px;
+.gd-ai-drawer-right {
+  right: 18px;
+  left: auto;
+  bottom: 138px;
 }
 
 .gd-dock-quick.active {
-  background: var(--primary);
+  background: #133e68;
+  border-color: #ffffff;
+}
+
+.gd-booking-backdrop {
+  z-index: 95;
+  padding: 16px;
+}
+
+.gd-modal-booking {
+  width: min(100%, 620px);
+  padding: 20px;
+  background: #fffaf6;
+}
+
+.gd-modal-booking .gd-form-card {
+  border: 0;
+  box-shadow: none;
+  padding: 6px;
+  background: transparent;
+}
+
+.gd-modal-booking .gd-modal-close {
+  z-index: 4;
+  background: #ffffff;
+  border-color: #d8c6b7;
 }
 
 .gd-more-btn-item {
@@ -4975,22 +5061,28 @@ img {
   .gd-visit-layout {
     grid-template-columns: 1fr;
   }
+  .gd-contact-form-col {
+    order: -1;
+  }
   .gd-ai-bubble {
-    left: 12px;
+    right: 12px;
+    left: auto;
     bottom: 66px;
-    padding: 6px 12px 6px 6px;
+    padding: 5px 12px 5px 5px;
     font-size: 11.5px;
   }
   .gd-ai-bubble-icon {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
-  .gd-ai-drawer-left {
-    left: 12px;
+  .gd-ai-drawer-right {
+    right: 12px;
+    left: auto;
     bottom: 116px;
   }
   .gd-more-drawer {
     bottom: 66px;
+    right: 12px;
   }
 }
 
@@ -5027,6 +5119,9 @@ img {
   .gd-form-card {
     padding: 20px 16px;
   }
+  .gd-modal-booking {
+    padding: 16px 12px;
+  }
   .gd-estimator {
     padding: 18px 16px;
   }
@@ -5038,15 +5133,11 @@ img {
     grid-column: 2;
     margin-top: 2px;
   }
-  .gd-mobile-bar a.book {
-    border-right: 1px solid var(--line);
-  }
-  .gd-mobile-bar button.quick {
-    border-right: 0;
-  }
   .gd-mobile-bar a,
   .gd-mobile-bar button {
     font-size: 10.5px;
+    gap: 4px;
+    padding: 0 2px;
     white-space: nowrap;
   }
 }
@@ -5133,6 +5224,208 @@ img {
 @media (max-width: 640px) {
   .gd-loading-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Dental Braces 8-Block Dedicated Page Styles
+   ========================================================================== */
+.braces-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.braces-issues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.braces-issue-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.braces-issue-card h3 {
+  font: 700 17px/1.35 var(--heading);
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.braces-issue-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.68;
+}
+
+.braces-age-block {
+  margin-top: 32px;
+}
+
+.braces-age-block > h3 {
+  font: 700 clamp(20px, 2.4vw, 26px) / 1.25 var(--heading);
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.braces-age-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.braces-age-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.braces-age-card h4 {
+  font: 700 17px/1.3 var(--heading);
+  color: var(--ink);
+}
+
+.braces-age-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.braces-age-card .text-link {
+  margin-top: auto;
+  width: fit-content;
+}
+
+.braces-inclusions-box {
+  margin-top: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 28px;
+}
+
+.braces-inclusions-box h3 {
+  font: 700 20px/1.3 var(--heading);
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.braces-inclusions-box ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.braces-inclusions-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.braces-inclusions-box li svg {
+  color: var(--primary);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.braces-aligner-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.braces-payment-banner {
+  display: block;
+}
+
+.braces-team-pair {
+  display: grid;
+  gap: 24px;
+}
+
+.braces-team-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.braces-team-card h3 {
+  font: 700 20px/1.3 var(--heading);
+  margin: 8px 0 10px;
+  color: var(--ink);
+}
+
+.braces-team-placeholder {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  min-height: 280px;
+}
+
+.braces-opg-figure {
+  grid-template-columns: 320px 1fr;
+}
+
+.braces-opg-figure .braces-opg-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.treatment-visual-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.treatment-visual-pair .whitening-diagnostic-visual {
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+.treatment-visual-pair .whitening-diagnostic-visual img {
+  width: 100%;
+  height: 220px;
+}
+
+@media (max-width: 960px) {
+  .braces-issues-grid,
+  .braces-age-grid,
+  .treatment-visual-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .braces-issues-grid,
+  .braces-age-grid,
+  .braces-opg-figure,
+  .treatment-visual-pair {
+    grid-template-columns: 1fr;
+  }
+  .braces-opg-figure .braces-opg-img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .braces-inclusions-box {
+    padding: 20px 18px;
+  }
+  .braces-team-card {
+    padding: 18px;
   }
 }
 

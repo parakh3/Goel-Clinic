@@ -9,7 +9,7 @@ import { validatePhoneNumber } from "@/lib/validation";
 
 interface GatedOfferModalProps {
   onClose: () => void;
-  mode?: "whitening" | "quote";
+  mode?: "whitening" | "quote" | "veneers";
   defaultTreatment?: string;
 }
 
@@ -29,6 +29,7 @@ export function GatedOfferModal({
   const loadedAtRef = useRef<number>(0);
 
   const isWhitening = mode === "whitening";
+  const isVeneers = mode === "veneers";
 
   useEffect(() => {
     loadedAtRef.current = Date.now();
@@ -65,7 +66,7 @@ export function GatedOfferModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: isWhitening ? "offer_unlock" : "fee_guide",
+          type: isWhitening || isVeneers ? "offer_unlock" : "fee_guide",
           name: name.trim(),
           mobile: phoneCheck.digits,
           treatment,
@@ -82,13 +83,17 @@ export function GatedOfferModal({
       }
 
       setRefCode(data.referenceCode);
-      trackEvent(isWhitening ? "check_offer" : "quote_unlock", {
-        event_category: isWhitening ? "teeth_whitening" : "fee_quote",
+      trackEvent(isWhitening || isVeneers ? "check_offer" : "quote_unlock", {
+        event_category: isVeneers ? "dental_veneers" : isWhitening ? "teeth_whitening" : "fee_quote",
         reference_code: data.referenceCode,
         treatment,
       });
       trackEvent("lead_generated", {
-        source: isWhitening ? "check_offer_modal" : "quote_unlock_modal",
+        source: isVeneers
+          ? "veneers_check_offer_modal"
+          : isWhitening
+          ? "check_offer_modal"
+          : "quote_unlock_modal",
         reference_code: data.referenceCode,
       });
     } catch {
@@ -99,7 +104,13 @@ export function GatedOfferModal({
   };
 
   const waMessage = encodeURIComponent(
-    `Hi Goel Dental, I unlocked ${isWhitening ? "the Hygiene + Whitening Combo Offer" : "the 2026 Fee Quote"} for ${treatment}. My reference code is ${refCode}.`
+    `Hi Goel Dental, I unlocked ${
+      isVeneers
+        ? "the 10%+ Off Multi-Veneer Smile Makeover Privilege (4+ Veneers)"
+        : isWhitening
+        ? "the Hygiene + Whitening Combo Offer"
+        : "the 2026 Fee Quote"
+    } for ${treatment}. My reference code is ${refCode}.`
   );
 
   return (
@@ -119,13 +130,23 @@ export function GatedOfferModal({
           <>
             <span className="eyebrow">
               <Sparkles size={14} />{" "}
-              {isWhitening ? "HYGIENE + WHITENING COMBO PRIVILEGE" : "UNLOCK 2026 FEE GUIDE & QUOTE"}
+              {isVeneers
+                ? "MULTI-VENEER SMILE MAKEOVER PRIVILEGE"
+                : isWhitening
+                ? "HYGIENE + WHITENING COMBO PRIVILEGE"
+                : "UNLOCK 2026 FEE GUIDE & QUOTE"}
             </span>
             <h2 id="offer-modal-title">
-              {isWhitening ? "Unlock up to ₹2,500 Off." : "Get your instant fee guide."}
+              {isVeneers
+                ? "Unlock at least 10% OFF on 4+ Veneers."
+                : isWhitening
+                ? "Unlock up to ₹2,500 Off."
+                : "Get your instant fee guide."}
             </h2>
             <p className="gd-modal-lead">
-              {isWhitening
+              {isVeneers
+                ? "Enter your name and mobile number to reveal your multi-veneer smile makeover privilege (4+ Emax or CAD/CAM veneers) instantly."
+                : isWhitening
                 ? "Enter your name and mobile number to reveal our Hygiene + Whitening combo privileges instantly."
                 : "Share your name and mobile number to unlock our full published 2026 treatment fee table and clinic offer."}
             </p>
@@ -142,20 +163,26 @@ export function GatedOfferModal({
                   onChange={(e) => setWebsiteUrl(e.target.value)}
                 />
               </div>
-              <label className="gd-field">
+              <label className="gd-field" htmlFor="gd-offer-name">
                 <span>Your full name *</span>
                 <input
+                  id="gd-offer-name"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
                 />
               </label>
-              <label className="gd-field">
+              <label className="gd-field" htmlFor="gd-offer-mobile">
                 <span>Mobile number *</span>
                 <div className="gd-phone-wrap">
                   <span>+91</span>
                   <input
+                    id="gd-offer-mobile"
+                    name="mobile"
+                    autoComplete="tel"
                     required
                     inputMode="tel"
                     value={mobile}
@@ -165,21 +192,30 @@ export function GatedOfferModal({
                   />
                 </div>
               </label>
-              {!isWhitening && (
-                <label className="gd-field">
+              {!isWhitening && !isVeneers && (
+                <label className="gd-field" htmlFor="gd-offer-treatment">
                   <span>Treatment of interest (optional)</span>
-                  <select value={treatment} onChange={(e) => setTreatment(e.target.value)}>
+                  <select
+                    id="gd-offer-treatment"
+                    name="treatment"
+                    value={treatment}
+                    onChange={(e) => setTreatment(e.target.value)}
+                  >
                     <option>Teeth Whitening + Cleaning Combo</option>
                     <option>Root Canal &amp; Same-Day Crown</option>
                     <option>Dental Implants / All-on-4</option>
                     <option>Invisalign / Braces</option>
                     <option>E.max Porcelain Veneers</option>
+                    <option>Composite Dental Bonding</option>
+                    <option>Kids Dentistry &amp; Orthodontics</option>
                     <option>General Check-Up &amp; EMS GBT Cleaning</option>
                   </select>
                 </label>
               )}
-              <label className="gd-consent">
+              <label className="gd-consent" htmlFor="gd-offer-consent">
                 <input
+                  id="gd-offer-consent"
+                  name="consent"
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
@@ -196,7 +232,11 @@ export function GatedOfferModal({
                   </>
                 ) : (
                   <>
-                    {isWhitening ? "Check Offer & Reveal Vouchers" : "Unlock 2026 Fee Guide"}{" "}
+                    {isVeneers
+                      ? "Check Offer & Reveal 10%+ Off"
+                      : isWhitening
+                      ? "Check Offer & Reveal Vouchers"
+                      : "Unlock 2026 Fee Guide"}{" "}
                     <ArrowUpRight size={16} />
                   </>
                 )}
@@ -215,18 +255,33 @@ export function GatedOfferModal({
             </span>
             <h2 id="offer-modal-title">Thank you, {name}.</h2>
             <div className="gd-voucher-list">
-              <div className="gd-voucher">
-                <strong>₹2,500 OFF</strong>
-                <span>Swiss EMS GBT Airflow Cleaning + In-Office Teeth Whitening Combo</span>
-              </div>
-              <div className="gd-voucher">
-                <strong>₹1,000 OFF</strong>
-                <span>Ultrasonic Scaling &amp; Polishing + In-Office Teeth Whitening Combo</span>
-              </div>
-              <div className="gd-voucher">
-                <strong>10% PRIVILEGE</strong>
-                <span>Clinic Offer on Dental Implants &amp; Root Canal Procedures</span>
-              </div>
+              {isVeneers ? (
+                <>
+                  <div className="gd-voucher">
+                    <strong>AT LEAST 10% OFF</strong>
+                    <span>Multi-Veneer Smile Makeover Privilege (When getting 4 or more Emax Porcelain or CAD/CAM Composite Veneers)</span>
+                  </div>
+                  <div className="gd-voucher">
+                    <strong>FREE 3D PREVIEW</strong>
+                    <span>Complimentary Digital Smile Design preview prior to tooth preparation with Dr. Shikha Goel</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="gd-voucher">
+                    <strong>₹2,500 OFF</strong>
+                    <span>Swiss EMS GBT Airflow Cleaning + In-Office Teeth Whitening Combo</span>
+                  </div>
+                  <div className="gd-voucher">
+                    <strong>₹1,000 OFF</strong>
+                    <span>Ultrasonic Scaling &amp; Polishing + In-Office Teeth Whitening Combo</span>
+                  </div>
+                  <div className="gd-voucher">
+                    <strong>10% PRIVILEGE</strong>
+                    <span>Clinic Offer on Dental Implants &amp; Root Canal Procedures</span>
+                  </div>
+                </>
+              )}
             </div>
             <p className="gd-modal-note">
               Show reference <strong>{refCode}</strong> at our Malviya Nagar front desk. Written final fees are always confirmed after examination.

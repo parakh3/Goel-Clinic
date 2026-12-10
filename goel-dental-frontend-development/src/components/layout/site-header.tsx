@@ -17,6 +17,7 @@ import {
   TreatmentsMegaMenu,
 } from "@/components/layout/mega-menus";
 import { trackEvent } from "@/lib/analytics";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -229,9 +230,13 @@ export function SiteHeader() {
           <Link href="/fees" onClick={closeMenu}>
             2026 Fee Guide
           </Link>
-          <Link href="/contact" className="button button-primary" onClick={closeMenu}>
+          <BookAppointmentButton
+            className="button button-primary"
+            source="mobile_menu"
+            onClickBefore={closeMenu}
+          >
             Book Appointment <ArrowRight size={16} />
-          </Link>
+          </BookAppointmentButton>
         </div>
       )}
     </header>

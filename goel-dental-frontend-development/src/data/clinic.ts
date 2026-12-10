@@ -81,7 +81,7 @@ export const CLINIC_INFO = {
     address:
       "14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, New Delhi 110017",
     shortAddress:
-      "14/185-186, LGF, Main Shivalik Road, Malviya Nagar, New Delhi - 110017",
+      "14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, New Delhi - 110017",
     landmark: "Near Tata Motors",
     facilities: [
       "10 mins from Malviya Nagar Metro (Gate 1)",
@@ -526,7 +526,9 @@ export const FEE_CATEGORIES: FeeCategory[] = [
       { item: "Philips Dash Chairside Whitening (45 mins)", note: "6–8 shades lift with Relief ACP", fee: "₹8,000" },
       { item: "Philips Zoom! WhiteSpeed LED (45–60 mins)", note: "8–10+ shades lift · Gold Standard", fee: "₹18,000" },
       { item: "Composite Dental Bonding", note: "Per tooth · single-visit repair (3-yr warranty)", fee: "₹2,500" },
-      { item: "Porcelain & CAD/CAM Veneers", note: "CAD/CAM Composite (₹8k) · CEREC E.max (₹14k) · Lab E.max Press (₹18k)", fee: "₹8,000 – ₹18,000" },
+      { item: "Porcelain & CAD/CAM Veneers", note: "CAD/CAM Composite (₹8k · 5-yr) · Lab E.max Press (₹12k · 10-yr) · CEREC E.max (₹14k · 10-yr)", fee: "₹8,000 – ₹14,000" },
+      { item: "Kids Tooth Fillings & Sealants", note: "GIC / Composite / Glitter (₹1,500–₹2,000) · Pit & Fissure Sealants (₹2,500/arch)", fee: "₹1,500 – ₹2,500" },
+      { item: "Kids Root Canal & Apexogenesis", note: "Pulpotomy/Pulpectomy (₹4,000) · Apexogenesis (₹4,500) · 3M Kids Crown (₹3,500)", fee: "₹3,500 – ₹4,500" },
       { item: "Dental Braces (Metal / Ceramic / Lingual)", note: "All-inclusive packages with part-payment plans", fee: "₹35,000+ / ₹45,000+ / ₹75,000+" },
       { item: "Novoalign / Invisalign® Clear Aligners", note: "3D digital smile simulation + EMI options", fee: "₹80,000 – ₹1,30,000+" },
     ],

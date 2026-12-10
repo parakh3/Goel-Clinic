@@ -61,13 +61,18 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/treatments/kids-root-canal-treatment",
-        destination: "/treatments/kids-root-canal",
+        source: "/treatments/kids-root-canal",
+        destination: "/treatments/kids-root-canal-treatment",
         permanent: true,
       },
       {
         source: "/credibility-and-reviews",
         destination: "/about/credibility",
+        permanent: true,
+      },
+      {
+        source: "/treatments/braces",
+        destination: "/treatments/dental-braces",
         permanent: true,
       },
     ];

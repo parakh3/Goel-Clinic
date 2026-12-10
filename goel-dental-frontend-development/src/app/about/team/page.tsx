@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BadgeCheck, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { CLINIC_INFO, DOCTORS } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -109,9 +109,13 @@ export default function TeamPage() {
                     ))}
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                    <Link href="/contact" className="button button-primary">
+                    <BookAppointmentButton
+                      className="button button-primary"
+                      note={`Consultation with ${doc.name}`}
+                      source={`team_${doc.slug}`}
+                    >
                       Book with {doc.name.split(" ").slice(0, 2).join(" ")} <ArrowUpRight size={16} />
-                    </Link>
+                    </BookAppointmentButton>
                     <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="button button-outline">
                       <Phone size={15} /> {doc.phone}
                     </a>

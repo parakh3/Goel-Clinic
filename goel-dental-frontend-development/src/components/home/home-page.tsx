@@ -25,6 +25,7 @@ import { TreatmentsShowcase } from "@/components/home/treatments-showcase";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { SectionHeader } from "@/components/ui/section-header";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { ClinicStatusBadge } from "@/components/ui/clinic-status-badge";
 import { SmileCostEstimator } from "@/components/ui/smile-cost-estimator";
@@ -133,9 +134,9 @@ export function HomePage() {
               </p>
 
               <div className="gd-hero-actions">
-                <Link href="/contact" className="button button-primary">
+                <BookAppointmentButton className="button button-primary" source="hero">
                   Book Appointment <ArrowRight size={17} />
-                </Link>
+                </BookAppointmentButton>
                 <Link href="/treatments" className="button button-secondary">
                   Explore Treatments
                 </Link>
@@ -284,7 +285,7 @@ export function HomePage() {
                     multi-week lab delays
                   </span>
                   <span>
-                    <BadgeCheck size={17} /> QCI-certified Class-B sterilization &amp; dedicated child-friendly operatory
+                    <BadgeCheck size={17} /> QCI-certified Class-B sterilization &amp; gentle pediatric care
                   </span>
                 </div>
                 <Link href="/about" className="text-link">
@@ -331,7 +332,7 @@ export function HomePage() {
           <div className="container difference-grid">
             <RevealOnScroll>
               <div className="difference-copy">
-                <span className="eyebrow eyebrow-light">THE GOEL APPROACH</span>
+                <span className="eyebrow eyebrow-light">THE GOEL DENTAL APPROACH</span>
                 <h2>
                   Thoughtful details.
                   <br />
@@ -484,7 +485,7 @@ export function HomePage() {
                 <Link href="/treatments/kids-fillings" className="text-link">
                   Kids Fillings <ArrowUpRight size={15} />
                 </Link>
-                <Link href="/treatments/kids-root-canal" className="text-link">
+                <Link href="/treatments/kids-root-canal-treatment" className="text-link">
                   Kids Root Canal <ArrowUpRight size={15} />
                 </Link>
                 <Link href="/treatments/kids-orthodontics" className="text-link">
@@ -529,9 +530,8 @@ export function HomePage() {
                       </div>
                     )}
                     <span
-                      className={`team-employment-badge${
-                        doctor.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
-                      }`}
+                      className={`team-employment-badge${doctor.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
+                        }`}
                     >
                       {doctor.employmentBadge}
                     </span>

@@ -3,6 +3,8 @@ import { Inter, Manrope, Fraunces } from "next/font/google";
 import "./globals.css";
 import { FloatingCtaDock } from "@/components/ui/floating-cta-dock";
 import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
+import { BookingProvider } from "@/components/forms/booking-provider";
+import { ScrollManager } from "@/components/layout/scroll-manager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,8 +84,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable} ${fraunces.variable}`}>
       <body>
-        {children}
-        <FloatingCtaDock />
+        <ScrollManager />
+        <BookingProvider>
+          {children}
+          <FloatingCtaDock />
+        </BookingProvider>
         <AnalyticsScripts />
       </body>
     </html>

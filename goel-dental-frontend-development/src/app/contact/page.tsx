@@ -9,7 +9,7 @@ import { CLINIC_INFO } from "@/data/clinic";
 export const metadata: Metadata = {
   title: "Contact Us & Book Appointment | Goel Dental Malviya Nagar, South Delhi",
   description:
-    "Book an appointment at Goel Dental in Malviya Nagar (14/185-186, LGF, Main Shivalik Road), South Delhi. Call +91 93102 07552 or schedule online in 30 seconds.",
+    "Book an appointment at Goel Dental in Malviya Nagar (14/185-186, Lower Ground Floor, Main Shivalik Road), South Delhi. Call +91 93102 07552 or schedule online in 30 seconds.",
   alternates: { canonical: "/contact" },
 };
 
@@ -40,7 +40,7 @@ export default function ContactPage() {
         </section>
 
         <section className="section-pad" id="appointment">
-          <div className="container td-main-layout" style={{ alignItems: "start" }}>
+          <div className="container td-main-layout gd-contact-layout" style={{ alignItems: "start" }}>
             <div style={{ display: "grid", gap: 18 }}>
               <div className="gd-map-card">
                 <iframe
@@ -105,7 +105,9 @@ export default function ContactPage() {
               </article>
             </div>
 
-            <AppointmentForm />
+            <div className="gd-contact-form-col">
+              <AppointmentForm />
+            </div>
           </div>
         </section>
       </main>

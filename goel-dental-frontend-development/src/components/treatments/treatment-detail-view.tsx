@@ -18,6 +18,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
 import { GatedOfferModal } from "@/components/ui/gated-offer-modal";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CLINIC_INFO, DOCTORS } from "@/data/clinic";
 import type { TreatmentItem } from "@/data/treatments";
@@ -109,13 +110,14 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
               </div>
 
               <div className="td-hero-actions">
-                <Link
-                  href="/contact"
+                <BookAppointmentButton
                   className="button button-primary"
-                  onClick={() => trackEvent("book_treatment_click", { treatment: treatment.slug })}
+                  note={treatment.shortTitle}
+                  source={`treatment_${treatment.slug}`}
+                  onClickBefore={() => trackEvent("book_treatment_click", { treatment: treatment.slug })}
                 >
                   Book Consultation <ArrowUpRight size={16} />
-                </Link>
+                </BookAppointmentButton>
                 <a
                   href={`${CLINIC_INFO.whatsappBase}?text=${encodeURIComponent(
                     `Hi Goel Dental, I would like to ask about ${treatment.shortTitle}.`

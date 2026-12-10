@@ -19,6 +19,7 @@ import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 import { GatedOfferModal } from "./gated-offer-modal";
 import { VideoConsultModal } from "@/components/forms/video-consult-modal";
+import { useBookingModal } from "@/components/forms/booking-provider";
 
 const QUICK_PROMPTS = [
   {
@@ -53,6 +54,7 @@ export function FloatingCtaDock() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [videoConsultOpen, setVideoConsultOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState(0);
+  const { openBookingModal } = useBookingModal();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,27 +73,27 @@ export function FloatingCtaDock() {
 
   return (
     <>
-      {/* Left-Edge Sticky Floating AI Assistant Bubble */}
+      {/* Right-Side Sticky Floating AI Assistant Bubble (stacked cleanly above right dock) */}
       <button
         type="button"
         className={`gd-ai-bubble${assistantOpen ? " active" : ""}`}
         aria-expanded={assistantOpen}
-        aria-label="Open Goel Dental AI Assistant"
+        aria-label="Try Goel Dental AI Assistant"
         onClick={() => {
           setAssistantOpen((v) => !v);
           setMoreOpen(false);
-          trackEvent("try_ai_assistant", { location: "left_floating_bubble" });
+          trackEvent("try_ai_assistant", { location: "right_floating_bubble" });
         }}
       >
         <span className="gd-ai-bubble-icon">
-          <Bot size={18} />
+          <Bot size={17} />
         </span>
-        <span className="gd-ai-bubble-text">AI Assistant</span>
+        <span className="gd-ai-bubble-text">Try AI Assistant</span>
       </button>
 
-      {/* AI Smile Assistant Drawer (opens cleanly above left bubble) */}
+      {/* AI Smile Assistant Drawer (opens cleanly on the right above AI bubble) */}
       {assistantOpen && (
-        <section className="gd-ai-drawer gd-ai-drawer-left" role="dialog" aria-label="Goel Dental Quick Smile Assistant">
+        <section className="gd-ai-drawer gd-ai-drawer-right" role="dialog" aria-label="Goel Dental Quick Smile Assistant">
           <header className="gd-ai-header">
             <div>
               <Sparkles size={15} />
@@ -130,11 +132,11 @@ export function FloatingCtaDock() {
         </section>
       )}
 
-      {/* Desktop Floating CTA Dock (AI Assistant removed; Quick Connect clearly visible) */}
+      {/* Desktop Dark-Saffron Floating CTA Dock with 5 Clearly Demarcated Buttons */}
       <aside className="gd-dock" aria-label="Quick clinic actions">
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
-          className="gd-dock-btn"
+          className="gd-dock-btn gd-dock-call"
           onClick={() => trackEvent("call_9310207552", { location: "desktop_dock" })}
         >
           <Phone size={15} /> <span>Call</span>
@@ -150,21 +152,27 @@ export function FloatingCtaDock() {
         </a>
         <button
           type="button"
-          className="gd-dock-btn"
+          className="gd-dock-btn gd-dock-price"
           onClick={() => {
             setQuoteModalOpen(true);
+            setMoreOpen(false);
+            setAssistantOpen(false);
             trackEvent("get_price_list_click", { location: "desktop_dock" });
           }}
         >
           <IndianRupee size={15} /> <span>Get Price List</span>
         </button>
-        <Link
-          href="/contact"
+        <button
+          type="button"
           className="gd-dock-btn gd-dock-book"
-          onClick={() => trackEvent("book_appointment_click", { location: "desktop_dock" })}
+          onClick={() => {
+            setMoreOpen(false);
+            setAssistantOpen(false);
+            openBookingModal({ source: "desktop_dock" });
+          }}
         >
           <Calendar size={15} /> <span>Book Appointment</span>
-        </Link>
+        </button>
         <button
           type="button"
           className={`gd-dock-btn gd-dock-quick${moreOpen ? " active" : ""}`}
@@ -252,13 +260,14 @@ export function FloatingCtaDock() {
         </section>
       )}
 
-      {/* Mobile Sticky Bottom Bar with visible Quick Connect */}
+      {/* Mobile Dark-Saffron Sticky Bottom Bar with 5 Clearly Demarcated Buttons */}
       <nav className="gd-mobile-bar" aria-label="Mobile quick actions">
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
+          className="call"
           onClick={() => trackEvent("call_9310207552", { location: "mobile_bar" })}
         >
-          <Phone size={15} /> Call
+          <Phone size={14} /> <span>Call</span>
         </a>
         <a
           href={quickWaUrl}
@@ -267,28 +276,34 @@ export function FloatingCtaDock() {
           className="wa"
           onClick={() => trackEvent("whatsapp_us", { location: "mobile_bar" })}
         >
-          <MessageCircle size={15} /> WhatsApp
+          <MessageCircle size={14} /> <span>WhatsApp</span>
         </a>
         <button
           type="button"
           className="price"
           onClick={() => {
             setQuoteModalOpen(true);
+            setMoreOpen(false);
+            setAssistantOpen(false);
             trackEvent("get_price_list_click", { location: "mobile_bar" });
           }}
         >
-          <IndianRupee size={15} /> Price
+          <IndianRupee size={14} /> <span>Price</span>
         </button>
-        <Link
-          href="/contact"
-          className="book"
-          onClick={() => trackEvent("book_appointment_click", { location: "mobile_bar" })}
-        >
-          Book
-        </Link>
         <button
           type="button"
-          className="quick"
+          className="book"
+          onClick={() => {
+            setMoreOpen(false);
+            setAssistantOpen(false);
+            openBookingModal({ source: "mobile_bar" });
+          }}
+        >
+          <Calendar size={14} /> <span>Book</span>
+        </button>
+        <button
+          type="button"
+          className={`quick${moreOpen ? " active" : ""}`}
           aria-expanded={moreOpen}
           aria-label="Open Quick Connect"
           onClick={() => {
@@ -296,7 +311,7 @@ export function FloatingCtaDock() {
             setAssistantOpen(false);
           }}
         >
-          <Zap size={15} /> Connect
+          <Zap size={14} /> <span>Connect</span>
         </button>
       </nav>
 

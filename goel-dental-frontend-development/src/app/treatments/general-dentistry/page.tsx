@@ -14,6 +14,7 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export const metadata: Metadata = {
   title: "General Dentistry in Malviya Nagar, South Delhi | Goel Dental",
@@ -58,9 +59,9 @@ export default function GeneralDentistryPage() {
                 From routine examinations and professional cleaning to fillings and extractions, explore the general dental care available at Goel Dental.
               </p>
               <div className="treatment-hero-actions">
-                <Link href="/contact" className="button button-dark">
+                <BookAppointmentButton className="button button-dark" note="General Dentistry" source="general_hero">
                   Book an appointment <ArrowUpRight size={17} />
-                </Link>
+                </BookAppointmentButton>
                 <a href="#our-services" className="treatment-scroll-link">
                   Explore general care <ArrowRight size={16} />
                 </a>
@@ -165,9 +166,9 @@ export default function GeneralDentistryPage() {
                 <span className="eyebrow">BOOK AN APPOINTMENT</span>
                 <h3>Let&rsquo;s plan your dental visit.</h3>
               </div>
-              <Link href="/contact" className="button button-dark">
+              <BookAppointmentButton className="button button-dark" note="General Dentistry" source="general_strip">
                 Book an appointment <ArrowUpRight size={16} />
-              </Link>
+              </BookAppointmentButton>
             </div>
           </div>
         </section>
@@ -263,7 +264,7 @@ export default function GeneralDentistryPage() {
             <div className="general-service-links">
               {[
                 { title: "EMS GBT Airflow Cleaning", href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning", detail: "Warm-water stain & biofilm removal." },
-                { title: "Kids Dentistry", href: "/treatments/kids-fillings", detail: "Dedicated child-friendly dental suite." },
+                { title: "Kids Dentistry", href: "/treatments/kids-fillings", detail: "Tear-free kids fillings, kids root canals & early jaw guidance." },
                 { title: "Cosmetic & Teeth Whitening", href: "/treatments/teeth-whitening", detail: "Pola Office, Philips Dash & Zoom! LED." },
                 { title: "Orthodontics & Invisalign", href: "/treatments/invisalign", detail: "Clear aligners & ceramic braces." },
                 { title: "Microscopic Dentistry", href: "/advanced-dentistry/microscopic-root-canal", detail: "Up to 25× magnification precision care." },
@@ -353,9 +354,9 @@ export default function GeneralDentistryPage() {
                 To know more about our comprehensive dental services or book an appointment with Dr. Shikha Goel, call us today or book online.
               </p>
             </div>
-            <Link href="/contact" className="button button-primary">
+            <BookAppointmentButton className="button button-primary" note="General Check-Up" source="general_footer_cta">
               Book an appointment <ArrowUpRight size={17} />
-            </Link>
+            </BookAppointmentButton>
           </div>
         </section>
       </main>

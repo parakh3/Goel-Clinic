@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 interface ClinicCtaBannerProps {
   eyebrow?: string;
@@ -27,13 +28,25 @@ export function ClinicCtaBanner({
         <p>{CLINIC_INFO.malviyaNagar.address}</p>
         <p>Clinic Hours: {CLINIC_INFO.hoursPrimary}</p>
         <div>
-          <Link href={primaryCtaHref} className="button button-primary">
-            {primaryCtaLabel} <ArrowUpRight size={16} />
-          </Link>
-          {secondaryLabel && secondaryHref ? (
-            <Link href={secondaryHref} className="button button-light">
-              {secondaryLabel}
+          {primaryCtaHref === "/contact" ? (
+            <BookAppointmentButton className="button button-primary" source="cta_banner">
+              {primaryCtaLabel} <ArrowUpRight size={16} />
+            </BookAppointmentButton>
+          ) : (
+            <Link href={primaryCtaHref} className="button button-primary">
+              {primaryCtaLabel} <ArrowUpRight size={16} />
             </Link>
+          )}
+          {secondaryLabel && secondaryHref ? (
+            secondaryHref === "/contact" ? (
+              <BookAppointmentButton className="button button-light" source="cta_banner_secondary">
+                {secondaryLabel}
+              </BookAppointmentButton>
+            ) : (
+              <Link href={secondaryHref} className="button button-light">
+                {secondaryLabel}
+              </Link>
+            )
           ) : (
             <a
               href={CLINIC_INFO.whatsappBase}

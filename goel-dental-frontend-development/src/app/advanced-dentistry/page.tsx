@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { AdvancedDirectory } from "@/components/treatments/advanced-directory";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export const metadata: Metadata = {
   title: "Advanced Dentistry in South Delhi | Microscopic, CEREC & Robotic Care",
@@ -36,9 +37,9 @@ export default function AdvancedDentistryPage() {
               <Link href="/about/technology" className="button button-primary">
                 Explore 19 Clinical Systems
               </Link>
-              <Link href="/contact" className="button button-outline">
+              <BookAppointmentButton className="button button-outline" source="advanced_hero">
                 Book Consultation
-              </Link>
+              </BookAppointmentButton>
             </>
           }
           image={{

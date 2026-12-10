@@ -118,10 +118,15 @@ function getNextOpenDateKey(todayParts: { year: number; month: number; day: numb
 
 interface AppointmentFormProps {
   defaultConcern?: string;
+  defaultNote?: string;
   compact?: boolean;
 }
 
-export function AppointmentForm({ defaultConcern = "", compact = false }: AppointmentFormProps) {
+export function AppointmentForm({
+  defaultConcern = "",
+  defaultNote = "",
+  compact = false,
+}: AppointmentFormProps) {
   const today = useMemo(() => getIstTodayParts(), []);
   const todayKey = useMemo(() => makeDateKey(today.year, today.month, today.day), [today]);
   const maxMonth = useMemo(() => addMonths(today.year, today.month, 5), [today]); // Current month + 5 = 6 months visible
@@ -136,8 +141,8 @@ export function AppointmentForm({ defaultConcern = "", compact = false }: Appoin
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [mobile, setMobile] = useState("");
-  const [showNote, setShowNote] = useState(false);
-  const [notes, setNotes] = useState("");
+  const [showNote, setShowNote] = useState(Boolean(defaultNote));
+  const [notes, setNotes] = useState(defaultNote.slice(0, 150));
   const [websiteUrl, setWebsiteUrl] = useState(""); // Hidden Honeypot
   const [turnstileToken, setTurnstileToken] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -491,8 +496,11 @@ export function AppointmentForm({ defaultConcern = "", compact = false }: Appoin
         <span className="gd-label">4. YOUR DETAILS</span>
         <div className="gd-form-two-col">
           <input
+            id="gd-appt-name"
+            name="name"
             required
             aria-label="Full Name"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full Name *"
@@ -500,6 +508,8 @@ export function AppointmentForm({ defaultConcern = "", compact = false }: Appoin
           />
           <div className="gd-phone-intl-wrap">
             <select
+              id="gd-appt-country"
+              name="countryCode"
               aria-label="Country dialing code"
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value)}
@@ -511,8 +521,11 @@ export function AppointmentForm({ defaultConcern = "", compact = false }: Appoin
               ))}
             </select>
             <input
+              id="gd-appt-mobile"
+              name="mobile"
               required
               aria-label="Mobile number"
+              autoComplete="tel-national"
               inputMode="tel"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
@@ -536,6 +549,8 @@ export function AppointmentForm({ defaultConcern = "", compact = false }: Appoin
               <small>{notes.length}/150</small>
             </span>
             <textarea
+              id="gd-appt-notes"
+              name="notes"
               rows={2}
               maxLength={150}
               value={notes}

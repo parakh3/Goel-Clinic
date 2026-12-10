@@ -19,6 +19,7 @@ import { GatedOfferModal } from "@/components/ui/gated-offer-modal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BEFORE_AFTER_CASES, CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 const faqs = [
   [
@@ -108,9 +109,14 @@ export function TeethWhiteningContent() {
                 <strong>Philips Zoom! WhiteSpeed LED (₹18,000)</strong>—alongside honest diagnostic guidance on when EMS GBT Airflow or Emax Veneers will deliver a better result.
               </p>
               <div className="whitening-actions">
-                <Link href="/contact" className="button button-dark" onClick={book}>
+                <BookAppointmentButton
+                  className="button button-dark"
+                  note="Teeth Whitening Consultation"
+                  source="whitening_hero"
+                  onClickBefore={book}
+                >
                   Book Whitening Consultation <ArrowUpRight size={16} />
-                </Link>
+                </BookAppointmentButton>
                 <a
                   href={CLINIC_INFO.whatsappBase}
                   target="_blank"
@@ -471,9 +477,14 @@ export function TeethWhiteningContent() {
             <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: {CLINIC_INFO.hoursPrimary}</p>
             <div>
-              <Link href="/contact" className="button button-primary" onClick={book}>
+              <BookAppointmentButton
+                className="button button-primary"
+                note="Teeth Whitening Consultation"
+                source="whitening_footer"
+                onClickBefore={book}
+              >
                 Book Whitening Consultation <ArrowUpRight size={16} />
-              </Link>
+              </BookAppointmentButton>
               <a
                 href={CLINIC_INFO.whatsappBase}
                 target="_blank"

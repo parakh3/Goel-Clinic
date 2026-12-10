@@ -85,9 +85,9 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
     },
     {
       title: "Porcelain & CAD/CAM Veneers",
-      price: "₹8,000 – ₹18,000",
+      price: "₹8,000 – ₹14,000",
       detail:
-        "Ultra-thin Emax Porcelain & CAD/CAM Composite veneers with 3D Digital Smile Preview and up to a 10-year warranty.",
+        "Ultra-thin Emax Porcelain (₹12k–₹14k, 10-yr warranty) & CAD/CAM Composite (₹8k, 5-yr warranty) veneers with 3D Digital Smile Preview.",
       href: "/treatments/dental-veneers",
       icon: Sparkles,
     },
@@ -145,9 +145,9 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
     },
     {
       title: "Porcelain & CAD/CAM Veneers",
-      price: "₹8,000 – ₹18,000",
+      price: "₹8,000 – ₹14,000",
       detail:
-        "Same-day CEREC Emax (₹14k), Lab Emax Press (₹18k), Digital Mock Up and CAD/CAM Composite (₹8k) veneers with 3D Smile Preview.",
+        "Same-day CEREC Emax (₹14k), Lab Emax Press (₹12k), and CAD/CAM Composite (₹8k) veneers with 10%+ off on 4+ veneers & 3D Smile Preview.",
       href: "/treatments/dental-veneers",
       icon: Sparkles,
     },
@@ -182,7 +182,7 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       price: "₹35,000 onward",
       detail:
         "All-inclusive Metal (₹35k+), Ceramic (₹45k+), and Lingual (₹75k+) packages with part-payment plans.",
-      href: "/treatments/braces",
+      href: "/treatments/dental-braces",
       icon: Smile,
     },
     {
@@ -223,25 +223,25 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
   "Kids & Surgical": [
     {
       title: "Kids Fillings & Fluoride Sealants",
-      price: "Gentle Care",
+      price: "₹1,500 – ₹2,500",
       detail:
-        "Tear-free cavity protection and tooth-colored fillings in our dedicated child-friendly suite.",
+        "Tear-free fluoride GIC, tooth-colored composite & colorful glitter fillings (₹1,500–₹2,000) and pit & fissure sealants (₹2,500/arch).",
       href: "/treatments/kids-fillings",
       icon: Baby,
     },
     {
       title: "Kids Root Canal (Pulpectomy)",
-      price: "Specialist Care",
+      price: "₹4,000 onward",
       detail:
-        "Gentle baby-tooth nerve therapy by Dr. Parvesh Bhardwaj (MDS Pedodontics) to preserve space for permanent teeth.",
-      href: "/treatments/kids-root-canal",
+        "Gentle Pulpotomy/Pulpectomy (₹4,000), Apexogenesis (₹4,500) & 3M™/Zirconia kids crowns led by Dr. Shikha Goel & Dr. Parvesh Bhardwaj.",
+      href: "/treatments/kids-root-canal-treatment",
       icon: Baby,
     },
     {
       title: "Kids Orthodontics",
-      price: "Growth Guidance",
+      price: "Age-7 Checkup",
       detail:
-        "Early jaw alignment and habit-breaking appliances by Dr. Prince Bedi (MDS Orthodontics).",
+        "Early jaw growth modification appliances, space maintainers & Invisalign® First led by Dr. Prince Bedi (MDS Orthodontics).",
       href: "/treatments/kids-orthodontics",
       icon: Smile,
     },

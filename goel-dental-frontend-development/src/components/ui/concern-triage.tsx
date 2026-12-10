@@ -6,6 +6,7 @@ import { ArrowUpRight, Calendar, Phone, Sparkles } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 import { GatedOfferModal } from "./gated-offer-modal";
+import { useBookingModal } from "@/components/forms/booking-provider";
 
 interface ConcernOption {
   id: string;
@@ -15,6 +16,8 @@ interface ConcernOption {
   specialist: string;
   headline: string;
   description: string;
+  bookingConcern?: string;
+  primaryType?: "book" | "link";
   primaryHref: string;
   primaryText: string;
   secondaryType: "book" | "link" | "offer";
@@ -32,6 +35,8 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Thorough Diagnosis & Fast Pain Relief Under One Roof",
     description:
       "Every toothache begins with a comprehensive clinical evaluation by Dr. Shikha Goel backed by in-house Sirona Digital RVG X-rays, Digital OPG, and 3D CBCT—pinpointing the exact cause immediately for quick, targeted relief.",
+    bookingConcern: "Tooth Pain",
+    primaryType: "book",
     primaryHref: "#appointment",
     primaryText: "Book an Appointment",
     secondaryType: "link",
@@ -46,6 +51,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Invisible, Biomimetic Tooth-Colored Fillings",
     description:
       "Stop small-to-moderate cavities before they reach the nerve. Restored in one gentle visit using German/US 3M™ & Dentsply nano-hybrid composites (or conservative CEREC Emax Inlays for deeper molar decay).",
+    bookingConcern: "Tooth Pain",
     primaryHref: "/treatments/tooth-coloured-fillings",
     primaryText: "Explore Tooth-Colored Fillings",
     secondaryType: "book",
@@ -60,6 +66,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Microscope-Assisted Root Canal & Same-Day Crown",
     description:
       "Save an infected or deeply painful tooth comfortably using 25× Dental Microscopy, electronic apex locators, and flexible rotary NiTi instruments—with chairside CEREC Emax caps available right after.",
+    bookingConcern: "Tooth Pain",
     primaryHref: "/advanced-dentistry/microscopic-root-canal",
     primaryText: "Explore Root Canal Treatment",
     secondaryType: "book",
@@ -74,6 +81,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Lift Stubborn Coffee, Tobacco & Age Stains Safely",
     description:
       "Tea and tobacco stains clear best with warm-water Swiss EMS GBT Airflow, while deep yellowing brightens 4–10+ shades with Philips Dash & Zoom! LED Whitening.",
+    bookingConcern: "Cleaning/GBT",
     primaryHref: "/treatments/teeth-whitening",
     primaryText: "Explore Teeth Whitening",
     secondaryType: "offer",
@@ -87,6 +95,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Restore Natural Strength & Shape in One Sitting",
     description:
       "Minor edge chips are sculpted seamlessly with Composite Bonding (₹2,500), while larger fractures are rebuilt in 60 minutes with CEREC Emax Inlays, Veneers, or Crowns.",
+    bookingConcern: "Veneers/Crowns",
     primaryHref: "/treatments/dental-crowns",
     primaryText: "Explore Crowns & Veneers",
     secondaryType: "book",
@@ -101,6 +110,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Fixed, Natural-Feeling Tooth Replacement Under One Roof",
     description:
       "Replace missing teeth permanently with 3D CBCT-guided Osstem & Straumann Implants (Lifetime fixture warranty) or non-surgical Zirconia Bridges (₹24,000 / 3 units).",
+    bookingConcern: "Implants",
     primaryHref: "/treatments/dental-implants",
     primaryText: "Explore Dental Implants",
     secondaryType: "link",
@@ -115,10 +125,11 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Discreet Aligners or Braces Planned in 3D",
     description:
       "Preview your future smile before starting with Invisalign® & Novoalign Clear Aligners (₹80,000+), or choose all-inclusive Metal (₹35k+) and Ceramic Braces (₹45k+).",
+    bookingConcern: "Aligners/Braces",
     primaryHref: "/treatments/invisalign",
     primaryText: "Explore Invisalign & Aligners",
     secondaryType: "link",
-    secondaryHref: "/treatments/braces",
+    secondaryHref: "/treatments/dental-braces",
     secondaryText: "Compare Braces",
   },
   {
@@ -129,6 +140,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Protect Enamel & Crowns with In-House Night Guards",
     description:
       "Stop morning headaches, jaw tension, and enamel wear with custom-calibrated Soft, Dual-Laminate, or Hard splints fabricated in-house on our German Erkoform 3D Motion machine.",
+    bookingConcern: "Veneers/Crowns",
     primaryHref: "/treatments/night-guard",
     primaryText: "Explore Custom Night Guard",
     secondaryType: "book",
@@ -143,6 +155,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Painless Ultrasonic & Swiss EMS GBT Gum Therapy",
     description:
       "Bleeding while brushing or persistent bad breath is an early sign of gum inflammation. Warm-water EMS Airflow clears plaque gently without harsh scraping.",
+    bookingConcern: "Cleaning/GBT",
     primaryHref: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
     primaryText: "Explore EMS GBT Cleaning",
     secondaryType: "book",
@@ -157,6 +170,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Comfortable, Atraumatic Wisdom Tooth Removal",
     description:
       "Jaw swelling or pain at the back of your mouth often points to an impacted wisdom tooth. Diagnosed immediately with our in-house Digital OPG and removed gently with PRF healing support.",
+    bookingConcern: "Tooth Pain",
     primaryHref: "/treatments/wisdom-teeth-extraction",
     primaryText: "Explore Wisdom Extraction",
     secondaryType: "book",
@@ -171,6 +185,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     headline: "Calm, Tear-Free Dentistry Tailored for Little Smiles",
     description:
       "With playful Tell-Show-Do guidance and mild Nitrous Oxide comfort care when needed, children undergo painless fluoride fillings, gentle kids root canals, and early jaw-growth checkups.",
+    bookingConcern: "Kids",
     primaryHref: "/treatments/kids-fillings",
     primaryText: "Explore Kids Dentistry",
     secondaryType: "book",
@@ -182,7 +197,16 @@ const CONCERN_OPTIONS: ConcernOption[] = [
 export function ConcernTriage() {
   const [selectedId, setSelectedId] = useState<string>(CONCERN_OPTIONS[0].id);
   const [offerOpen, setOfferOpen] = useState(false);
+  const { openBookingModal } = useBookingModal();
   const current = CONCERN_OPTIONS.find((item) => item.id === selectedId) ?? CONCERN_OPTIONS[0];
+
+  const handleDirectBooking = () => {
+    openBookingModal({
+      concern: current.bookingConcern,
+      note: current.label,
+      source: "symptom_triage",
+    });
+  };
 
   return (
     <>
@@ -217,14 +241,15 @@ export function ConcernTriage() {
           <h3 className="gd-triage-headline">{current.headline}</h3>
           <p>{current.description}</p>
           <div className="gd-triage-actions">
-            <Link href={current.primaryHref} className="button button-primary">
-              {current.primaryText}{" "}
-              {current.primaryHref.startsWith("#") || current.primaryHref.includes("contact") ? (
-                <Calendar size={16} />
-              ) : (
-                <ArrowUpRight size={16} />
-              )}
-            </Link>
+            {current.primaryType === "book" ? (
+              <button type="button" className="button button-primary" onClick={handleDirectBooking}>
+                {current.primaryText} <Calendar size={16} />
+              </button>
+            ) : (
+              <Link href={current.primaryHref} className="button button-primary">
+                {current.primaryText} <ArrowUpRight size={16} />
+              </Link>
+            )}
 
             {current.secondaryType === "offer" ? (
               <button
@@ -237,9 +262,13 @@ export function ConcernTriage() {
               >
                 {current.secondaryText} <ArrowUpRight size={16} />
               </button>
+            ) : current.secondaryType === "book" ? (
+              <button type="button" className="button button-outline" onClick={handleDirectBooking}>
+                {current.secondaryText} <Calendar size={15} />
+              </button>
             ) : current.secondaryHref ? (
               <Link href={current.secondaryHref} className="button button-outline">
-                {current.secondaryText} {current.secondaryType === "link" && <ArrowUpRight size={15} />}
+                {current.secondaryText} <ArrowUpRight size={15} />
               </Link>
             ) : null}
 

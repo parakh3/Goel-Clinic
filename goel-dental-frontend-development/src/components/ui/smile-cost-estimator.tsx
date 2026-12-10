@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Calculator, Check, Sparkles } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { useBookingModal } from "@/components/forms/booking-provider";
 
 interface EstimatorOption {
   id: string;
@@ -68,10 +69,20 @@ const ESTIMATOR_ITEMS: EstimatorOption[] = [
     href: "/treatments/dental-implants",
   },
   {
+    id: "dental-bonding",
+    label: "Composite Dental Bonding (per tooth)",
+    tag: "Cosmetic",
+    minInr: 2500,
+    maxInr: 2500,
+    visits: "1 Visit (45m)",
+    abroadUsd: 450,
+    href: "/treatments/dental-bonding",
+  },
+  {
     id: "emax-veneer",
-    label: "E.max Porcelain Veneer (per tooth)",
+    label: "E.max / CAD/CAM Veneer (per tooth)",
     tag: "Smile Design",
-    minInr: 10000,
+    minInr: 8000,
     maxInr: 14000,
     visits: "1–2 Visits",
     abroadUsd: 1600,
@@ -86,6 +97,7 @@ function formatInr(amount: number): string {
 export function SmileCostEstimator() {
   const [selected, setSelected] = useState<string[]>(["ems-gbt", "zoom-whitening"]);
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
+  const { openBookingModal } = useBookingModal();
 
   const toggleItem = (id: string) => {
     setSelected((prev) =>
@@ -199,9 +211,18 @@ export function SmileCostEstimator() {
               </p>
 
               <div className="gd-est-actions">
-                <Link href="/contact" className="button button-accent">
+                <button
+                  type="button"
+                  className="button button-accent"
+                  onClick={() =>
+                    openBookingModal({
+                      note: `Estimator: ${activeItems.map((i) => i.label).join(", ")}`.slice(0, 150),
+                      source: "cost_estimator",
+                    })
+                  }
+                >
                   Book With This Plan <ArrowUpRight size={16} />
-                </Link>
+                </button>
                 <Link href="/fees" className="button button-light">
                   Unlock Full Fee Sheet
                 </Link>

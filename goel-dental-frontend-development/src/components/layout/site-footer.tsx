@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { FOOTER_EXPLORE_LINKS, FOOTER_POPULAR_LINKS } from "@/data/navigation";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export function SiteFooter() {
   return (
@@ -10,7 +11,7 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-light">
-            <Image src="/goel-dental-logo.png" alt="Goel Dental" width={150} height={48} />
+            <Image src="/goel-dental-logo-white.png" alt="Goel Dental" width={150} height={48} />
           </Link>
           <p>
             Thoughtful, advanced dental care designed around you in South Delhi. Microscope endodontics, same-day CEREC
@@ -107,9 +108,9 @@ export function SiteFooter() {
           <a href={`mailto:${CLINIC_INFO.email}`}>
             <Mail size={15} /> {CLINIC_INFO.email}
           </a>
-          <Link href="/contact" className="footer-book">
+          <BookAppointmentButton className="footer-book" source="footer">
             Book your visit <ArrowUpRight size={15} />
-          </Link>
+          </BookAppointmentButton>
         </div>
       </div>
 

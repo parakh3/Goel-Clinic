@@ -7,6 +7,7 @@ import { HeroBanner } from "@/components/ui/hero-banner";
 import { SectionHeader } from "@/components/ui/section-header";
 import { IconCard } from "@/components/ui/icon-card";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export const metadata: Metadata = {
   title: "About Goel Dental | Multispecialty Clinic in South Delhi",
@@ -70,9 +71,9 @@ export default function AboutPage() {
               <Link href="/about/team" className="button button-primary">
                 Meet Our Specialists <ArrowUpRight size={16} />
               </Link>
-              <Link href="/contact" className="button button-outline">
+              <BookAppointmentButton className="button button-outline" source="about_hero">
                 Book Consultation
-              </Link>
+              </BookAppointmentButton>
             </>
           }
           image={{

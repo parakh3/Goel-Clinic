@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/treatments",
     "/treatments/general-dentistry",
     "/treatments/teeth-whitening",
+    "/treatments/dental-bonding",
+    "/treatments/dental-veneers",
+    "/treatments/dental-braces",
+    "/treatments/kids-fillings",
+    "/treatments/kids-orthodontics",
+    "/treatments/kids-root-canal-treatment",
     "/advanced-dentistry",
     "/emergency-dental-care",
     "/international-patients",
@@ -32,6 +38,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE_URL}${route}`,
     lastModified: now,
     changeFrequency: route === "" || route === "/fees" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.includes("teeth-whitening") ? 0.9 : 0.8,
+    priority:
+      route === ""
+        ? 1
+        : route.includes("teeth-whitening") ||
+          route.includes("dental-braces") ||
+          route.includes("dental-bonding") ||
+          route.includes("dental-veneers") ||
+          route.includes("kids-")
+        ? 0.9
+        : 0.8,
   }));
 }

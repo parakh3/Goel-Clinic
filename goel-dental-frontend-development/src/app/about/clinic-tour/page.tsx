@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { CLINIC_INFO, CLINIC_TOUR_PHOTOS } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -79,9 +79,9 @@ export default function ClinicTourPage() {
                   Your visit, <em>step by step.</em>
                 </h2>
               </div>
-              <Link href="/contact" className="button button-primary">
+              <BookAppointmentButton className="button button-primary" source="clinic_tour">
                 Schedule Your Visit <ArrowUpRight size={16} />
-              </Link>
+              </BookAppointmentButton>
             </div>
             <div className="general-steps">
               {VISIT_TIMELINE.map(([time, title, text]) => (

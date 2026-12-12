@@ -9,7 +9,7 @@ import { validatePhoneNumber } from "@/lib/validation";
 
 interface GatedOfferModalProps {
   onClose: () => void;
-  mode?: "whitening" | "quote" | "veneers";
+  mode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
   defaultTreatment?: string;
 }
 
@@ -30,6 +30,9 @@ export function GatedOfferModal({
 
   const isWhitening = mode === "whitening";
   const isVeneers = mode === "veneers";
+  const isRct = mode === "rct";
+  const isScaling = mode === "scaling";
+  const isSpecialOffer = isWhitening || isVeneers || isRct || isScaling;
 
   useEffect(() => {
     loadedAtRef.current = Date.now();
@@ -66,7 +69,7 @@ export function GatedOfferModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: isWhitening || isVeneers ? "offer_unlock" : "fee_guide",
+          type: isSpecialOffer ? "offer_unlock" : "fee_guide",
           name: name.trim(),
           mobile: phoneCheck.digits,
           treatment,
@@ -83,14 +86,26 @@ export function GatedOfferModal({
       }
 
       setRefCode(data.referenceCode);
-      trackEvent(isWhitening || isVeneers ? "check_offer" : "quote_unlock", {
-        event_category: isVeneers ? "dental_veneers" : isWhitening ? "teeth_whitening" : "fee_quote",
+      trackEvent(isSpecialOffer ? "check_offer" : "quote_unlock", {
+        event_category: isVeneers
+          ? "dental_veneers"
+          : isRct
+          ? "root_canal_treatment"
+          : isScaling
+          ? "teeth_cleaning_scaling"
+          : isWhitening
+          ? "teeth_whitening"
+          : "fee_quote",
         reference_code: data.referenceCode,
         treatment,
       });
       trackEvent("lead_generated", {
         source: isVeneers
           ? "veneers_check_offer_modal"
+          : isRct
+          ? "rct_crown_offer_modal"
+          : isScaling
+          ? "scaling_offer_modal"
           : isWhitening
           ? "check_offer_modal"
           : "quote_unlock_modal",
@@ -107,6 +122,10 @@ export function GatedOfferModal({
     `Hi Goel Dental, I unlocked ${
       isVeneers
         ? "the 10%+ Off Multi-Veneer Smile Makeover Privilege (4+ Veneers)"
+        : isRct
+        ? "the ₹1,000 Off Root Canal + Same-Day CEREC Crown Privilege"
+        : isScaling
+        ? "the Scaling & Polishing Hygiene Offer (Code: GD-TSP — 10% Off 1 Person / 15% Off 2 People)"
         : isWhitening
         ? "the Hygiene + Whitening Combo Offer"
         : "the 2026 Fee Quote"
@@ -132,6 +151,10 @@ export function GatedOfferModal({
               <Sparkles size={14} />{" "}
               {isVeneers
                 ? "MULTI-VENEER SMILE MAKEOVER PRIVILEGE"
+                : isRct
+                ? "RCT + SAME-DAY CEREC CROWN PRIVILEGE"
+                : isScaling
+                ? "HYGIENE & SCALING PRIVILEGE · CODE GD-TSP"
                 : isWhitening
                 ? "HYGIENE + WHITENING COMBO PRIVILEGE"
                 : "UNLOCK 2026 FEE GUIDE & QUOTE"}
@@ -139,6 +162,10 @@ export function GatedOfferModal({
             <h2 id="offer-modal-title">
               {isVeneers
                 ? "Unlock at least 10% OFF on 4+ Veneers."
+                : isRct
+                ? "Unlock ₹1,000 OFF RCT + Same-Day Crown."
+                : isScaling
+                ? "Unlock 10%–15% OFF Scaling & Polishing."
                 : isWhitening
                 ? "Unlock up to ₹2,500 Off."
                 : "Get your instant fee guide."}
@@ -146,6 +173,10 @@ export function GatedOfferModal({
             <p className="gd-modal-lead">
               {isVeneers
                 ? "Enter your name and mobile number to reveal your multi-veneer smile makeover privilege (4+ Emax or CAD/CAM veneers) instantly."
+                : isRct
+                ? "Enter your name and mobile number to reveal your ₹1,000 privilege voucher when pairing Root Canal Treatment with a Same-Day CEREC Crown."
+                : isScaling
+                ? "Enter your name and mobile number to reveal your solo (10% OFF) or duo (15% OFF) Scaling & Polishing voucher instantly."
                 : isWhitening
                 ? "Enter your name and mobile number to reveal our Hygiene + Whitening combo privileges instantly."
                 : "Share your name and mobile number to unlock our full published 2026 treatment fee table and clinic offer."}
@@ -192,7 +223,7 @@ export function GatedOfferModal({
                   />
                 </div>
               </label>
-              {!isWhitening && !isVeneers && (
+              {!isSpecialOffer && (
                 <label className="gd-field" htmlFor="gd-offer-treatment">
                   <span>Treatment of interest (optional)</span>
                   <select
@@ -234,6 +265,10 @@ export function GatedOfferModal({
                   <>
                     {isVeneers
                       ? "Check Offer & Reveal 10%+ Off"
+                      : isRct
+                      ? "Reveal ₹1,000 RCT + Crown Offer"
+                      : isScaling
+                      ? "Reveal 10%–15% Hygiene Offer"
                       : isWhitening
                       ? "Check Offer & Reveal Vouchers"
                       : "Unlock 2026 Fee Guide"}{" "}
@@ -264,6 +299,28 @@ export function GatedOfferModal({
                   <div className="gd-voucher">
                     <strong>FREE 3D PREVIEW</strong>
                     <span>Complimentary Digital Smile Design preview prior to tooth preparation with Dr. Shikha Goel</span>
+                  </div>
+                </>
+              ) : isRct ? (
+                <>
+                  <div className="gd-voucher">
+                    <strong>₹1,000 OFF</strong>
+                    <span>Privilege Voucher toward your in-house Same-Day CEREC Ceramic or Zirconia Crown paired with Root Canal Treatment</span>
+                  </div>
+                  <div className="gd-voucher">
+                    <strong>1–2 VISIT COMPLETION</strong>
+                    <span>Sirona RVG X-ray + Endodontic RCT + Same-Day CEREC Crown under one roof at Goel Dental</span>
+                  </div>
+                </>
+              ) : isScaling ? (
+                <>
+                  <div className="gd-voucher">
+                    <strong>10% OFF (1 PERSON) · CODE: GD-TSP</strong>
+                    <span>Ultrasonic Teeth Cleaning, Tartar Scaling &amp; Enamel Polishing — share code GD-TSP at check-in</span>
+                  </div>
+                  <div className="gd-voucher">
+                    <strong>15% OFF (2 PEOPLE) · CODE: GD-TSP</strong>
+                    <span>Book together with your partner or family member on Ultrasonic Scaling &amp; Polishing</span>
                   </div>
                 </>
               ) : (

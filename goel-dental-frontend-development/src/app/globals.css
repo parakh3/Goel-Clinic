@@ -134,6 +134,25 @@ img {
   border-color: var(--primary);
 }
 
+.whitening-final-cta .button-primary,
+.whitening-combo .button-primary,
+.general-care-section .button-primary,
+.intl-banner .button-primary,
+.appointment-section .button-primary {
+  background: #c24b08;
+  color: #fff;
+  border-color: rgba(255, 224, 194, 0.42);
+}
+
+.whitening-final-cta .button-primary:hover,
+.whitening-combo .button-primary:hover,
+.general-care-section .button-primary:hover,
+.intl-banner .button-primary:hover,
+.appointment-section .button-primary:hover {
+  background: #a43e05;
+  border-color: rgba(255, 224, 194, 0.72);
+}
+
 .button-dark {
   background: var(--forest);
   color: #fff;
@@ -145,12 +164,12 @@ img {
 }
 
 .button-accent {
-  background: var(--primary);
+  background: #c24b08;
   color: #fff;
 }
 
 .button-accent:hover {
-  background: var(--primary-dark);
+  background: #a43e05;
 }
 
 .button-outline {
@@ -223,6 +242,7 @@ img {
   gap: 7px;
   font-weight: 600;
   color: #fff;
+  white-space: nowrap;
 }
 
 .trust-strip-badge svg {
@@ -234,6 +254,7 @@ img {
   display: flex;
   align-items: center;
   gap: 18px;
+  flex-shrink: 0;
 }
 
 .trust-strip-link {
@@ -242,6 +263,7 @@ img {
   gap: 5px;
   color: #dbe4ed;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .trust-strip-link:hover {
@@ -254,6 +276,7 @@ img {
   gap: 6px;
   color: #ffb879;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .nav-wrap {
@@ -1928,7 +1951,7 @@ img {
   padding: 20px;
 }
 
-.whitening-protocol-grid article span {
+.whitening-protocol-grid article > span {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -1966,9 +1989,11 @@ img {
 .whitening-table-wrap,
 .fee-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
+  box-shadow: inset -10px 0 12px -12px rgba(11, 43, 74, 0.16);
 }
 
 .whitening-table,
@@ -1985,6 +2010,7 @@ img {
   padding: 15px 18px;
   text-align: left;
   border-bottom: 1px solid var(--line);
+  vertical-align: top;
 }
 
 .whitening-table th,
@@ -2000,7 +2026,9 @@ img {
 .fee-table td:last-child {
   font-weight: 800;
   color: var(--forest);
-  white-space: nowrap;
+  white-space: normal;
+  min-width: 112px;
+  max-width: 240px;
 }
 
 .whitening-combo {
@@ -2204,9 +2232,10 @@ img {
 }
 
 .whitening-final-cta {
-  background: var(--forest);
+  background: linear-gradient(180deg, #0e3459 0%, #09233d 100%);
   color: #fff;
   padding: 58px 0;
+  border-bottom: 1px solid rgba(255, 184, 121, 0.28);
 }
 
 .whitening-final-cta h2 {
@@ -3303,13 +3332,20 @@ img {
     top: 100%;
     left: 0;
     width: 100%;
-    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
     overflow-y: auto;
-    padding: 12px 24px 28px;
+    padding: 12px 24px 128px;
     background: #fffdfb;
     border-top: 1px solid var(--line);
     box-shadow: var(--shadow);
     flex-direction: column;
+  }
+  .trust-strip-inner {
+    gap: 10px;
+    font-size: 10.5px;
+  }
+  .trust-strip-right .trust-strip-link:first-child {
+    display: none;
   }
   .mobile-menu > a,
   .mobile-menu > button {
@@ -3351,9 +3387,20 @@ img {
   .general-care-grid,
   .whitening-hero-grid,
   .td-hero-grid,
-  .intl-banner,
-  .whitening-specialist-grid {
+  .intl-banner {
     grid-template-columns: 1fr;
+  }
+  .whitening-specialist-grid {
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .whitening-table th,
+  .whitening-table td,
+  .fee-table th,
+  .fee-table td {
+    padding: 12px 14px;
+    font-size: 13px;
   }
   .gd-hero-strip-grid,
   .general-steps {
@@ -3448,6 +3495,7 @@ img {
   .whitening-diagnostic-grid,
   .whitening-protocol-grid,
   .whitening-related-grid,
+  .whitening-specialist-grid,
   .td-steps-grid,
   .td-benefits-grid,
   .td-meta-strip,
@@ -3459,6 +3507,26 @@ img {
   .general-steps,
   .whitening-diagnostic-visual {
     grid-template-columns: 1fr;
+  }
+  .whitening-specialist-grid {
+    padding: 20px;
+    gap: 18px;
+  }
+  .whitening-specialist-grid > div:first-child,
+  .braces-team-placeholder {
+    max-width: 240px;
+    width: 100%;
+    margin-inline: auto;
+    min-height: 220px;
+  }
+  .gd-ai-bubble {
+    right: 12px;
+    bottom: 64px;
+    padding: 5px 12px 5px 5px;
+    font-size: 11.5px;
+  }
+  .trust-strip-badge {
+    white-space: normal;
   }
   .section-heading,
   .whitening-combo,
@@ -3898,7 +3966,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: min(100%, 290px);
+  min-width: min(100%, 340px);
   padding: 0 14px;
   height: 42px;
   background: #fff;
@@ -4917,6 +4985,17 @@ img {
   color: var(--muted);
 }
 
+.gd-scheduler-card .gd-form-two-col {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.gd-date-skeleton {
+  background: #f5ede6;
+  border-color: #ebd9ca;
+  min-height: 36px;
+}
+
 .gd-selected-summary {
   background: var(--soft);
   border: 1px solid #f0cba9;
@@ -4924,10 +5003,15 @@ img {
   padding: 10px 14px;
   font-size: 12.5px;
   color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
 }
 
 .gd-selected-summary strong {
   color: var(--forest);
+  white-space: nowrap;
 }
 
 .gd-form-error {
@@ -5404,9 +5488,11 @@ img {
 
 @media (max-width: 960px) {
   .braces-issues-grid,
-  .braces-age-grid,
   .treatment-visual-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .braces-age-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -521,12 +521,12 @@ export function DentalVeneersContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Cosmetic Dentist Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Cosmetic Dentist Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALIST</span>
+                <span className="eyebrow"> CLINICAL SPECIALIST</span>
                 <h2>Meet Your Cosmetic &amp; Digital Smile Design Specialist in Malviya Nagar</h2>
               </div>
             </div>
@@ -637,7 +637,7 @@ export function DentalVeneersContent() {
                   Dental Crowns &amp; Same-Day CEREC Caps <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/invisalign">
+              <Link href="/treatments/invisalign-clear-aligners">
                 <strong>Straighten Natural Teeth Without Preparation</strong>
                 <span>
                   Invisalign® &amp; Novoalign Clear Aligners <ArrowUpRight size={16} />

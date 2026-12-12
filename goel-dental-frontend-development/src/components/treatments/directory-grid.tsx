@@ -90,9 +90,11 @@ export function DirectoryGrid({
           ))}
         </div>
 
-        <label className="gd-search-box">
+        <label className="gd-search-box" htmlFor="gd-directory-search">
           <Search size={16} aria-hidden="true" />
           <input
+            id="gd-directory-search"
+            name="search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

@@ -83,8 +83,8 @@ export default function GeneralDentistryPage() {
             <div className="general-intro-visual">
               <Image
                 className="general-intro-photo-img"
-                src="/images/clinic/patient-dentist.webp"
-                alt="General dentistry care at Goel Dental Malviya Nagar"
+                src="/images/clinic/dr-shikha-reception.webp"
+                alt="Dr. Shikha Goel welcoming patients for general dentistry at Goel Dental Malviya Nagar"
                 width={600}
                 height={570}
               />
@@ -140,12 +140,12 @@ export default function GeneralDentistryPage() {
               {[
                 { title: "Consultation & Digital RVG X-Ray", href: "/contact" },
                 { title: "Full-Mouth OPG & 3D CBCT", href: "/about/technology#opg-cbct" },
-                { title: "Scaling and Polishing", href: "/treatments/scaling-and-polishing" },
-                { title: "Tooth-Coloured Fillings", href: "/treatments/tooth-coloured-fillings" },
+                { title: "Scaling and Polishing", href: "/treatments/teeth-cleaning-scaling" },
+                { title: "Tooth-Colored Fillings", href: "/treatments/tooth-colored-fillings" },
                 { title: "Non-Surgical Extractions", href: "/treatments/non-surgical-tooth-extraction" },
                 { title: "Ceramic Inlays & Onlays", href: "/treatments/inlays-and-onlays" },
                 { title: "Tooth Crowns & Bridges", href: "/treatments/dental-crowns" },
-                { title: "Root Canal Treatment", href: "/treatments/root-canal" },
+                { title: "Root Canal Treatment", href: "/treatments/root-canal-treatment" },
               ].map((item, i) => (
                 <article className="general-service-card" key={item.title}>
                   <div className="general-service-top">
@@ -190,7 +190,7 @@ export default function GeneralDentistryPage() {
                 {
                   title: "Scaling and polishing",
                   text: "Gentle ultrasonic cleaning to remove plaque, tartar deposits, and surface stains.",
-                  href: "/treatments/scaling-and-polishing",
+                  href: "/treatments/teeth-cleaning-scaling",
                   image: "/images/clinic/scaling-polishing.webp",
                 },
                 {
@@ -202,13 +202,13 @@ export default function GeneralDentistryPage() {
                 {
                   title: "Root Canal Treatment",
                   text: "Painless single-sitting and microscope-assisted therapy to save infected natural teeth.",
-                  href: "/treatments/root-canal",
+                  href: "/treatments/root-canal-treatment",
                   image: "/images/clinic/rct-model.webp",
                 },
                 {
                   title: "Tooth Colored Fillings",
                   text: "Invisible composite restorations that halt early decay and preserve healthy enamel.",
-                  href: "/treatments/tooth-coloured-fillings",
+                  href: "/treatments/tooth-colored-fillings",
                   image: "/images/clinic/tour-operatories.webp",
                 },
               ].map((item, i) => (
@@ -266,9 +266,9 @@ export default function GeneralDentistryPage() {
                 { title: "EMS GBT Airflow Cleaning", href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning", detail: "Warm-water stain & biofilm removal." },
                 { title: "Kids Dentistry", href: "/treatments/kids-fillings", detail: "Tear-free kids fillings, kids root canals & early jaw guidance." },
                 { title: "Cosmetic & Teeth Whitening", href: "/treatments/teeth-whitening", detail: "Pola Office, Philips Dash & Zoom! LED." },
-                { title: "Orthodontics & Invisalign", href: "/treatments/invisalign", detail: "Clear aligners & ceramic braces." },
+                { title: "Orthodontics & Invisalign", href: "/treatments/invisalign-clear-aligners", detail: "Clear aligners & ceramic braces." },
                 { title: "Microscopic Dentistry", href: "/advanced-dentistry/microscopic-root-canal", detail: "Up to 25× magnification precision care." },
-                { title: "Wisdom Teeth Extraction", href: "/treatments/wisdom-teeth-extraction", detail: "OPG-guided surgical removal." },
+                { title: "Wisdom Tooth Extraction", href: "/treatments/wisdom-tooth-extraction", detail: "OPG-guided surgical removal." },
               ].map((item, i) => (
                 <Link href={item.href} className="general-service-link-card" key={item.title}>
                   <span className="general-service-link-number">0{i + 1}</span>

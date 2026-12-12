@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowUpRight,
   Calendar as CalendarIcon,
@@ -83,6 +83,32 @@ function makeDateKey(year: number, month: number, day: number): string {
   return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
+let cachedTodayKey: string | null = null;
+
+function subscribeToday(callback: () => void) {
+  const id = setInterval(() => {
+    const p = getIstTodayParts();
+    const next = makeDateKey(p.year, p.month, p.day);
+    if (next !== cachedTodayKey) {
+      cachedTodayKey = next;
+      callback();
+    }
+  }, 60_000);
+  return () => clearInterval(id);
+}
+
+function getTodaySnapshot(): string {
+  if (!cachedTodayKey) {
+    const p = getIstTodayParts();
+    cachedTodayKey = makeDateKey(p.year, p.month, p.day);
+  }
+  return cachedTodayKey;
+}
+
+function getServerTodaySnapshot(): string {
+  return "";
+}
+
 function parseDateKey(key: string): Date {
   const [y, m, d] = key.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d));
@@ -127,16 +153,25 @@ export function AppointmentForm({
   defaultNote = "",
   compact = false,
 }: AppointmentFormProps) {
-  const today = useMemo(() => getIstTodayParts(), []);
-  const todayKey = useMemo(() => makeDateKey(today.year, today.month, today.day), [today]);
-  const maxMonth = useMemo(() => addMonths(today.year, today.month, 5), [today]); // Current month + 5 = 6 months visible
+  const todayKey = useSyncExternalStore(subscribeToday, getTodaySnapshot, getServerTodaySnapshot);
+  const today = useMemo(() => {
+    if (!todayKey) return null;
+    const [y, m, d] = todayKey.split("-").map(Number);
+    return { year: y, month: m - 1, day: d };
+  }, [todayKey]);
+  const maxMonth = useMemo(
+    () => (today ? addMonths(today.year, today.month, 5) : null),
+    [today]
+  );
 
   const [concern, setConcern] = useState<string>(defaultConcern);
-  const [selectedDate, setSelectedDate] = useState<string>(() => getNextOpenDateKey(today));
-  const [viewMonth, setViewMonth] = useState<{ year: number; month: number }>(() => ({
-    year: today.year,
-    month: today.month,
-  }));
+  const [selectedDateOverride, setSelectedDate] = useState<string | null>(null);
+  const [viewMonthOverride, setViewMonth] = useState<{ year: number; month: number } | null>(null);
+  const selectedDate = selectedDateOverride ?? (today ? getNextOpenDateKey(today) : "");
+  const viewMonth = useMemo(
+    () => viewMonthOverride ?? (today ? { year: today.year, month: today.month } : null),
+    [viewMonthOverride, today]
+  );
   const [selectedTime, setSelectedTime] = useState<string>("12:00 PM");
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
@@ -158,6 +193,7 @@ export function AppointmentForm({
 
   // Quick 5-day strip starting from today (showing Fri-OFF clearly)
   const quickDates = useMemo(() => {
+    if (!today) return [];
     const base = new Date(Date.UTC(today.year, today.month, today.day));
     return Array.from({ length: 5 }, (_, idx) => {
       const d = new Date(base.getTime() + idx * 86_400_000);
@@ -174,6 +210,7 @@ export function AppointmentForm({
 
   // Monthly calendar cells
   const calendarCells = useMemo(() => {
+    if (!viewMonth || !todayKey) return [];
     const firstDow = new Date(Date.UTC(viewMonth.year, viewMonth.month, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(viewMonth.year, viewMonth.month + 1, 0)).getUTCDate();
     const cells: Array<{
@@ -203,12 +240,17 @@ export function AppointmentForm({
   }, [viewMonth, todayKey]);
 
   const canGoPrev =
-    viewMonth.year > today.year || (viewMonth.year === today.year && viewMonth.month > today.month);
+    Boolean(viewMonth && today) &&
+    (viewMonth!.year > today!.year || (viewMonth!.year === today!.year && viewMonth!.month > today!.month));
   const canGoNext =
-    viewMonth.year < maxMonth.year || (viewMonth.year === maxMonth.year && viewMonth.month < maxMonth.month);
+    Boolean(viewMonth && maxMonth) &&
+    (viewMonth!.year < maxMonth!.year || (viewMonth!.year === maxMonth!.year && viewMonth!.month < maxMonth!.month));
 
   const shiftMonth = (delta: number) => {
-    setViewMonth((prev) => addMonths(prev.year, prev.month, delta));
+    setViewMonth((prev) => {
+      const base = prev ?? (today ? { year: today.year, month: today.month } : null);
+      return base ? addMonths(base.year, base.month, delta) : null;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -223,6 +265,11 @@ export function AppointmentForm({
     const phoneValidation = validatePhoneNumber(countryCode, mobile);
     if (!phoneValidation.valid) {
       setErrorMsg(phoneValidation.error ?? "Please enter a valid mobile number.");
+      return;
+    }
+
+    if (!selectedDate) {
+      setErrorMsg("Please select an appointment date.");
       return;
     }
 
@@ -387,28 +434,34 @@ export function AppointmentForm({
 
         {/* Quick 5-day strip */}
         <div className="gd-quick-dates" role="group" aria-label="Quick upcoming dates">
-          {quickDates.map((d) => {
-            const active = selectedDate === d.key;
-            return (
-              <button
-                type="button"
-                key={d.key}
-                disabled={d.isFriday}
-                className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
-                onClick={() => {
-                  setSelectedDate(d.key);
-                  const parsed = parseDateKey(d.key);
-                  setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
-                }}
-              >
-                <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
-              </button>
-            );
-          })}
+          {quickDates.length === 0
+            ? Array.from({ length: 5 }, (_, idx) => (
+                <span key={idx} className="gd-date-pill gd-date-skeleton" aria-hidden="true">
+                  &nbsp;
+                </span>
+              ))
+            : quickDates.map((d) => {
+                const active = selectedDate === d.key;
+                return (
+                  <button
+                    type="button"
+                    key={d.key}
+                    disabled={d.isFriday}
+                    className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
+                    onClick={() => {
+                      setSelectedDate(d.key);
+                      const parsed = parseDateKey(d.key);
+                      setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
+                    }}
+                  >
+                    <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
+                  </button>
+                );
+              })}
         </div>
 
         {/* Interactive Monthly Calendar */}
-        {!compact && (
+        {!compact && viewMonth && (
           <div className="gd-calendar">
             <div className="gd-cal-head">
               <button
@@ -562,9 +615,9 @@ export function AppointmentForm({
       </div>
 
       <div className="gd-selected-summary">
-        Your Selected Time and Date:{" "}
+        <span>Your Selected Time and Date:</span>{" "}
         <strong>
-          {formatReadableDate(selectedDate)} · {selectedTime}
+          {selectedDate ? `${formatReadableDate(selectedDate)} · ${selectedTime}` : selectedTime}
         </strong>
       </div>
 

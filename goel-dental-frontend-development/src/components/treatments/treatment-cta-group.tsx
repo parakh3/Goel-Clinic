@@ -19,7 +19,7 @@ export interface TreatmentCtaGroupProps {
   whatsappButtonText?: string;
   checkOfferLabel?: string;
   checkOfferSublabel?: string;
-  checkOfferMode?: "whitening" | "quote" | "veneers";
+  checkOfferMode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
 }
 
 export function TreatmentCtaGroup({

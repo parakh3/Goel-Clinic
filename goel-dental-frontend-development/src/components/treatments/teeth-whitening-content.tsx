@@ -447,7 +447,7 @@ export function TeethWhiteningContent() {
                   Swiss EMS GBT Airflow Teeth Cleaning <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/scaling-and-polishing">
+              <Link href="/treatments/teeth-cleaning-scaling">
                 <strong>Routine Plaque &amp; Calculus Removal</strong>
                 <span>
                   Ultrasonic Scaling &amp; Polishing in Malviya Nagar <ArrowUpRight size={16} />

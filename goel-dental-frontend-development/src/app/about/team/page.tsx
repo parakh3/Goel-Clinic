@@ -11,7 +11,7 @@ import { CLINIC_INFO, DOCTORS } from "@/data/clinic";
 export const metadata: Metadata = {
   title: "Team of Dentists | MDS Specialists in Malviya Nagar, Delhi",
   description:
-    "Meet Goel Dental's MDS specialist team led by Dr. Shikha Goel (Director, Endodontist & Implantologist), Dr. Loveleen Gupta, Dr. Prince Bedi, Dr. Parvesh Bhardwaj, Dr. Saloni Gupta, Dr. Ambika Sharma, Dr. Jatin Kalra, and Dr. Akansha Uniyal.",
+    "Meet Goel Dental's MDS specialist team led by Dr. Shikha Goel (Director, Endodontist & Implantologist), Dr. Loveleen Gupta, Dr. Prince Bedi, Dr. Pravesh Bhardwaj, Dr. Saloni Gupta, Dr. Ambika Sharma, Dr. Jatin Kalra, and Dr. Akansha Uniyal.",
   alternates: { canonical: "/about/team" },
 };
 
@@ -68,9 +68,8 @@ export default function TeamPage() {
                     </div>
                   )}
                   <span
-                    className={`team-employment-badge${
-                      doc.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
-                    }`}
+                    className={`team-employment-badge${doc.employmentBadge === "IN-HOUSE FULL-TIME" ? " full-time" : ""
+                      }`}
                   >
                     {doc.employmentBadge}
                   </span>

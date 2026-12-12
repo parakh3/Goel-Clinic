@@ -47,7 +47,7 @@ export interface FeeCategory {
 export const CLINIC_INFO = {
   brandName: "Goel Dental",
   tagline: "Advanced Dentistry | India",
-  trustStrip: "4.8★ (719+ Google Reviews) • QCI Certified • 16+ Years in South Delhi",
+  trustStrip: "4.8 (719+ Google Reviews) • QCI Certified • 16+ Years in South Delhi",
   trustTickerItems: [
     "QCI Certified",
     "719+ Google Reviews",
@@ -152,7 +152,7 @@ export const DOCTORS: DoctorProfile[] = [
   },
   {
     slug: "dr-parvesh-bhardwaj",
-    name: "Dr. Parvesh Bhardwaj",
+    name: "Dr. Pravesh Bhardwaj",
     employmentBadge: "VISITING CONSULTANT",
     role: "Pediatric & Preventive Dentist",
     qualifications: "BDS, MDS (Pedodontics & Preventive Dentistry)",
@@ -183,7 +183,6 @@ export const DOCTORS: DoctorProfile[] = [
       "Atraumatic Extractions",
       "Nitrous Oxide Sedation",
     ],
-    image: "/images/clinic/dr-sanchaita.webp",
     initials: "SG",
     phone: "+91 93102 07552",
   },
@@ -219,7 +218,6 @@ export const DOCTORS: DoctorProfile[] = [
       "Zygomatic & Pterygoid Implants",
       "Robotic Implant Surgery",
     ],
-    image: "/images/clinic/dr-shikha-implant.webp",
     initials: "JK",
     phone: "+91 93102 07552",
   },
@@ -354,7 +352,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     category: "Precision Optics",
     summary: "High-clarity Galilean and Keplerian loupes with LED headlights worn during routine restorative and crown preps.",
     clinicalBenefit: "Sharper crown margins and ultra-conservative cavity preparations.",
-    image: "/images/clinic/patient-dentist.webp",
+    image: "/images/clinic/tour-operatories.webp",
   },
   {
     id: "xmart-rotary",
@@ -430,7 +428,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
   {
     id: "invisalign-alignment",
     title: "Midline Gap Closure & Arch Alignment",
-    href: "/treatments/invisalign",
+    href: "/treatments/invisalign-clear-aligners",
     system: "Invisalign® Clear Aligners",
     shadeOrResult: "Wire-Free • 3D Planned",
     summary: "Front-tooth spacing closed discreetly without metal brackets using 3D digital scan-planned clear aligners.",
@@ -497,9 +495,9 @@ export const FEE_CATEGORIES: FeeCategory[] = [
       { item: "General Specialist Consultation", note: "Detailed oral exam & written plan", fee: "₹500" },
       { item: "Digital X-Ray (RVG) / Full-Mouth OPG", note: "Single-tooth RVG / Full-mouth panoramic", fee: "₹150 / ₹500" },
       { item: "3D CBCT Scan", note: "For implants, root anatomy & wisdom teeth", fee: "₹2,500 – ₹4,500" },
-      { item: "Teeth Cleaning & Swiss EMS GBT Airflow", note: "Ultrasonic scaling & warm-water erythritol biofilm therapy", fee: "₹1,800 – ₹8,000" },
-      { item: "Tooth-Coloured Composite Filling (3M™ / Dentsply)", note: "Mercury-free nano-hybrid restoration", fee: "₹1,500 – ₹4,500" },
-      { item: "Custom Night Guard (Erkoform 3D Motion)", note: "Soft, dual-laminate, or hard bruxism splint (24-hr lab)", fee: "₹2,500 onward" },
+      { item: "Teeth Cleaning & Swiss EMS GBT Airflow", note: "Ultrasonic scaling (₹1,800–₹2,500 · GD-TSP) & warm-water EMS GBT biofilm therapy", fee: "₹1,800 – ₹8,000" },
+      { item: "Tooth-Colored Composite Filling (3M™ / Dentsply / GIC)", note: "Mercury-free nano-hybrid restoration", fee: "₹1,200 – ₹4,500" },
+      { item: "Custom Night Guard (Erkoform 3D Motion)", note: "Soft, dual-laminate, or hard bruxism splint (24-hr in-house lab)", fee: "₹2,500 onward" },
     ],
   },
   {
@@ -507,14 +505,12 @@ export const FEE_CATEGORIES: FeeCategory[] = [
     title: "Root Canal, Same-Day Crowns & Extractions",
     subtitle: "Performed with rotary files, apex locator, and optional 25× microscope & CEREC milling.",
     rows: [
-      { item: "Root Canal Treatment (Front / Premolar / Molar)", note: "Standard specialist endodontics", fee: "₹4,500 / ₹5,500 / ₹6,500" },
-      { item: "Single-Sitting Root Canal", note: "When clinically indicated", fee: "₹7,500" },
-      { item: "Microscopic Root Canal (25× Dental Microscope)", note: "Complex molars, cracks & re-RCT", fee: "₹8,000 – ₹8,500" },
+      { item: "Root Canal Treatment (Standard / Re-RCT / Microscopic 25×)", note: "MDS Endodontist (₹3,500–₹6,500) · Re-RCT (₹5,500–₹7,500) · Microscopic (₹10,000)", fee: "₹3,500 – ₹10,000" },
       { item: "Post & Core Build-up", note: "Fibre/cast post support for broken teeth", fee: "₹2,000 – ₹3,500" },
-      { item: "Dental Crowns (PFM / Zirconia / 3M™ / CEREC E.max)", note: "1-visit CEREC or lab caps with up to 10-yr warranty", fee: "₹2,500 – ₹18,000" },
+      { item: "Dental Crowns (Metal / PFM / Lab Metal-Free / CEREC E.max)", note: "Metal (₹2,500) · PFM (₹6,500) · 3M/Emax (₹12k–₹15k) · CEREC (₹14k–₹18k)", fee: "₹2,500 – ₹18,000" },
       { item: "CEREC E.max Inlays & Onlays", note: "Same-day partial ceramic molar restoration (7-yr warranty)", fee: "₹14,000 / tooth" },
-      { item: "Dental Bridges (Non-Surgical Fixed Replacement)", note: "From ₹2,500/unit (3-unit Zirconia ₹24,000+)", fee: "₹2,500/unit onward" },
-      { item: "Simple / Surgical Wisdom Tooth Extraction", note: "OPG-guided with PRF healing support", fee: "₹500 / ₹2,500 – ₹6,500" },
+      { item: "Dental Bridges (Non-Surgical Fixed Replacement)", note: "Metal (₹7.5k) · PFM (₹17.55k) · Zirconia (₹24k) · CEREC Emax (₹35.7k–₹45.9k / 3-unit)", fee: "₹2,500/unit onward" },
+      { item: "Simple / Surgical Wisdom Tooth Extraction", note: "Non-surgical (₹1,500+) / OPG-guided Surgical with optional PRF (₹2,500+)", fee: "₹1,500 / ₹2,500+" },
     ],
   },
   {
@@ -530,7 +526,8 @@ export const FEE_CATEGORIES: FeeCategory[] = [
       { item: "Kids Tooth Fillings & Sealants", note: "GIC / Composite / Glitter (₹1,500–₹2,000) · Pit & Fissure Sealants (₹2,500/arch)", fee: "₹1,500 – ₹2,500" },
       { item: "Kids Root Canal & Apexogenesis", note: "Pulpotomy/Pulpectomy (₹4,000) · Apexogenesis (₹4,500) · 3M Kids Crown (₹3,500)", fee: "₹3,500 – ₹4,500" },
       { item: "Dental Braces (Metal / Ceramic / Lingual)", note: "All-inclusive packages with part-payment plans", fee: "₹35,000+ / ₹45,000+ / ₹75,000+" },
-      { item: "Novoalign / Invisalign® Clear Aligners", note: "3D digital smile simulation + EMI options", fee: "₹80,000 – ₹1,30,000+" },
+      { item: "Novoalign / Invisalign® Clear Aligners", note: "Novoalign (₹80k–₹1.3L) · Invisalign® (₹90k–₹2.5L) + EMI & 3D scan", fee: "₹80,000 – ₹2,50,000" },
+      { item: "Custom Teeth Retainers (Erkoform 3D Motion)", note: "Clear removable / Hawley (₹3,500/arch · ₹6,500 both jaws) · Fixed Lingual (₹4,000)", fee: "₹3,500 – ₹6,500" },
     ],
   },
   {
@@ -538,10 +535,9 @@ export const FEE_CATEGORIES: FeeCategory[] = [
     title: "Dental Implants & Full-Arch Rehabilitation",
     subtitle: "3D CBCT-guided & robotic placement; lifetime fixture warranty on select systems.",
     rows: [
-      { item: "Adin / Alpha Bio Dental Implant", note: "Per implant fixture", fee: "₹17,000" },
-      { item: "Osstem Dental Implant", note: "Per implant fixture (Lifetime warranty)", fee: "₹35,000" },
-      { item: "Nobel Biocare Dental Implant", note: "Swedish precision implant", fee: "₹40,000 – ₹45,000" },
-      { item: "Straumann Dental Implant", note: "Swiss premium implant (Lifetime warranty)", fee: "₹55,000" },
+      { item: "Adin / Alpha Bio / Dentium Dental Implant", note: "Adin (₹17,000) · Alpha Bio (₹25,000) · Dentium (₹30,000)", fee: "₹17,000 – ₹30,000" },
+      { item: "Osstem Dental Implant", note: "Preferred digital system (Lifetime warranty)", fee: "₹35,000" },
+      { item: "Nobel Biocare / Straumann / Ankylos Implant", note: "European precision systems (Lifetime warranty)", fee: "₹40,000 – ₹45,000" },
       { item: "All-on-4 Full-Arch Implant Rehabilitation", note: "Per arch (excluding final prosthesis)", fee: "₹90,000 – ₹1,00,000+" },
       { item: "Implant Crown (PFM / Same-Day CAD/CAM)", note: "Abutment & ceramic crown", fee: "₹8,500 – ₹17,000" },
     ],
@@ -550,15 +546,15 @@ export const FEE_CATEGORIES: FeeCategory[] = [
 
 export const HEADER_TREATMENTS_LINKS = [
   { label: "General Dentistry", href: "/treatments/general-dentistry" },
-  { label: "Teeth Cleaning", href: "/treatments/scaling-and-polishing" },
-  { label: "Tooth Colored Fillings", href: "/treatments/tooth-coloured-fillings" },
-  { label: "Root Canal Treatment", href: "/treatments/root-canal" },
+  { label: "Teeth Cleaning", href: "/treatments/teeth-cleaning-scaling" },
+  { label: "Tooth Colored Fillings", href: "/treatments/tooth-colored-fillings" },
+  { label: "Root Canal Treatment", href: "/treatments/root-canal-treatment" },
   { label: "Dental Implants", href: "/treatments/dental-implants" },
   { label: "Teeth Whitening", href: "/treatments/teeth-whitening" },
   { label: "Porcelain Veneers", href: "/treatments/dental-veneers" },
-  { label: "Invisalign & Braces", href: "/treatments/invisalign" },
+  { label: "Invisalign & Clear Aligners", href: "/treatments/invisalign-clear-aligners" },
   { label: "Tooth Crown & Bridge", href: "/treatments/dental-crowns" },
-  { label: "Wisdom Tooth Extraction", href: "/treatments/wisdom-teeth-extraction" },
+  { label: "Wisdom Tooth Extraction", href: "/treatments/wisdom-tooth-extraction" },
 ];
 
 export const HEADER_ADVANCED_LINKS = [

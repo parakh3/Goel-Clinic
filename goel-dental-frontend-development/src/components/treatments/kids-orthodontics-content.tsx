@@ -140,7 +140,7 @@ export function KidsOrthodonticsContent() {
       },
       {
         "@type": "Physician",
-        name: "Dr. Parvesh Bhardwaj",
+        name: "Dr. Pravesh Bhardwaj",
         medicalSpecialty: "Pedodontics & Preventive Dentistry",
       },
       {
@@ -424,12 +424,12 @@ export function KidsOrthodonticsContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Orthodontic & Pediatric Care Team Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Orthodontic & Pediatric Care Team Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALISTS</span>
+                <span className="eyebrow"> CLINICAL SPECIALISTS</span>
                 <h2>Meet Your Orthodontic &amp; Pediatric Dental Team in Malviya Nagar</h2>
               </div>
             </div>
@@ -463,14 +463,14 @@ export function KidsOrthodonticsContent() {
               <article className="whitening-specialist-grid braces-team-card">
                 <div
                   className="team-photo-placeholder braces-team-placeholder"
-                  aria-label="Dr. Parvesh Bhardwaj MDS Pedodontics in Malviya Nagar"
+                  aria-label="Dr. Pravesh Bhardwaj MDS Pedodontics in Malviya Nagar"
                 >
                   <span className="team-initials">PB</span>
-                  <span className="team-placeholder-label">Dr. Parvesh Bhardwaj</span>
+                  <span className="team-placeholder-label">Dr. Pravesh Bhardwaj</span>
                 </div>
                 <div>
                   <span className="eyebrow">CONSULTANT PEDIATRIC &amp; PREVENTIVE DENTIST</span>
-                  <h3>Dr. Parvesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>
+                  <h3>Dr. Pravesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>
                   <p>
                     <strong>Qualifications:</strong> BDS, MDS (Pedodontics &amp; Preventive Dentistry) · Reg. No.{" "}
                     <strong>A-13171</strong>
@@ -480,7 +480,7 @@ export function KidsOrthodonticsContent() {
                     <strong>Nitrous Oxide comfort care</strong> so young patients feel relaxed during every visit.
                   </p>
                   <Link href="/about/team#dr-parvesh-bhardwaj" className="text-link">
-                    Know more about Dr. Parvesh Bhardwaj <ArrowUpRight size={16} />
+                    Know more about Dr. Pravesh Bhardwaj <ArrowUpRight size={16} />
                   </Link>
                 </div>
               </article>
@@ -583,7 +583,7 @@ export function KidsOrthodonticsContent() {
                   Kids Root Canal Treatment (₹4,000) <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/invisalign">
+              <Link href="/treatments/invisalign-clear-aligners">
                 <strong>Teen &amp; Adult Clear Aligners</strong>
                 <span>
                   Invisalign® &amp; Novoalign Clear Aligners <ArrowUpRight size={16} />

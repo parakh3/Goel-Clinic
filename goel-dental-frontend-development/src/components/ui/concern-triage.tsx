@@ -52,7 +52,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     description:
       "Stop small-to-moderate cavities before they reach the nerve. Restored in one gentle visit using German/US 3M™ & Dentsply nano-hybrid composites (or conservative CEREC Emax Inlays for deeper molar decay).",
     bookingConcern: "Tooth Pain",
-    primaryHref: "/treatments/tooth-coloured-fillings",
+    primaryHref: "/treatments/tooth-colored-fillings",
     primaryText: "Explore Tooth-Colored Fillings",
     secondaryType: "book",
     secondaryHref: "#appointment",
@@ -114,7 +114,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     primaryHref: "/treatments/dental-implants",
     primaryText: "Explore Dental Implants",
     secondaryType: "link",
-    secondaryHref: "/treatments/dental-bridge",
+    secondaryHref: "/treatments/dental-bridges",
     secondaryText: "Compare Bridges",
   },
   {
@@ -126,7 +126,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     description:
       "Preview your future smile before starting with Invisalign® & Novoalign Clear Aligners (₹80,000+), or choose all-inclusive Metal (₹35k+) and Ceramic Braces (₹45k+).",
     bookingConcern: "Aligners/Braces",
-    primaryHref: "/treatments/invisalign",
+    primaryHref: "/treatments/invisalign-clear-aligners",
     primaryText: "Explore Invisalign & Aligners",
     secondaryType: "link",
     secondaryHref: "/treatments/dental-braces",
@@ -171,7 +171,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     description:
       "Jaw swelling or pain at the back of your mouth often points to an impacted wisdom tooth. Diagnosed immediately with our in-house Digital OPG and removed gently with PRF healing support.",
     bookingConcern: "Tooth Pain",
-    primaryHref: "/treatments/wisdom-teeth-extraction",
+    primaryHref: "/treatments/wisdom-tooth-extraction",
     primaryText: "Explore Wisdom Extraction",
     secondaryType: "book",
     secondaryHref: "#appointment",
@@ -181,7 +181,7 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     id: "my-child",
     label: "My child",
     badge: "DEDICATED KIDS DENTISTRY • Gentle Care",
-    specialist: "Dr. Parvesh Bhardwaj (MDS Pedodontist)",
+    specialist: "Dr. Pravesh Bhardwaj (MDS Pedodontist)",
     headline: "Calm, Tear-Free Dentistry Tailored for Little Smiles",
     description:
       "With playful Tell-Show-Do guidance and mild Nitrous Oxide comfort care when needed, children undergo painless fluoride fillings, gentle kids root canals, and early jaw-growth checkups.",

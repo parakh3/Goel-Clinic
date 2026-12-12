@@ -124,7 +124,7 @@ export default function EmergencyDentalCarePage() {
         <section className="whitening-final-cta">
           <div className="container">
             <span className="eyebrow eyebrow-light">MALVIYA NAGAR CLINIC · NEAR SUNIL HOSPITAL</span>
-            <h2>Walk-in emergency triage during clinic hours ({CLINIC_INFO.hoursPrimary}).</h2>
+            <h2>Walk-in emergency triage during clinic hours: {CLINIC_INFO.hoursPrimary}.</h2>
             <p>{CLINIC_INFO.malviyaNagar.address}</p>
             <div>
               <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="button button-primary">

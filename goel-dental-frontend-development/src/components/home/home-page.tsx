@@ -473,7 +473,7 @@ export function HomePage() {
                 A calm, welcoming space for <em>children.</em>
               </h2>
               <p className="lead">
-                Pediatric care at Goel Dental is led by Dr. Parvesh Bhardwaj (MDS Pedodontics, Reg. No. A-13171) alongside
+                Pediatric care at Goel Dental is led by Dr. Pravesh Bhardwaj (MDS Pedodontics, Reg. No. A-13171) alongside
                 full-time pulp specialist Dr. Shikha Goel (MDS Endodontics) and Dr. Prince Bedi (MDS Orthodontics).
               </p>
               <p>
@@ -627,7 +627,7 @@ export function HomePage() {
                 <iframe
                   title="Goel Dental Malviya Nagar Google Business Profile Map"
                   src={CLINIC_INFO.malviyaNagar.mapEmbedUrl}
-                  loading="lazy"
+                  loading="eager"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="gd-map-iframe"
                 />

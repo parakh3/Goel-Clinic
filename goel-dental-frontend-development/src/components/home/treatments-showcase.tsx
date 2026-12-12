@@ -122,7 +122,7 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       price: "₹2,500/unit onward",
       detail:
         "Non-surgical fixed tooth replacement (₹24,000 onwards for a 3-unit Zirconia bridge) with 5–10 year warranty options.",
-      href: "/treatments/dental-bridge",
+      href: "/treatments/dental-bridges",
       icon: Layers,
     },
     {
@@ -163,8 +163,8 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       title: "Invisalign® & Clear Aligners",
       price: "₹80,000 onward",
       detail:
-        "USA-engineered Invisalign® and Indian-made Novoalign (₹80k–₹1.3L) with 3D digital smile simulation.",
-      href: "/treatments/invisalign",
+        "USA-engineered Invisalign® (₹90k–₹2.5L) and Indian-made Novoalign (₹80k–₹1.3L) with Free 3D digital smile simulation.",
+      href: "/treatments/invisalign-clear-aligners",
       icon: Smile,
     },
   ],
@@ -174,7 +174,7 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       price: "₹80,000 onward",
       detail:
         "Discreet removable aligners (Invisalign® & Novoalign) supervised by MDS Orthodontists with EMI options.",
-      href: "/treatments/invisalign",
+      href: "/treatments/invisalign-clear-aligners",
       icon: Smile,
     },
     {
@@ -187,10 +187,10 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
     },
     {
       title: "Custom Teeth Retainers",
-      price: "₹2,500 per arch",
+      price: "₹3,500 per arch",
       detail:
         "Crystal-clear removable retainers fabricated in-house within 24 hours on our German Erkoform 3D Motion system.",
-      href: "/treatments/teeth-retainer",
+      href: "/treatments/teeth-retainers",
       icon: ShieldCheck,
     },
   ],
@@ -204,11 +204,11 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       icon: HeartHandshake,
     },
     {
-      title: "Tooth-Coloured Fillings",
-      price: "₹1,500 – ₹4,500",
+      title: "Tooth-Colored Fillings",
+      price: "₹1,200 onward",
       detail:
-        "Mercury-free 3M™ & Dentsply nano-hybrid composite restorations shade-matched in one sitting.",
-      href: "/treatments/tooth-coloured-fillings",
+        "Mercury-free 3M™ & Dentsply nano-hybrid composite & fluoride GIC restorations shade-matched in one sitting.",
+      href: "/treatments/tooth-colored-fillings",
       icon: Check,
     },
     {
@@ -233,7 +233,7 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       title: "Kids Root Canal (Pulpectomy)",
       price: "₹4,000 onward",
       detail:
-        "Gentle Pulpotomy/Pulpectomy (₹4,000), Apexogenesis (₹4,500) & 3M™/Zirconia kids crowns led by Dr. Shikha Goel & Dr. Parvesh Bhardwaj.",
+        "Gentle Pulpotomy/Pulpectomy (₹4,000), Apexogenesis (₹4,500) & 3M™/Zirconia kids crowns led by Dr. Shikha Goel & Dr. Pravesh Bhardwaj.",
       href: "/treatments/kids-root-canal-treatment",
       icon: Baby,
     },
@@ -250,7 +250,7 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
       price: "In-House OPG",
       detail:
         "Atraumatic tooth and impacted wisdom molar removal by Dr. Saloni Gupta (MDS Oral Surgeon) with PRF healing support.",
-      href: "/treatments/wisdom-teeth-extraction",
+      href: "/treatments/wisdom-tooth-extraction",
       icon: Layers,
     },
   ],

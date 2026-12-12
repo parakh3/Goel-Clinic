@@ -444,7 +444,7 @@ export function DentalBracesContent() {
               </ul>
               <p className="braces-aligner-note">
                 Prefer wire-free, removable transparent trays? Compare fixed brackets with{" "}
-                <Link href="/treatments/invisalign" className="text-link">
+                <Link href="/treatments/invisalign-clear-aligners" className="text-link">
                   Invisalign® &amp; Novoalign Clear Aligners <ArrowUpRight size={14} />
                 </Link>
               </p>
@@ -467,12 +467,12 @@ export function DentalBracesContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Orthodontic & Smile Design Team Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Orthodontic & Smile Design Team Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALISTS</span>
+                <span className="eyebrow"> CLINICAL SPECIALISTS</span>
                 <h2>Meet Your Orthodontic &amp; Smile Alignment Team in Malviya Nagar</h2>
               </div>
             </div>
@@ -602,7 +602,7 @@ export function DentalBracesContent() {
               </div>
             </div>
             <div className="whitening-related-grid">
-              <Link href="/treatments/invisalign">
+              <Link href="/treatments/invisalign-clear-aligners">
                 <strong>Wire-Free Transparent Trays</strong>
                 <span>
                   Invisalign® &amp; Novoalign Clear Aligners (Free 3D Scan) <ArrowUpRight size={16} />
@@ -614,7 +614,7 @@ export function DentalBracesContent() {
                   Kids Orthodontics in Malviya Nagar <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/teeth-retainer">
+              <Link href="/treatments/teeth-retainers">
                 <strong>Post-Braces Smile Protection</strong>
                 <span>
                   In-House Custom Teeth Retainers (24-Hour Delivery) <ArrowUpRight size={16} />

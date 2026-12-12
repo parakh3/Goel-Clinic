@@ -288,7 +288,7 @@ export function DentalBondingContent() {
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
               <Image
-                src="/images/clinic/patient-dentist.webp"
+                src="/images/clinic/tour-operatories.webp"
                 alt="Shade-matched composite resin layering and LED curing for dental bonding in South Delhi"
                 width={320}
                 height={190}
@@ -378,7 +378,7 @@ export function DentalBondingContent() {
                   <em>
                     Prefer closing gaps by moving your natural teeth without any composite or ceramic? Compare bonding
                     with{" "}
-                    <Link href="/treatments/invisalign" className="text-link">
+                    <Link href="/treatments/invisalign-clear-aligners" className="text-link">
                       Invisalign® &amp; Novoalign Clear Aligners <ArrowUpRight size={14} />
                     </Link>
                     .
@@ -442,12 +442,12 @@ export function DentalBondingContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Cosmetic Dentist Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Cosmetic Dentist Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALIST</span>
+                <span className="eyebrow"> CLINICAL SPECIALIST</span>
                 <h2>Meet Your Cosmetic &amp; Biomimetic Bonding Specialist in Malviya Nagar</h2>
               </div>
             </div>
@@ -558,7 +558,7 @@ export function DentalBondingContent() {
                   In-Office Teeth Whitening (Philips Zoom!) <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/invisalign">
+              <Link href="/treatments/invisalign-clear-aligners">
                 <strong>Close Wider Spaces Without Adding Resin</strong>
                 <span>
                   Invisalign® &amp; Novoalign Clear Aligners <ArrowUpRight size={16} />

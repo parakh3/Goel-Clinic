@@ -77,7 +77,7 @@ export function KidsRootCanalContent() {
     "@type": "MedicalProcedure",
     name: "Kids Root Canal Treatment (Pulpotomy & Pulpectomy) in Malviya Nagar, South Delhi",
     description:
-      "Kids root canals (₹4,000), young permanent tooth apexogenesis (₹4,500), and protective 3M (₹3,500) & tooth-colored zirconia kids crowns led by Dr. Shikha Goel (MDS Endodontics) and Dr. Parvesh Bhardwaj (MDS Pedodontics).",
+      "Kids root canals (₹4,000), young permanent tooth apexogenesis (₹4,500), and protective 3M (₹3,500) & tooth-colored zirconia kids crowns led by Dr. Shikha Goel (MDS Endodontics) and Dr. Pravesh Bhardwaj (MDS Pedodontics).",
     procedureType: "Pediatric Endodontics",
     performer: [
       {
@@ -87,7 +87,7 @@ export function KidsRootCanalContent() {
       },
       {
         "@type": "Physician",
-        name: "Dr. Parvesh Bhardwaj",
+        name: "Dr. Pravesh Bhardwaj",
         medicalSpecialty: "Pedodontics & Preventive Dentistry",
       },
     ],
@@ -121,7 +121,7 @@ export function KidsRootCanalContent() {
                 When deep tooth decay or injury reaches a child&apos;s tooth nerve, saving the natural tooth prevents
                 painful infections and protects the permanent adult tooth developing underneath. Led on-site by full-time
                 pulp specialist <strong>Dr. Shikha Goel (MDS Endodontics)</strong> alongside Pediatric Dentist{" "}
-                <strong>Dr. Parvesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental provides gentle{" "}
+                <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental provides gentle{" "}
                 <strong>Kids Root Canals (₹4,000)</strong>,{" "}
                 <strong>Young Permanent Tooth Apexogenesis (₹4,500)</strong>, and protective{" "}
                 <strong>3M™ or Tooth-Colored Metal-Free Kids Crowns</strong>—with Nitrous Oxide comfort care available
@@ -418,12 +418,12 @@ export function KidsRootCanalContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Endodontic & Pediatric Care Team Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Endodontic & Pediatric Care Team Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALISTS</span>
+                <span className="eyebrow"> CLINICAL SPECIALISTS</span>
                 <h2>Meet Your Endodontic &amp; Pediatric Dental Specialists in Malviya Nagar</h2>
               </div>
             </div>
@@ -461,14 +461,14 @@ export function KidsRootCanalContent() {
               <article className="whitening-specialist-grid braces-team-card">
                 <div
                   className="team-photo-placeholder braces-team-placeholder"
-                  aria-label="Dr. Parvesh Bhardwaj MDS Pedodontics in Malviya Nagar"
+                  aria-label="Dr. Pravesh Bhardwaj MDS Pedodontics in Malviya Nagar"
                 >
                   <span className="team-initials">PB</span>
-                  <span className="team-placeholder-label">Dr. Parvesh Bhardwaj</span>
+                  <span className="team-placeholder-label">Dr. Pravesh Bhardwaj</span>
                 </div>
                 <div>
                   <span className="eyebrow">CONSULTANT PEDIATRIC &amp; PREVENTIVE DENTIST · BY APPOINTMENT</span>
-                  <h3>Dr. Parvesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist (By Appointment)</h3>
+                  <h3>Dr. Pravesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist (By Appointment)</h3>
                   <p>
                     <strong>Qualifications:</strong> BDS, MDS (Pedodontics &amp; Preventive Dentistry)
                   </p>
@@ -477,12 +477,12 @@ export function KidsRootCanalContent() {
                   </p>
                   <p>
                     <strong>Child Behaviour &amp; Sedation Expertise:</strong> Available by scheduled appointment, Dr.
-                    Parvesh Bhardwaj works alongside Dr. Shikha Goel for anxious young patients—providing playful
+                    Pravesh Bhardwaj works alongside Dr. Shikha Goel for anxious young patients—providing playful
                     Tell-Show-Do guidance, pulp therapy, and{" "}
                     <strong>Nitrous Oxide conscious sedation / General Anaesthesia in OT setup</strong>.
                   </p>
                   <Link href="/about/team#dr-parvesh-bhardwaj" className="text-link">
-                    Know more about Dr. Parvesh Bhardwaj <ArrowUpRight size={16} />
+                    Know more about Dr. Pravesh Bhardwaj <ArrowUpRight size={16} />
                   </Link>
                 </div>
               </article>
@@ -502,7 +502,7 @@ export function KidsRootCanalContent() {
 
             <figure className="whitening-diagnostic-visual">
               <Image
-                src="/images/clinic/patient-dentist.webp"
+                src="/images/clinic/kids-checkup.webp"
                 alt="Gentle pediatric dental care and Nitrous Oxide relaxation for children at Goel Dental Delhi"
                 width={320}
                 height={190}

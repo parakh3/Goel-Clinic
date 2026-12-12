@@ -15,10 +15,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/credibility",
     "/treatments",
     "/treatments/general-dentistry",
+    "/treatments/teeth-cleaning-scaling",
+    "/treatments/night-guard",
+    "/treatments/tooth-colored-fillings",
+    "/treatments/inlays-and-onlays",
+    "/treatments/root-canal-treatment",
+    "/treatments/dental-crowns",
+    "/treatments/dental-bridges",
     "/treatments/teeth-whitening",
     "/treatments/dental-bonding",
     "/treatments/dental-veneers",
     "/treatments/dental-braces",
+    "/treatments/invisalign-clear-aligners",
+    "/treatments/teeth-retainers",
+    "/treatments/dental-implants",
+    "/treatments/non-surgical-tooth-extraction",
+    "/treatments/wisdom-tooth-extraction",
     "/treatments/kids-fillings",
     "/treatments/kids-orthodontics",
     "/treatments/kids-root-canal-treatment",
@@ -41,11 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       route === ""
         ? 1
-        : route.includes("teeth-whitening") ||
-          route.includes("dental-braces") ||
-          route.includes("dental-bonding") ||
-          route.includes("dental-veneers") ||
-          route.includes("kids-")
+        : route.startsWith("/treatments/") && route !== "/treatments/made-in-india-aligners" && route !== "/treatments/denture" && route !== "/treatments/post-and-core"
         ? 0.9
         : 0.8,
   }));

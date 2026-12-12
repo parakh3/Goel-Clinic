@@ -37,7 +37,7 @@ const TELL_SHOW_DO_STEPS = [
   [
     "01",
     "Playful \"Tell-Show-Do\" Introduction (5 Mins)",
-    "Before starting, Dr. Parvesh shows your child the \"tooth mirror,\" \"water whistle,\" and \"sleepy tooth jelly\" in kid-friendly words so there are zero surprises.",
+    "Before starting, Dr. Pravesh shows your child the \"tooth mirror,\" \"water whistle,\" and \"sleepy tooth jelly\" in kid-friendly words so there are zero surprises.",
   ],
   [
     "02",
@@ -99,11 +99,11 @@ export function KidsFillingsContent() {
     "@type": "MedicalProcedure",
     name: "Kids Tooth Fillings & Sealants in Malviya Nagar, South Delhi",
     description:
-      "Tear-free kids tooth fillings (₹1,500–₹2,000/tooth) and preventive pit & fissure sealants (₹2,500/arch) led by Dr. Parvesh Bhardwaj (MDS Pedodontics).",
+      "Tear-free kids tooth fillings (₹1,500–₹2,000/tooth) and preventive pit & fissure sealants (₹2,500/arch) led by Dr. Pravesh Bhardwaj (MDS Pedodontics).",
     procedureType: "Pediatric Dentistry",
     performer: {
       "@type": "Physician",
-      name: "Dr. Parvesh Bhardwaj",
+      name: "Dr. Pravesh Bhardwaj",
       medicalSpecialty: "Pedodontics & Preventive Dentistry",
     },
     availableAtOrFrom: {
@@ -134,7 +134,7 @@ export function KidsFillingsContent() {
               <h1>Kids Tooth Fillings &amp; Sealants in Malviya Nagar, South Delhi</h1>
               <p>
                 Protect your child&apos;s milk teeth and developing permanent smile in a calm, tear-free environment.
-                Treated by Pediatric Dentist <strong>Dr. Parvesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental
+                Treated by Pediatric Dentist <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental
                 offers bioactive <strong>fluoride-releasing fillings</strong>, seamless{" "}
                 <strong>tooth-colored composites</strong>, and fun <strong>colorful glitter fillings</strong> (
                 <strong>₹1,500 – ₹2,000 per tooth</strong>), alongside preventive{" "}
@@ -258,7 +258,7 @@ export function KidsFillingsContent() {
             </div>
             <p className="whitening-section-intro">
               A child&apos;s early dental visits shape how they feel about dental care for life. With a warm,
-              patient-paced approach, <strong>Dr. Parvesh Bhardwaj</strong> uses child-friendly guidance so appointments
+              patient-paced approach, <strong>Dr. Pravesh Bhardwaj</strong> uses child-friendly guidance so appointments
               feel playful rather than clinical:
             </p>
 
@@ -276,7 +276,7 @@ export function KidsFillingsContent() {
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
               <Image
-                src="/images/clinic/patient-dentist.webp"
+                src="/images/clinic/kids-checkup.webp"
                 alt="Dr. Pravesh Bhardwaj MDS Pedodontist using gentle tell-show-do technique for kids tooth filling in Delhi"
                 width={320}
                 height={190}
@@ -366,14 +366,14 @@ export function KidsFillingsContent() {
                 <h3>First Cavity Checkup or Nervous Child?</h3>
                 <p>
                   Schedule a calm, unhurried visit with{" "}
-                  <strong>Dr. Parvesh Bhardwaj (MDS Pedodontics)</strong> or{" "}
+                  <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong> or{" "}
                   <strong>Dr. Shikha Goel (MDS Endodontics)</strong> at our Malviya Nagar clinic—we always explain
                   treatment options and exact fees to parents before starting.{" "}
                   <Link
                     href="/about/team#dr-parvesh-bhardwaj"
                     style={{ color: "#ffb879", textDecoration: "underline" }}
                   >
-                    Know more about Dr. Parvesh Bhardwaj
+                    Know more about Dr. Pravesh Bhardwaj
                   </Link>
                 </p>
                 <div style={{ marginTop: 18 }}>
@@ -385,7 +385,7 @@ export function KidsFillingsContent() {
                     category="kids_fillings"
                     concern="Kids"
                     note="Kids Tooth Fillings & Sealants Visit"
-                    whatsappText="Hi Goel Dental, I would like to book a gentle kids cavity checkup with Dr. Parvesh Bhardwaj."
+                    whatsappText="Hi Goel Dental, I would like to book a gentle kids cavity checkup with Dr. Pravesh Bhardwaj."
                   />
                 </div>
               </div>
@@ -393,12 +393,12 @@ export function KidsFillingsContent() {
           </div>
         </section>
 
-        {/* Block 6: Lead Pediatric Dentist Card (E-E-A-T Trust Signal) */}
+        {/* Block 6: Lead Pediatric Dentist Card ( Trust Signal) */}
         <section className="section-pad whitening-specialist">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">E-E-A-T CLINICAL SPECIALIST</span>
+                <span className="eyebrow"> CLINICAL SPECIALIST</span>
                 <h2>Meet Your Pediatric Dentistry Specialist in Malviya Nagar</h2>
               </div>
             </div>
@@ -409,11 +409,11 @@ export function KidsFillingsContent() {
                 aria-label="Dr. Pravesh Bhardwaj MDS Pediatric Dentist in Malviya Nagar South Delhi"
               >
                 <span className="team-initials">PB</span>
-                <span className="team-placeholder-label">Dr. Parvesh Bhardwaj</span>
+                <span className="team-placeholder-label">Dr. Pravesh Bhardwaj</span>
               </div>
               <div>
                 <span className="eyebrow">CONSULTANT PEDIATRIC &amp; PREVENTIVE DENTIST</span>
-                <h3>Dr. Parvesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>
+                <h3>Dr. Pravesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>
                 <p>
                   <strong>Qualifications:</strong> BDS, MDS (Pedodontics &amp; Preventive Dentistry)
                 </p>
@@ -421,7 +421,7 @@ export function KidsFillingsContent() {
                   <strong>Registration:</strong> Delhi State Dental Council Reg. No. <strong>A-13171</strong>
                 </p>
                 <p>
-                  <strong>Pediatric Expertise:</strong> Dr. Parvesh Bhardwaj leads children&apos;s dental care at Goel
+                  <strong>Pediatric Expertise:</strong> Dr. Pravesh Bhardwaj leads children&apos;s dental care at Goel
                   Dental—specializing in tear-free cavity fillings, preventive pit and fissure sealants, pulp therapy
                   (kids&apos; root canals), habit-breaking appliances, and{" "}
                   <strong>Nitrous Oxide conscious sedation</strong> for anxious young patients and complex cases in OT
@@ -429,7 +429,7 @@ export function KidsFillingsContent() {
                   confident, cavity-free smiles.
                 </p>
                 <Link href="/about/team#dr-parvesh-bhardwaj" className="text-link">
-                  Know more about Dr. Parvesh Bhardwaj <ArrowUpRight size={16} />
+                  Know more about Dr. Pravesh Bhardwaj <ArrowUpRight size={16} />
                 </Link>
               </div>
             </article>
@@ -517,7 +517,7 @@ export function KidsFillingsContent() {
                   Kids Orthodontics in Malviya Nagar <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/treatments/tooth-coloured-fillings">
+              <Link href="/treatments/tooth-colored-fillings">
                 <strong>For Adult &amp; Permanent Tooth Cavities</strong>
                 <span>
                   Tooth-Colored Composite Fillings <ArrowUpRight size={16} />

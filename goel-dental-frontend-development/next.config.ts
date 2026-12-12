@@ -75,6 +75,41 @@ const nextConfig: NextConfig = {
         destination: "/treatments/dental-braces",
         permanent: true,
       },
+      {
+        source: "/treatments/invisalign",
+        destination: "/treatments/invisalign-clear-aligners",
+        permanent: true,
+      },
+      {
+        source: "/treatments/root-canal",
+        destination: "/treatments/root-canal-treatment",
+        permanent: true,
+      },
+      {
+        source: "/treatments/dental-bridge",
+        destination: "/treatments/dental-bridges",
+        permanent: true,
+      },
+      {
+        source: "/treatments/scaling-and-polishing",
+        destination: "/treatments/teeth-cleaning-scaling",
+        permanent: true,
+      },
+      {
+        source: "/treatments/tooth-coloured-fillings",
+        destination: "/treatments/tooth-colored-fillings",
+        permanent: true,
+      },
+      {
+        source: "/treatments/teeth-retainer",
+        destination: "/treatments/teeth-retainers",
+        permanent: true,
+      },
+      {
+        source: "/treatments/wisdom-teeth-extraction",
+        destination: "/treatments/wisdom-tooth-extraction",
+        permanent: true,
+      },
     ];
   },
 };

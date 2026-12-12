@@ -46,7 +46,7 @@ export default function ContactPage() {
                 <iframe
                   title="Goel Dental Malviya Nagar Google Business Profile Map"
                   src={CLINIC_INFO.malviyaNagar.mapEmbedUrl}
-                  loading="lazy"
+                  loading="eager"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="gd-map-iframe"
                 />

@@ -27,6 +27,7 @@ export interface DedicatedTreatmentSpec {
     performers: { name: string; specialty: string }[];
   };
   hero: {
+    parentCrumb?: { label: string; href: string };
     breadcrumbLabel: string;
     eyebrow: string;
     h1: string;
@@ -74,6 +75,7 @@ export interface DedicatedTreatmentSpec {
     intro: RichContent;
     tables: {
       title?: string;
+      subtitle?: RichContent;
       headers: string[];
       rows: RichContent[][];
       afterNote?: RichContent;
@@ -213,7 +215,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               <Breadcrumbs
                 items={[
                   { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
+                  spec.hero.parentCrumb ?? { label: "Treatments", href: "/treatments" },
                   { label: spec.hero.breadcrumbLabel },
                 ]}
               />
@@ -444,9 +446,14 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
             {spec.pricing.tables.map((table, tIdx) => (
               <div key={tIdx} style={{ marginTop: tIdx === 0 ? 0 : 28 }}>
                 {table.title && (
-                  <h3 style={{ font: "700 20px/1.3 var(--heading)", marginBottom: 14 }}>
+                  <h3 style={{ font: "700 20px/1.3 var(--heading)", marginBottom: table.subtitle ? 6 : 14 }}>
                     {table.title}
                   </h3>
+                )}
+                {table.subtitle && (
+                  <p className="whitening-section-intro" style={{ marginBottom: 14, fontStyle: "italic" }}>
+                    <RichText content={table.subtitle} />
+                  </p>
                 )}
                 <div className="whitening-table-wrap">
                   <table className="whitening-table">
@@ -711,8 +718,8 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               <ShieldCheck size={14} /> GOEL DENTAL · MALVIYA NAGAR, SOUTH DELHI
             </span>
             <h2>{spec.finalCta.heading}</h2>
-            <p>Visit Goel Dental at 14/185, Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
-            <p>Clinic Hours: Saturday – Thursday, 9:30 AM – 8:00 PM (Closed on Fridays)</p>
+            <p>Visit Goel Dental at {CLINIC_INFO.malviyaNagar.shortAddress}</p>
+            <p>Clinic Hours: {CLINIC_INFO.hoursPrimary} (Sunday Open · Closed on Fridays)</p>
             <TreatmentCtaGroup
               location="final_cta"
               variant="dark"

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import {
   ABOUT_NAV_ITEMS,
+  ADVANCED_NAV_GROUPS,
   ADVANCED_NAV_ITEMS,
   TREATMENTS_NAV_ITEMS,
   type NavLinkItem,
@@ -51,8 +52,9 @@ function getTreatmentIcon(group?: string): LucideIcon {
 }
 
 function getAdvancedIcon(group?: string): LucideIcon {
-  if (group === "CAD/CAM & 3D") return Cpu;
-  if (group === "Implants & Surgery") return Layers;
+  if (group === "Chairside CEREC Same-Day Suite") return Cpu;
+  if (group === "3D Digital Smile and Lab Suite" || group === "3D Digital Smile & Lab Suite") return Sparkles;
+  if (group === "Complex Full Arch & Surgical Implantology" || group === "Complex Full-Arch & Surgical Implantology") return Layers;
   return Microscope;
 }
 
@@ -162,19 +164,58 @@ export function TreatmentsMegaMenu() {
 
 export function AdvancedMegaMenu() {
   return (
-    <MegaMenuPanel
-      imageSrc="/images/clinic/tour-digital-zone.webp"
-      imageAlt="CEREC CAD/CAM and Robotic Dentistry at Goel Dental"
-      eyebrow="DIGITAL & MICROSCOPIC STUDIO"
-      title="Advanced Dental Solutions"
-      description="Explore world-class dental technology for better, safer, same-day treatments."
-      viewAllHref="/advanced-dentistry"
-      viewAllLabel={`View All Advanced Dentistry (${ADVANCED_NAV_ITEMS.length})`}
-      secondaryHref="/about/technology"
-      secondaryLabel="See 19 Clinical Systems"
-      items={ADVANCED_NAV_ITEMS}
-      columns={3}
-      getIcon={(item) => getAdvancedIcon(item.group)}
-    />
+    <div className="mega-menu mega-menu-unified mega-menu-advanced">
+      <div className="mega-intro">
+        <div className="mega-feature-thumb">
+          <Image
+            src="/images/clinic/tour-digital-zone.webp"
+            alt="CEREC CAD/CAM and Robotic Dentistry at Goel Dental"
+            width={320}
+            height={140}
+          />
+        </div>
+        <span className="eyebrow">DIGITAL &amp; MICROSCOPIC STUDIO</span>
+        <h3>Advanced Dental Solutions</h3>
+        <p>Explore 16 specialized technologies clustered across four clinical suites for safer, same-day care.</p>
+        <div className="mega-intro-links">
+          <Link href="/advanced-dentistry" className="mega-view-all" style={{ paddingLeft: 0 }}>
+            <span>View All Advanced Dentistry ({ADVANCED_NAV_ITEMS.length})</span>
+            <ArrowRight size={15} />
+          </Link>
+          <Link href="/about/technology" className="text-link" style={{ width: "fit-content" }}>
+            <Sparkles size={13} /> See 19 Clinical Systems <ArrowUpRight size={14} />
+          </Link>
+        </div>
+      </div>
+
+      <div className="mega-clusters">
+        {ADVANCED_NAV_GROUPS.map((cluster) => {
+          const ClusterIcon = getAdvancedIcon(cluster.title);
+          return (
+            <div
+              key={cluster.title}
+              className="mega-cluster-card"
+              style={{ borderColor: cluster.border }}
+            >
+              <div
+                className="mega-cluster-head"
+                style={{ background: cluster.bg, color: cluster.accent, borderBottomColor: cluster.border }}
+              >
+                <ClusterIcon size={14} />
+                <span>{cluster.title}</span>
+              </div>
+              <div className="mega-cluster-list">
+                {cluster.items.map((item) => (
+                  <Link key={item.href} href={item.href} className="mega-cluster-link">
+                    <span>{item.label}</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

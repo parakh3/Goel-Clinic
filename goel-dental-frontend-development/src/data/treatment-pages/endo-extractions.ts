@@ -309,8 +309,8 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       },
       {
         badge: "One-Day Completion",
-        label: "Single-Sitting Root Canal & Same-Day Crown",
-        href: "/advanced-dentistry/single-sitting-root-canal-and-crown",
+        label: "Single-Sitting Root Canal Treatment",
+        href: "/advanced-dentistry/single-sitting-root-canal",
       },
       {
         badge: "Severely Broken Tooth Structure?",

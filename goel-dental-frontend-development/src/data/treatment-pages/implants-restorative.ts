@@ -127,9 +127,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
           " — Fixed full-jaw replacement supported by 4 or 6 strategically angled implants.",
         ],
         [
-          { link: { label: "Zygomatic", href: "/advanced-dentistry/zygomatic-dental-implants" } },
-          " & ",
-          { link: { label: "Pterygoid Implants", href: "/advanced-dentistry/pterygoid-dental-implants" } },
+          { link: { label: "Zygomatic & Pterygoid Implants", href: "/advanced-dentistry/zygomatic-pterygoid-dental-implants" } },
           " — Graftless fixed-teeth solutions for severe upper jawbone loss, handled in-house with our Senior Maxillofacial Panel.",
         ],
         [
@@ -325,7 +323,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
       {
         badge: "Severe Upper Jaw Bone Loss",
         label: "Zygomatic & Pterygoid Implants",
-        href: "/advanced-dentistry/zygomatic-dental-implants",
+        href: "/advanced-dentistry/zygomatic-pterygoid-dental-implants",
       },
       {
         badge: "Non-Surgical Gap Alternative",

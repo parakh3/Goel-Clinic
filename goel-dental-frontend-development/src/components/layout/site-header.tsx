@@ -8,6 +8,7 @@ import { ArrowRight, ChevronDown, MapPin, Menu, Phone, ShieldCheck, Star, X } fr
 import { CLINIC_INFO } from "@/data/clinic";
 import {
   ABOUT_NAV_ITEMS,
+  ADVANCED_NAV_GROUPS,
   ADVANCED_NAV_ITEMS,
   TREATMENTS_NAV_ITEMS,
 } from "@/data/navigation";
@@ -210,10 +211,20 @@ export function SiteHeader() {
               <Link href="/advanced-dentistry" onClick={closeMenu}>
                 All Advanced Dentistry
               </Link>
-              {ADVANCED_NAV_ITEMS.map((item) => (
-                <Link key={item.href} href={item.href} onClick={closeMenu}>
-                  {item.label}
-                </Link>
+              {ADVANCED_NAV_GROUPS.map((cluster) => (
+                <div key={cluster.title} className="mobile-submenu-cluster">
+                  <span
+                    className="mobile-submenu-group"
+                    style={{ color: cluster.accent, borderLeftColor: cluster.accent }}
+                  >
+                    {cluster.title}
+                  </span>
+                  {cluster.items.map((item) => (
+                    <Link key={item.href} href={item.href} onClick={closeMenu}>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               ))}
             </div>
           )}

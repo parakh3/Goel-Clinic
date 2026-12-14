@@ -38,14 +38,20 @@ function pickIcon(group: string) {
     case "Orthodontics":
       return Smile;
     case "Implants & Surgery":
+    case "Complex Full-Arch & Surgical Implantology":
+    case "Complex Full Arch & Surgical Implantology":
       return Layers;
     case "Restorative Care":
       return Stethoscope;
     case "Preventive Care":
       return HeartHandshake;
     case "CAD/CAM & 3D":
+    case "Chairside CEREC Same-Day Suite":
+    case "3D Digital Smile & Lab Suite":
+    case "3D Digital Smile and Lab Suite":
       return Cpu;
     case "Microscopic & Laser":
+    case "Advanced Tooth Saving Procedures":
       return Microscope;
     default:
       return group.includes("Surgery") ? ShieldCheck : Sparkles;

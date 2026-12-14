@@ -563,10 +563,10 @@ export const HEADER_ADVANCED_LINKS = [
   { label: "Same Day CAD/CAM Crown", href: "/advanced-dentistry/same-day-cad-cam-crown" },
   { label: "3D Smile Analysis", href: "/advanced-dentistry/3d-smile-analysis" },
   { label: "3D Printed Prosthesis", href: "/advanced-dentistry/3d-printed-dental-prosthesis" },
-  { label: "Single Sitting RCT & Crown", href: "/advanced-dentistry/single-sitting-root-canal-and-crown" },
+  { label: "Single Sitting Root Canal", href: "/advanced-dentistry/single-sitting-root-canal" },
   { label: "Robotic Implant Dentistry", href: "/advanced-dentistry/robotic-dentistry" },
   { label: "All-on-4 / 6 Dental Implants", href: "/advanced-dentistry/all-on-4-6-dental-implants" },
-  { label: "Zygomatic Dental Implants", href: "/advanced-dentistry/zygomatic-dental-implants" },
+  { label: "Zygomatic & Pterygoid Implants", href: "/advanced-dentistry/zygomatic-pterygoid-dental-implants" },
   { label: "Front Teeth Cosmetic Care", href: "/advanced-dentistry/front-teeth-cosmetic-dentistry" },
 ];
 

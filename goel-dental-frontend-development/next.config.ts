@@ -110,6 +110,43 @@ const nextConfig: NextConfig = {
         destination: "/treatments/wisdom-tooth-extraction",
         permanent: true,
       },
+      {
+        source: "/microscopic-root-canal-treatment.html",
+        destination: "/advanced-dentistry/microscopic-root-canal",
+        permanent: true,
+      },
+      {
+        source: "/single-sitting-root-canal-treatment.html",
+        destination: "/advanced-dentistry/single-sitting-root-canal",
+        permanent: true,
+      },
+      {
+        source: "/ems-gbt-teeth-cleaning.html",
+        destination: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
+        permanent: true,
+      },
+      {
+        source: "/microscopic-root-canal-treatment",
+        destination: "/advanced-dentistry/microscopic-root-canal",
+        permanent: true,
+      },
+      {
+        source: "/advanced-dentistry/single-sitting-root-canal-and-crown",
+        destination: "/advanced-dentistry/single-sitting-root-canal",
+        permanent: true,
+      },
+      {
+        source: "/advanced-dentistry/zygomatic-dental-implants",
+        destination: "/advanced-dentistry/zygomatic-pterygoid-dental-implants",
+        permanent: true,
+      },
+      {
+        source: "/advanced-dentistry/pterygoid-dental-implants",
+        destination: "/advanced-dentistry/zygomatic-pterygoid-dental-implants",
+        permanent: true,
+      },
+      { source: "/advanced-dentistry/Same-Day-Cad-Cam-Ceramic-Zirconia-Crown", destination: "/advanced-dentistry/same-day-cad-cam-crown", permanent: true },
+      { source: "/advanced-dentistry/Same-Day-Cad-Cam-Teeth-Bridge", destination: "/advanced-dentistry/same-day-cad-cam-bridge", permanent: true },
     ];
   },
 };

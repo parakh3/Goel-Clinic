@@ -54,6 +54,38 @@ export const ADVANCED_NAV_ITEMS: NavLinkItem[] = ADVANCED_TREATMENTS.map((t) => 
   group: t.group,
 }));
 
+export const ADVANCED_GROUP_ORDER = [
+  {
+    title: "Advanced Tooth Saving Procedures",
+    accent: "#127c42",
+    bg: "#f0faf4",
+    border: "#bce3cb",
+  },
+  {
+    title: "Chairside CEREC Same-Day Suite",
+    accent: "#9b5e00",
+    bg: "#fef9eb",
+    border: "#edd89d",
+  },
+  {
+    title: "3D Digital Smile and Lab Suite",
+    accent: "#2d6a3e",
+    bg: "#f3f9f0",
+    border: "#cae1c1",
+  },
+  {
+    title: "Complex Full Arch & Surgical Implantology",
+    accent: "#155091",
+    bg: "#eef5fc",
+    border: "#c2daf2",
+  },
+] as const;
+
+export const ADVANCED_NAV_GROUPS = ADVANCED_GROUP_ORDER.map((grp) => ({
+  ...grp,
+  items: ADVANCED_NAV_ITEMS.filter((item) => item.group === grp.title),
+}));
+
 export const TOP_LEVEL_NAV = [
   { label: "Home", href: "/" },
   { label: "About Goel Dental", href: "/about", key: "about" as const },

@@ -11,7 +11,7 @@ import { BookAppointmentButton } from "@/components/forms/booking-provider";
 export const metadata: Metadata = {
   title: "Advanced Dentistry in South Delhi | Microscopic, CEREC & Robotic Care",
   description:
-    "Explore 18 advanced dental procedures at Goel Dental: 25× microscopic root canals, Swiss EMS GBT Airflow, same-day CEREC CAD/CAM crowns, Claronav robotic implants, All-on-4/6 & RayFace 3D smile analysis.",
+    "Explore 16 advanced dental treatments across four specialties at Goel Dental: microscopic & tooth-saving care, same-day CEREC, 3D digital smile planning, and complex implant surgery.",
   alternates: { canonical: "/advanced-dentistry" },
 };
 

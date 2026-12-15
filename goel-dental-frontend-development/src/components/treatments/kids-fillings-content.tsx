@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -481,17 +482,9 @@ export function KidsFillingsContent() {
                 <h2>Kids Tooth Fillings &amp; Sealants FAQs for Parents in Delhi</h2>
               </div>
             </div>
-            <div className="whitening-faq-list">
-              {KIDS_FILLINGS_FAQS.map(([q, a]) => (
-                <details key={q}>
-                  <summary>
-                    {q}
-                    <ChevronDown size={18} />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              items={KIDS_FILLINGS_FAQS.map(([question, answer]) => ({ question, answer }))}
+            />
           </div>
         </section>
 

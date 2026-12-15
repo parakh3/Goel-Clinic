@@ -64,7 +64,7 @@ const EXTRA_CARDS: DirectoryEntry[] = [
     group: "Preventive Care",
     shortTitle: "Teeth Cleaning & Scaling",
     priceLabel: "₹1,800 – ₹2,500",
-    summary: "Piezo ultrasonic scaling & polishing (Code: GD-TSP — 10% Off 1 / 15% Off 2) and deep gum scaling.",
+    summary: "Piezo ultrasonic scaling & polishing (10% Off 1 / 15% Off 2) and deep gum scaling.",
   },
   {
     slug: "night-guard",
@@ -95,8 +95,8 @@ const EXTRA_CARDS: DirectoryEntry[] = [
     href: "/treatments/root-canal-treatment",
     group: "Restorative Care",
     shortTitle: "Root Canal Treatment",
-    priceLabel: "₹3,500 onward",
-    summary: "1–2 visit MDS Endodontic RCT (₹3,500–₹6,500), Re-RCT & Microscopic RCT with Same-Day CEREC Crown offer.",
+    priceLabel: "₹4,500 onward",
+    summary: "1–2 visit MDS Endodontic RCT (₹4,500–₹6,500), Re-RCT & Microscopic RCT with Same-Day CEREC Crown offer.",
   },
   {
     slug: "dental-crowns",

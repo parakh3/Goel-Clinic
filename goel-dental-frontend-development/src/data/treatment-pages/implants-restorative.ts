@@ -249,9 +249,9 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-im01",
-        title: "Case ID #GD-IM01: 3D CBCT-Planned Implants & CAD/CAM Ceramic Crowns",
+        title: "3D CBCT-Planned Implants & CAD/CAM Ceramic Crowns",
         system: "Osstem Implants + CEREC Ti-Base Crowns",
-        shadeOrResult: "Case ID #GD-IM01",
+        shadeOrResult: "CBCT-Planned · CAD/CAM",
         summary:
           "Missing posterior molar and front tooth restored using 3D CBCT-planned Osstem implants and custom CAD/CAM ceramic crowns (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -568,9 +568,9 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-io01",
-        title: "Case ID #GD-IO01: Single-Visit CEREC Emax Ceramic Inlay",
+        title: "Single-Visit CEREC Emax Ceramic Inlay",
         system: "Dentsply Sirona CEREC Emax",
-        shadeOrResult: "Case ID #GD-IO01 · 60 Mins",
+        shadeOrResult: "Single Visit · 60 Mins",
         summary:
           "Single-visit replacement of a failing molar filling with a custom CEREC Emax ceramic inlay (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-cleaning-before.webp",
@@ -858,9 +858,9 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-cr01",
-        title: "Case ID #GD-CR01: Chairside CEREC Emax Single-Visit Crowns",
+        title: "Chairside CEREC Emax Single-Visit Crowns",
         system: "Dentsply Sirona CEREC Emax",
-        shadeOrResult: "Case ID #GD-CR01 · Single Visit",
+        shadeOrResult: "Single Visit · CEREC Emax",
         summary:
           "Discolored front tooth and fractured molar restored using chairside CEREC Emax crowns in a single appointment (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -1224,9 +1224,9 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-br01",
-        title: "Case ID #GD-BR01: Metal-Free Zirconia / Emax Fixed Bridge",
+        title: "Metal-Free Zirconia / Emax Fixed Bridge",
         system: "Digital Metal-Free Zirconia / Emax Bridge",
-        shadeOrResult: "Case ID #GD-BR01",
+        shadeOrResult: "Metal-Free · Zirconia / Emax",
         summary:
           "Missing front/premolar tooth gap and old dark-margined bridge replaced with a metal-free Zirconia / Emax fixed bridge (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",

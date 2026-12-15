@@ -216,9 +216,9 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-al01",
-        title: "Case ID #GD-AL01: Midline Front Teeth Gap Closure",
+        title: "Midline Front Teeth Gap Closure",
         system: "Custom Clear Aligners",
-        shadeOrResult: "Case ID #GD-AL01",
+        shadeOrResult: "Wire-Free · 3D Planned",
         summary: "Midline front teeth gap closure using custom clear aligners (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-invisalign-before.webp",
         afterImage: "/images/clinic/ba-invisalign-after.webp",
@@ -229,9 +229,9 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
       },
       {
         id: "gd-al02",
-        title: "Case ID #GD-AL02: Outward-Protruding Front Teeth Alignment",
+        title: "Outward-Protruding Front Teeth Alignment",
         system: "Invisalign® Clear Aligners",
-        shadeOrResult: "Case ID #GD-AL02",
+        shadeOrResult: "Invisalign® · Alignment",
         summary: "Outward-protruding front teeth alignment without braces (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",
         afterImage: "/images/clinic/ba-veneers-after.webp",
@@ -242,9 +242,9 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
       },
       {
         id: "gd-al03",
-        title: "Case ID #GD-AL03: Generalized Spacing & Arch Symmetry",
+        title: "Generalized Spacing & Arch Symmetry",
         system: "3D-Planned Clear Aligners",
-        shadeOrResult: "Case ID #GD-AL03",
+        shadeOrResult: "3D-Planned · Arch Symmetry",
         summary: "Generalized spacing and arch symmetry correction (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-cleaning-before.webp",
         afterImage: "/images/clinic/ba-cleaning-after.webp",
@@ -827,13 +827,13 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
   schema: {
     name: "Teeth Cleaning and Scaling in Malviya Nagar, South Delhi",
     description:
-      "Ultrasonic scaling and enamel polishing in Malviya Nagar, South Delhi starting at ₹1,800 (10% Off 1 Person / 15% Off 2 People with Code GD-TSP), deep gum scaling ₹1,500/quadrant.",
+      "Ultrasonic scaling and enamel polishing in Malviya Nagar, South Delhi starting at ₹1,800 (10% Off 1 Person / 15% Off 2 People), deep gum scaling ₹1,500/quadrant.",
     procedureType: "Preventive Periodontal Hygiene",
     performers: [{ name: "Dr. Shikha Goel", specialty: "Conservative Dentistry & Preventive Care" }],
   },
   hero: {
     breadcrumbLabel: "Teeth Cleaning & Scaling",
-    eyebrow: "PIEZO ULTRASONIC SCALING & POLISHING · CODE GD-TSP",
+    eyebrow: "PIEZO ULTRASONIC SCALING & POLISHING",
     h1: "Teeth Cleaning and Scaling in Malviya Nagar, South Delhi",
     lead: [
       "Remove stubborn plaque, hardened tartar, and surface stains in a single ",
@@ -850,10 +850,9 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
       bookEvent: "book_appointment",
       category: "teeth_cleaning_scaling",
       concern: "Cleaning/GBT",
-      note: "Ultrasonic Teeth Cleaning & Scaling (Code: GD-TSP)",
-      whatsappText: "Hi Goel Dental, I would like to book Teeth Cleaning & Scaling (Code: GD-TSP — 10% Off 1 / 15% Off 2).",
-      checkOfferLabel: "Check Offer",
-      checkOfferSublabel: "Unlock 10%–15% Off (Code: GD-TSP)",
+      note: "Ultrasonic Teeth Cleaning & Scaling",
+      whatsappText: "Hi Goel Dental, I would like to book Teeth Cleaning & Scaling (10% Off 1 / 15% Off 2).",
+      checkOfferLabel: "Check Offer (10%–15% Off)",
       checkOfferMode: "scaling",
     },
   },
@@ -944,12 +943,12 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
       },
     ],
     banner: {
-      eyebrow: "SPECIAL ONLINE HYGIENE OFFER · CODE: GD-TSP",
+      eyebrow: "SPECIAL ONLINE HYGIENE OFFER",
       heading: "Special Online Hygiene Offer Available Today",
-      copy: "Planning a solo hygiene visit or booking together with your partner or family member? Enter your name and mobile number to unlock an instant 10% off for 1 person or 15% off for 2 people on ultrasonic scaling and polishing (Code: GD-TSP).",
+      copy: "Planning a solo hygiene visit or booking together with your partner or family member? Enter your name and mobile number to unlock an instant 10% off for 1 person or 15% off for 2 people on ultrasonic scaling and polishing.",
       bookLabel: "Book Appointment",
-      note: "Scaling & Polishing — Code GD-TSP",
-      whatsappText: "Hi Goel Dental, I want to unlock the GD-TSP Scaling & Polishing Offer (10% Off 1 / 15% Off 2).",
+      note: "Scaling & Polishing",
+      whatsappText: "Hi Goel Dental, I want to unlock the Scaling & Polishing Offer (10% Off 1 / 15% Off 2).",
       checkOfferLabel: "Check Offer (10%–15% Off)",
       checkOfferMode: "scaling",
     },
@@ -981,9 +980,9 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-sc01",
-        title: "Case ID #GD-SC01: Lower Anterior Calculus & Coffee/Tea Stain Removal",
+        title: "Lower Anterior Calculus & Coffee/Tea Stain Removal",
         system: "Piezo Ultrasonic Scaling & Polishing",
-        shadeOrResult: "Case ID #GD-SC01 · 35 Mins",
+        shadeOrResult: "Single Visit · 35 Mins",
         summary:
           "Lower anterior calculus and tea/coffee stain removal after a single 35-minute Ultrasonic Scaling & Polishing session (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-cleaning-before.webp",
@@ -1009,7 +1008,12 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
       {
         question: "1. How much does teeth scaling and polishing cost in Delhi?",
         answer:
-          "At Goel Dental in Malviya Nagar, routine ultrasonic teeth scaling and polishing costs between ₹1,800 and ₹2,500 per person, depending on tartar buildup and staining. Booking for two people automatically includes a 15% discount (click Check Offer above to unlock up to 15% off with Code GD-TSP).",
+          "At Goel Dental in Malviya Nagar, routine ultrasonic teeth scaling and polishing costs between ₹1,800 and ₹2,500 per person, depending on tartar buildup and staining. Booking for two people automatically includes a 15% discount (click Check Offer to unlock up to 15% off).",
+        answerRich: [
+          "At Goel Dental in Malviya Nagar, routine ultrasonic teeth scaling and polishing costs between ₹1,800 and ₹2,500 per person, depending on tartar buildup and staining. Booking for two people automatically includes a 15% discount (click ",
+          { modalOffer: { label: "Check Offer", mode: "scaling" } },
+          " to unlock up to 15% off).",
+        ],
       },
       {
         question: "2. What is the cost of deep cleaning and root planing in Delhi?",
@@ -1041,6 +1045,9 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
   related: {
     eyebrow: "SENSITIVE TEETH, BRACES, VENEERS OR IMPLANTS?",
     heading: "Looking for an Ultra-Gentle Cleaning Option?",
+    intro: {
+      strike: "You may also like to know about our advanced, warm-water airflow cleaning method:",
+    },
     links: [
       {
         badge: "Warm-Water Swiss Biofilm Care",
@@ -1057,8 +1064,8 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
   finalCta: {
     heading: "Ready for a cleaner, healthier smile?",
     bookLabel: "Book Appointment",
-    note: "Ultrasonic Scaling & Polishing — GD-TSP",
-    checkOfferLabel: "Check Offer (10%–15% Off · GD-TSP)",
+    note: "Ultrasonic Scaling & Polishing",
+    checkOfferLabel: "Check Offer (10%–15% Off)",
     checkOfferMode: "scaling",
   },
 };
@@ -1154,6 +1161,32 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
           "Your bite is checked with articulating paper and polished smooth so the restored tooth feels completely natural immediately.",
       },
     ],
+    stepPhotos: [
+      {
+        step: "Step 1",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "Digital check and tooth shade matching at Goel Dental Malviya Nagar",
+        caption: "Digital Check & Shade Match",
+      },
+      {
+        step: "Step 2",
+        src: "/images/clinic/microscope.webp",
+        alt: "Dental magnification microscope for gentle decay removal at Goel Dental",
+        caption: "Gentle Decay Removal",
+      },
+      {
+        step: "Step 3",
+        src: "/images/clinic/tour-operatories.webp",
+        alt: "Clinical operatory for layered composite bonding and LED curing in South Delhi",
+        caption: "Composite Bonding & LED Cure",
+      },
+      {
+        step: "Step 4",
+        src: "/images/clinic/patient-dentist.webp",
+        alt: "Bite alignment check and final composite polishing with specialist dentist",
+        caption: "Bite Check & Gloss Polish",
+      },
+    ],
   },
   pricing: {
     eyebrow: "CHOOSE THE RIGHT BIOCOMPATIBLE MATERIAL",
@@ -1182,7 +1215,7 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
             "Extensive molar cavities where standard direct fillings may fracture",
             "Lab-calibrated/CEREC precision ceramic with maximum chewing durability",
             "1 Visit",
-            "₹14,000 (7-Yr Warranty)",
+            "Custom quote after digital scan",
           ],
         ],
       },
@@ -1223,9 +1256,9 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-fl01",
-        title: "Case ID #GD-FL01: Molar Restoration & Front Chipped Edge Bonding",
+        title: "Molar Restoration & Front Chipped Edge Bonding",
         system: "3M™ / Dentsply Nano-Hybrid Composite Resin",
-        shadeOrResult: "Case ID #GD-FL01 · 40 Mins",
+        shadeOrResult: "Single Visit · 40 Mins",
         summary:
           "Molar cavity restoration and front-tooth chipped edge bonding using shade-matched 3M™ composite resin in a single 40-minute visit (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -1298,6 +1331,11 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
         badge: "Single-Visit Front Gaps & Chipped Edges",
         label: "Cosmetic Dental Bonding (₹2,500/tooth)",
         href: "/treatments/dental-bonding",
+      },
+      {
+        badge: "DEEP CAVITY REQUIRING PRECISION",
+        label: "Microscopic Tooth Fillings (25× Magnification)",
+        href: "/advanced-dentistry/microscopic-tooth-fillings",
       },
     ],
   },

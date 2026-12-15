@@ -48,6 +48,8 @@ export function TreatmentCtaGroup({
   const callClass =
     variant === "dark" ? "whitening-call-link" : "button button-outline";
 
+  const cleanSublabel = checkOfferSublabel?.trim();
+
   const handleBook = () => {
     trackEvent(bookEvent, {
       event_category: category,
@@ -94,7 +96,7 @@ export function TreatmentCtaGroup({
               : `WhatsApp +91 ${CLINIC_INFO.phoneShort}`)}
         </a>
 
-        {checkOfferLabel && !checkOfferSublabel && (
+        {checkOfferLabel && !cleanSublabel && (
           <button
             type="button"
             className="button button-accent"
@@ -118,13 +120,13 @@ export function TreatmentCtaGroup({
         </a>
       </div>
 
-      {checkOfferLabel && checkOfferSublabel && (
+      {checkOfferLabel && cleanSublabel && (
         <button
           type="button"
           className="whitening-offer-trigger"
           onClick={handleOpenOffer}
         >
-          {checkOfferLabel} <span>{checkOfferSublabel}</span>
+          {checkOfferLabel} <span>{cleanSublabel}</span>
           <ArrowRight size={16} />
         </button>
       )}
@@ -134,6 +136,43 @@ export function TreatmentCtaGroup({
           mode={checkOfferMode}
           defaultTreatment={note}
           onClose={() => setOfferOpen(false)}
+        />
+      )}
+    </>
+  );
+}
+
+export function InlineOfferLink({
+  label,
+  mode,
+  defaultTreatment,
+}: {
+  label: string;
+  mode: "whitening" | "quote" | "veneers" | "rct" | "scaling";
+  defaultTreatment?: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="text-link gd-inline-offer-btn"
+        onClick={() => {
+          trackEvent("check_offer", {
+            event_category: mode,
+            location: "inline_rich_text",
+          });
+          setOpen(true);
+        }}
+      >
+        {label} <ArrowUpRight size={14} />
+      </button>
+      {open && (
+        <GatedOfferModal
+          mode={mode}
+          defaultTreatment={defaultTreatment}
+          onClose={() => setOpen(false)}
         />
       )}
     </>

@@ -5,7 +5,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
   schema: {
     name: "Root Canal Treatment in Malviya Nagar, South Delhi",
     description:
-      "Painless 1–2 visit Endodontic Root Canal Treatment (₹3,500–₹6,500), Repeat RCT (₹5,500–₹7,500), Microscopic RCT (₹10,000), and Same-Day CEREC crowns at Goel Dental Malviya Nagar.",
+      "Painless 1–2 visit Endodontic Root Canal Treatment (₹4,500–₹6,500), Repeat RCT (₹5,500–₹7,500), Microscopic RCT (₹10,000), and Same-Day CEREC crowns at Goel Dental Malviya Nagar.",
     procedureType: "Endodontics",
     performers: [{ name: "Dr. Shikha Goel", specialty: "Conservative Dentistry & Endodontics" }],
   },
@@ -21,21 +21,20 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       ". Using Sirona digital X-rays, electronic apex locators, and our in-house ",
       { strong: "CEREC CAD/CAM crown system" },
       ", we complete both your root canal and permanent crown with zero extra lab waiting trips—RCT starting at ",
-      { strong: "₹3,500 onwards" },
+      { strong: "₹4,500 onwards" },
       ".",
     ],
     heroImage: "/images/clinic/rct-model.webp",
     heroAlt: "Rotary root canal treatment and 3D obturation with CEREC crown at Goel Dental Malviya Nagar",
-    heroBadge: "Specialist Endodontic RCT · Starting ₹3,500+ (1–2 Visits)",
+    heroBadge: "Specialist Endodontic RCT · Starting ₹4,500+ (1–2 Visits)",
     cta: {
       bookLabel: "Book Appointment",
       bookEvent: "book_appointment",
       category: "root_canal_treatment",
       concern: "Tooth Pain",
       note: "Root Canal Treatment Consultation",
-      whatsappText: "Hi Goel Dental, I would like to book a Root Canal Treatment consultation (₹1,000 Off RCT + CEREC Crown Offer) in Malviya Nagar.",
+      whatsappText: "Hi Goel Dental, I would like to book a Root Canal Treatment consultation (RCT + CEREC Crown Offer) in Malviya Nagar.",
       checkOfferLabel: "Check RCT + Crown Offer",
-      checkOfferSublabel: "Unlock ₹1,000 Off",
       checkOfferMode: "rct",
     },
   },
@@ -44,7 +43,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     question: "What is root canal treatment, and how much does RCT with a cap cost in Delhi?",
     answer: [
       "Root canal treatment (RCT) removes infected nerve tissue from inside a decayed or cracked tooth to save it from extraction. At Goel Dental in Malviya Nagar, South Delhi, MDS Endodontist Dr. Shikha Goel performs RCT starting at ",
-      { strong: "₹3,500" },
+      { strong: "₹4,500" },
       ", with optional same-visit ",
       { strong: "CEREC crowns (starting ₹14,000)" },
       " completed in 1–2 total visits.",
@@ -80,57 +79,63 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     items: [
       {
         num: "01",
-        title: "Advanced Digital X-Ray (Sirona RVG)",
+        title: "Digital X-Ray (Sirona RVG) & Comfort Anesthesia with Rubber Dam",
         detail:
-          "We capture a low-radiation, high-definition digital X-ray to map root canal curvature and infection depth accurately before starting.",
+          "We capture a low-radiation, high-definition digital X-ray to map root canal curvature, numb the tooth completely with targeted local anesthesia, and isolate it with a protective Rubber Dam so saliva and bacteria cannot enter.",
       },
       {
         num: "02",
-        title: "Comfortable Anesthesia & Rubber Dam Isolation",
+        title: "Rotary Canal Cleaning & Electronic Apex Locator",
         detail:
-          "Targeted local anesthesia numbs the tooth completely, and a protective Rubber Dam isolates the tooth from saliva so bacteria cannot re-enter during cleaning.",
+          "Smooth, vibration-controlled electronic handpieces, flexible rotary files, and serial X-rays with a digital root-tip sensor measure canal length precisely and clear infected pulp gently.",
       },
       {
         num: "03",
-        title: "High-Speed Electronic Handpieces & Rotary Cleaning",
-        detail:
-          "Smooth, vibration-controlled electronic handpieces and flexible rotary files gently remove infected pulp—faster and far quieter than manual hand filing.",
-      },
-      {
-        num: "04",
-        title: "Serial X-Rays & Electronic Apex Locator",
-        detail:
-          "Digital root-tip sensors and serial X-rays measure canal length down to fractions of a millimeter so the entire infection is cleared without over-instrumenting.",
-      },
-      {
-        num: "05",
-        title: "Dental Operating Microscope (When Required)",
-        detail:
-          "For narrow, curved, or calcified canals, our Microscopic Root Canal setup provides up to 25× magnification so no hidden canal is missed.",
-      },
-      {
-        num: "06",
         title: "3D Warm Obturation (Sybron Endo System B)",
         detail:
           "Cleaned canals are sealed three-dimensionally with warm, flowable gutta-percha to create a bacteria-tight seal from root tip to crown.",
       },
       {
-        num: "07",
+        num: "04",
         title: "Same-Visit CEREC Crown or Custom Cap of Your Choice",
         detail:
           "Once your tooth is pain-free on your final RCT visit, we digitally scan, mill, and cement a permanent CEREC Ceramic or Zirconia crown in the very same sitting—or craft a custom lab cap of your choice.",
       },
     ],
-    figures: [
-      {
-        src: "/images/clinic/microscope.webp",
-        alt: "Microscope-assisted root canal and System-B 3D warm obturation at Goel Dental Malviya Nagar",
-        caption: [
-          { strong: "25× Dental Operating Microscope & Sybron Endo System B: " },
-          "Ensures microscopic canal cleaning and bacteria-tight 3D obturation with same-day CEREC crowning.",
-        ],
+    techStrip: {
+      title: "Precision Endodontic & Same-Day CEREC Technology",
+      items: [
+        {
+          src: "/images/clinic/microscope.webp",
+          alt: "25x Dental Operating Microscope for complex root canal treatment at Goel Dental",
+          label: "25× Dental Operating Microscope",
+        },
+        {
+          src: "/images/clinic/opg-machine.webp",
+          alt: "Sirona Digital OPG and RVG X-ray diagnostics at Goel Dental Malviya Nagar",
+          label: "Sirona Digital X-Ray & OPG",
+        },
+        {
+          src: "/images/clinic/tour-operatories.webp",
+          alt: "Endodontic operatory suite with Class-B sterilization at Goel Dental South Delhi",
+          label: "Dedicated Endodontic Operatory",
+        },
+        {
+          src: "/images/clinic/rct-model.webp",
+          alt: "Sybron Endo System-B 3D warm obturation model at Goel Dental",
+          label: "System-B 3D Warm Obturation",
+        },
+        {
+          src: "/images/clinic/tour-digital-zone.webp",
+          alt: "CEREC CAD/CAM digital milling zone for same-day crowns at Goel Dental",
+          label: "CEREC Digital Crown Zone",
+        },
+      ],
+      cta: {
+        label: "Explore Microscopic Root Canal Treatment",
+        href: "/advanced-dentistry/microscopic-root-canal",
       },
-    ],
+    },
   },
   pricing: {
     eyebrow: "STAGE-WISE TRANSPARENT PRICING",
@@ -146,7 +151,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
             { strong: "Standard Endodontist Root Canal (RCT)" },
             "Infected front teeth, premolars & molars performed by an MDS Endodontist",
             "1–2 Visits (based on infection & pain settlement)",
-            "₹3,500 – ₹6,500",
+            "₹4,500 – ₹6,500",
           ],
           [
             { strong: "Repeat Root Canal Treatment (Re-RCT)" },
@@ -201,11 +206,11 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     banner: {
       eyebrow: "RCT + SAME-DAY CEREC CROWN PRIVILEGE",
       heading: "Planning Both RCT & a Same-Day CEREC Crown?",
-      copy: "Enter your name and mobile number to unlock a ₹1,000 Privilege Voucher toward your in-house CEREC Ceramic or Zirconia crown when completed after your root canal at Goel Dental.",
+      copy: "Enter your name and mobile number to unlock a Privilege Voucher toward your in-house CEREC Ceramic or Zirconia crown when completed after your root canal at Goel Dental.",
       bookLabel: "Book Appointment",
       note: "Root Canal + Same-Day CEREC Crown Consultation",
-      whatsappText: "Hi Goel Dental, I would like to claim the ₹1,000 OFF RCT + Same-Day CEREC Crown offer.",
-      checkOfferLabel: "Check Offer (Unlock ₹1,000 Off)",
+      whatsappText: "Hi Goel Dental, I would like to claim the RCT + Same-Day CEREC Crown offer.",
+      checkOfferLabel: "Check Offer",
       checkOfferMode: "rct",
     },
   },
@@ -236,9 +241,9 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     sliders: [
       {
         id: "gd-rc01",
-        title: "Case ID #GD-RC01: Endodontic RCT & Same-Day CEREC Zirconia Crown",
+        title: "Endodontic RCT & Same-Day CEREC Zirconia Crown",
         system: "System-B Warm Obturation + CEREC Crown",
-        shadeOrResult: "Case ID #GD-RC01 · 2 Visits",
+        shadeOrResult: "2 Visits · Same-Day CEREC Crown",
         summary:
           "Deep molar decay restored via 2-visit Endodontic RCT and same-day chairside CEREC Zirconia crown (shared with written patient consent).",
         beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -269,7 +274,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       {
         question: "1. How much does root canal treatment cost in South Delhi?",
         answer:
-          "At Goel Dental in Malviya Nagar, standard root canal treatment performed by MDS Endodontist Dr. Shikha Goel costs ₹3,500 to ₹6,500 per tooth, depending on whether it is a single-rooted front tooth or a multi-rooted back molar. Repeat RCT costs ₹5,500 to ₹7,500, and Microscopic RCT is ₹10,000.",
+          "At Goel Dental in Malviya Nagar, standard root canal treatment performed by MDS Endodontist Dr. Shikha Goel costs ₹4,500 to ₹6,500 per tooth, depending on whether it is a single-rooted front tooth or a multi-rooted back molar. Repeat RCT costs ₹5,500 to ₹7,500, and Microscopic RCT is ₹10,000.",
       },
       {
         question: "2. After how many days of RCT is capping done, and how much does a cap cost?",
@@ -327,13 +332,18 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
         label: "Kids Root Canal Treatment (Pulpotomy & Pulpectomy)",
         href: "/treatments/kids-root-canal-treatment",
       },
+      {
+        badge: "EXPLORE IF FILLINGS CAN HELP",
+        label: "Tooth Fillings",
+        href: "/treatments/tooth-colored-fillings",
+      },
     ],
   },
   finalCta: {
     heading: "Save your natural tooth in 1–2 visits with specialist endodontic care.",
     bookLabel: "Book Appointment",
     note: "Root Canal Treatment Consultation",
-    checkOfferLabel: "Check RCT + Crown Offer (₹1,000 Off)",
+    checkOfferLabel: "Check RCT + Crown Offer",
     checkOfferMode: "rct",
   },
 };
@@ -428,6 +438,32 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
           "Sterile gauze is placed to form a healthy blood clot, and you receive clear written recovery instructions before heading home.",
       },
     ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/tour-opg.webp",
+        alt: "Digital RVG X-ray and medical screening before extraction at Goel Dental Malviya Nagar",
+        caption: "Digital X-Ray & Medical Screening",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/patient-dentist.webp",
+        alt: "Gentle numbing gel and local anesthesia consultation at Goel Dental South Delhi",
+        caption: "Targeted Local Anesthesia",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/tour-operatories.webp",
+        alt: "Atraumatic non-surgical tooth removal operatory at Goel Dental Malviya Nagar",
+        caption: "Atraumatic Loosening & Removal",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/tour-sterilisation.webp",
+        alt: "Sterile socket care and recovery guidance at Goel Dental",
+        caption: "Socket Care & Aftercare Guide",
+      },
+    ],
   },
   pricing: {
     eyebrow: "SIMPLE VS. SURGICAL EXTRACTION PRICING",
@@ -453,7 +489,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       },
     ],
     warranty: {
-      heading: "Need Wisdom Removal or Replacement After Extraction?",
+      heading: "Need Wisdom Tooth Removal or Replacement After Extraction?",
       items: [
         [
           { strong: "Are you looking for Wisdom Teeth Extraction? " },
@@ -472,15 +508,15 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
           "—under one roof.",
         ],
       ],
+      cta: {
+        bookLabel: "Book Clinical Checkup",
+        whatsappButtonText: "Ask on WhatsApp",
+        note: "Simple Tooth Extraction / Replacement Evaluation",
+        whatsappText:
+          "Hi Goel Dental, I would like to ask about Wisdom Tooth Removal or Tooth Replacement after an extraction.",
+      },
     },
-    banner: {
-      eyebrow: "15–20 MINUTE GENTLE EXTRACTION",
-      heading: "Dealing With an Unsalvageable or Loose Painful Tooth?",
-      copy: "Visit our Malviya Nagar clinic for a quick digital RVG X-ray and atraumatic extraction with written recovery instructions.",
-      bookLabel: "Book Clinical Checkup",
-      note: "Simple Tooth Extraction Evaluation",
-      whatsappText: "Hi Goel Dental, I would like to book a checkup for a Simple Tooth Extraction in Malviya Nagar.",
-    },
+    banner: undefined,
   },
   specialists: {
     eyebrow: " SENIOR DENTAL SURGEON",
@@ -506,21 +542,8 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
     ],
   },
   results: {
-    eyebrow: "PATIENT SAFETY & STERILIZATION ASSURANCE",
+    eyebrow: "VERIFIED PATIENT REVIEWS",
     heading: "What South Delhi Patients Say About Comfortable Extractions",
-    showcase: {
-      src: "/images/clinic/tour-sterilisation.webp",
-      alt: "7-Step Class-B Autoclave Sterilization bay at Goel Dental Malviya Nagar South Delhi",
-      caption: [
-        { strong: "7-Step Class-B Autoclave Sterilization: " },
-        "Every extraction instrument is individually pouched, sterilized in medical-grade Class-B autoclaves, and opened chairside for complete infection safety.",
-      ],
-      safetyBadge: {
-        title: "Hospital-Grade Infection Control & Atraumatic Socket Care",
-        detail:
-          "Single-use needles and surgical drapes paired with individually pouched Class-B autoclaved elevators and forceps opened fresh in front of every patient.",
-      },
-    },
     reviews: [
       {
         quote:
@@ -528,6 +551,21 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
       },
     ],
+  },
+  infectionControl: {
+    id: "strict-infection-control",
+    eyebrow: "STRICT INFECTION CONTROL & SAFETY",
+    heading: "7-Step Class-B Autoclave Sterilization",
+    imageSrc: "/images/clinic/tour-sterilisation.webp",
+    imageAlt: "7-Step Class-B Autoclave Sterilization bay at Goel Dental Malviya Nagar South Delhi",
+    badgeTitle: "7-Step Class-B Autoclave Sterilization",
+    detail: [
+      "Every extraction instrument is individually pouched, sterilized in medical-grade ",
+      { strong: "Class-B autoclaves" },
+      ", and opened chairside for complete infection safety.",
+    ],
+    linkHref: "/about/sterilization",
+    linkLabel: "Explore Our 7-Step Sterilization Protocol",
   },
   faqs: {
     eyebrow: "DENTIST-REVIEWED ANSWERS",
@@ -567,7 +605,10 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
   },
   related: {
     eyebrow: "RELATED ORAL SURGERY & TOOTH REPLACEMENT",
-    heading: "Have an Impacted Wisdom Tooth or Missing Space?",
+    heading: [
+      "Have an Impacted Wisdom Tooth or ",
+      { underline: "a tooth broken below the gumline?" },
+    ],
     links: [
       {
         badge: "Impacted Molar or Root Below the Gumline?",
@@ -583,6 +624,11 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         badge: "Non-Surgical Fixed Replacement",
         label: "Metal-Free Zirconia & CEREC Dental Bridges",
         href: "/treatments/dental-bridges",
+      },
+      {
+        badge: "LOW COST MISSING TEETH REPLACEMENT",
+        label: "Dentures",
+        href: "/treatments/denture",
       },
     ],
   },
@@ -683,9 +729,35 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       },
       {
         num: "04",
-        title: "In-House PRF (Platelet-Rich Fibrin) for Faster Healing (Optional)",
+        title: "In-House PRF (Platelet-Rich Fibrin) Healing (Optional for deep extractions)",
         detail:
           "For deep bony extractions, we prepare a natural PRF membrane from a small sample of your own blood right in the clinic. Placed directly into the socket before suturing, PRF releases growth factors that accelerate gum and bone healing, minimize swelling, and prevent dry socket.",
+      },
+    ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/opg-machine.webp",
+        alt: "In-house Digital OPG X-ray machine for wisdom tooth surgical planning at Goel Dental",
+        caption: "Instant In-House Digital OPG X-Ray",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/patient-dentist.webp",
+        alt: "Topical gel and gentle local anesthesia before surgical extraction at Goel Dental",
+        caption: "Two-Step Comfort Anesthesia",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/tour-operatories.webp",
+        alt: "Sterile surgical operatory for impacted wisdom tooth extraction at Goel Dental",
+        caption: "Minimally Invasive Removal",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/tour-consultation.webp",
+        alt: "PRF socket healing and post-surgical care at Goel Dental Malviya Nagar",
+        caption: "In-House PRF Faster Healing",
       },
     ],
   },
@@ -719,6 +791,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       bookLabel: "Book Same-Day Visit",
       note: "Same-Day Wisdom Tooth Surgery / OPG Evaluation",
       whatsappText: "Hi Goel Dental, I have wisdom tooth pain and want to share my symptoms / OPG X-ray for a quote.",
+      whatsappButtonText: "Send Xray on WhatsApp",
     },
   },
   specialists: {
@@ -728,6 +801,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Saloni Gupta",
+        image: "/images/clinic/dr-sanchaita.webp",
         imageAlt: "Dr. Saloni Gupta Consultant Oral and Maxillofacial Surgeon at Goel Dental Malviya Nagar",
         badge: "CONSULTANT ORAL & MAXILLOFACIAL SURGEON",
         title: "Dr. Saloni Gupta — Consultant Oral & Maxillofacial Surgeon",
@@ -742,16 +816,8 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
     ],
   },
   results: {
-    eyebrow: "PATIENT SAFETY & SURGICAL STERILIZATION",
+    eyebrow: "VERIFIED PATIENT REVIEWS",
     heading: "Why South Delhi Patients Trust Goel Dental for Wisdom Tooth Surgery",
-    showcase: {
-      src: "/images/clinic/tour-sterilisation.webp",
-      alt: "Class-B autoclaved surgical kits and 7-step sterilization bay at Goel Dental South Delhi",
-      caption: [
-        { strong: "Strict Infection Control & Safety: " },
-        "Single-use surgical blades, sterile saline irrigation, and individually pouched Class-B autoclaved surgical kits ensure hospital-grade safety for every patient.",
-      ],
-    },
     reviews: [
       {
         quote:
@@ -759,6 +825,21 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
       },
     ],
+  },
+  infectionControl: {
+    id: "strict-infection-control",
+    eyebrow: "PATIENT SAFETY & SURGICAL STERILIZATION",
+    heading: "Strict Infection Control & Safety",
+    imageSrc: "/images/clinic/tour-sterilisation.webp",
+    imageAlt: "Class-B autoclaved surgical kits and 7-step sterilization bay at Goel Dental South Delhi",
+    badgeTitle: "Strict Infection Control & Safety",
+    detail: [
+      "Single-use surgical blades, sterile saline irrigation, and individually pouched ",
+      { strong: "Class-B autoclaved surgical kits" },
+      " ensure hospital-grade safety for every patient.",
+    ],
+    linkHref: "/about/sterilization",
+    linkLabel: "Explore Our 7-Step Sterilization Protocol",
   },
   faqs: {
     eyebrow: "DENTIST-REVIEWED ANSWERS",
@@ -814,6 +895,11 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         badge: "Sudden Jaw Swelling or Severe Pain?",
         label: "Same-Day Emergency Dental Care",
         href: "/emergency-dental-care",
+      },
+      {
+        badge: "SAVE YOUR TOOTH WITHOUT EXTRACTIONS",
+        label: "Natural Tooth Fillings",
+        href: "/treatments/tooth-colored-fillings",
       },
     ],
   },

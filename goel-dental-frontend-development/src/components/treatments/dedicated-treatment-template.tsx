@@ -1,22 +1,37 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { JsonLd } from "@/components/seo/json-ld";
-import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
+import {
+  InlineOfferLink,
+  TreatmentCtaGroup,
+} from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
+
+export type OfferMode = "whitening" | "quote" | "veneers" | "rct" | "scaling";
 
 export type RichToken =
   | string
   | { strong: string }
   | { em: string }
-  | { link: { label: string; href: string } };
+  | { strike: string }
+  | { underline: string }
+  | { link: { label: string; href: string } }
+  | { modalOffer: { label: string; mode: OfferMode } };
 
 export type RichContent = RichToken | RichToken[];
+
+export interface TechStripSpec {
+  title?: string;
+  items: { src: string; alt: string; label?: string }[];
+  cta?: { label: string; href: string };
+}
 
 export interface DedicatedTreatmentSpec {
   slug: string;
@@ -42,9 +57,10 @@ export interface DedicatedTreatmentSpec {
       concern?: string;
       note: string;
       whatsappText: string;
+      whatsappButtonText?: string;
       checkOfferLabel?: string;
       checkOfferSublabel?: string;
-      checkOfferMode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
+      checkOfferMode?: OfferMode;
     };
   };
   quickAnswer: {
@@ -57,8 +73,18 @@ export interface DedicatedTreatmentSpec {
     heading: string;
     intro: RichContent;
     cards?: { num: string; title: string; detail: RichContent }[];
-    subsections?: { heading?: string; bullets: { title?: string; text: RichContent }[] }[];
-    checklist?: { heading: string; items: RichContent[]; note?: RichContent };
+    subsections?: {
+      heading?: RichContent;
+      bullets: { title?: string; text: RichContent }[];
+      cta?: {
+        bookLabel?: string;
+        whatsappButtonText?: string;
+        whatsappText?: string;
+        bookEvent?: string;
+        note?: string;
+      };
+    }[];
+    checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     figure?: { src: string; alt: string; caption: RichContent };
   };
   steps: {
@@ -66,22 +92,36 @@ export interface DedicatedTreatmentSpec {
     heading: string;
     intro: RichContent;
     items: { num: string; title: string; detail: RichContent }[];
-    checklist?: { heading: string; items: RichContent[]; note?: RichContent };
+    stepPhotos?: { step?: string; src: string; alt: string; caption?: string }[];
+    checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     figures?: { src: string; alt: string; caption: RichContent }[];
+    techStrip?: TechStripSpec;
   };
   pricing: {
     eyebrow: string;
     heading: string;
     intro: RichContent;
     tables: {
-      title?: string;
+      title?: RichContent;
       subtitle?: RichContent;
       headers: string[];
       rows: RichContent[][];
       afterNote?: RichContent;
+      afterCta?: { label: string; href: string };
     }[];
     figure?: { src: string; alt: string; caption: RichContent };
-    warranty?: { heading: string; items: RichContent[]; afterNote?: RichContent };
+    warranty?: {
+      heading: string;
+      items: RichContent[];
+      afterNote?: RichContent;
+      cta?: {
+        bookLabel?: string;
+        whatsappButtonText?: string;
+        whatsappText?: string;
+        bookEvent?: string;
+        note?: string;
+      };
+    };
     banner?: {
       eyebrow: string;
       heading: string;
@@ -89,8 +129,9 @@ export interface DedicatedTreatmentSpec {
       bookLabel?: string;
       note?: string;
       whatsappText?: string;
+      whatsappButtonText?: string;
       checkOfferLabel?: string;
-      checkOfferMode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
+      checkOfferMode?: OfferMode;
     };
   };
   specialists: {
@@ -134,25 +175,54 @@ export interface DedicatedTreatmentSpec {
       caption: RichContent;
       safetyBadge?: { title: string; detail: RichContent };
     };
+    techStrip?: TechStripSpec;
     reviews: { quote: string; cite: string }[];
+  };
+  infectionControl?: {
+    id?: string;
+    eyebrow?: string;
+    heading: string;
+    imageSrc: string;
+    imageAlt: string;
+    badgeTitle: string;
+    detail: RichContent;
+    linkHref?: string;
+    linkLabel?: string;
   };
   faqs: {
     eyebrow: string;
     heading: string;
-    items: { question: string; answer: string }[];
+    items: { question: string; answer: RichContent; answerRich?: RichContent }[];
   };
   related: {
     eyebrow: string;
-    heading: string;
+    heading: RichContent;
+    intro?: RichContent;
     links: { badge: string; label: string; href: string }[];
   };
   finalCta: {
     heading: string;
     bookLabel?: string;
     note?: string;
+    whatsappButtonText?: string;
     checkOfferLabel?: string;
-    checkOfferMode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
+    checkOfferMode?: OfferMode;
   };
+}
+
+function richContentToText(content: RichContent): string {
+  const tokens = Array.isArray(content) ? content : [content];
+  return tokens
+    .map((token) => {
+      if (typeof token === "string") return token;
+      if ("strong" in token) return token.strong;
+      if ("em" in token) return token.em;
+      if ("strike" in token) return token.strike;
+      if ("underline" in token) return token.underline;
+      if ("modalOffer" in token) return token.modalOffer.label;
+      return token.link.label;
+    })
+    .join("");
 }
 
 function RichText({ content }: { content: RichContent }) {
@@ -163,6 +233,29 @@ function RichText({ content }: { content: RichContent }) {
         if (typeof token === "string") return <Fragment key={idx}>{token}</Fragment>;
         if ("strong" in token) return <strong key={idx}>{token.strong}</strong>;
         if ("em" in token) return <em key={idx}>{token.em}</em>;
+        if ("strike" in token) {
+          return (
+            <s key={idx} className="gd-text-strike">
+              {token.strike}
+            </s>
+          );
+        }
+        if ("underline" in token) {
+          return (
+            <span key={idx} className="gd-text-underline">
+              {token.underline}
+            </span>
+          );
+        }
+        if ("modalOffer" in token) {
+          return (
+            <InlineOfferLink
+              key={idx}
+              label={token.modalOffer.label}
+              mode={token.modalOffer.mode}
+            />
+          );
+        }
         return (
           <Link key={idx} href={token.link.href} className="text-link">
             {token.link.label} <ArrowUpRight size={14} />
@@ -173,6 +266,38 @@ function RichText({ content }: { content: RichContent }) {
   );
 }
 
+function TechMarqueeStrip({ techStrip }: { techStrip: TechStripSpec }) {
+  return (
+    <div className="gd-tech-strip-wrap">
+      {techStrip.title && <h3 className="gd-tech-strip-title">{techStrip.title}</h3>}
+      <div
+        className="gd-tech-marquee"
+        aria-label={techStrip.title ?? "Clinic equipment and technology showcase"}
+      >
+        <div className="gd-tech-marquee-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="gd-tech-marquee-group" aria-hidden={dup === 1}>
+              {techStrip.items.map((item, idx) => (
+                <figure key={`${dup}-${item.src}-${idx}`} className="gd-tech-marquee-card">
+                  <Image src={item.src} alt={item.alt} width={280} height={190} loading="eager" />
+                  {item.label && <figcaption>{item.label}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      {techStrip.cta && (
+        <div className="gd-tech-strip-cta">
+          <Link href={techStrip.cta.href} className="button button-primary">
+            {techStrip.cta.label} <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentSpec }) {
   const faqSchema = {
     "@context": "https://schema.org",
@@ -180,7 +305,13 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
     mainEntity: spec.faqs.items.map((item) => ({
       "@type": "Question",
       name: item.question.replace(/^\d+\.\s*/, ""),
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text:
+          typeof item.answer === "string"
+            ? item.answer
+            : richContentToText(item.answer),
+      },
     })),
   };
 
@@ -208,9 +339,22 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
+        {/* Block 1: Unified Blended Full-Bleed Hero Section (Above the Fold) */}
+        <section className="whitening-hero whitening-hero-blended">
+          <div className="whitening-hero-backdrop" aria-hidden="true">
+            <Image
+              src={spec.hero.heroImage}
+              alt={spec.hero.heroAlt}
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 1460px) 100vw, 1460px"
+              className="whitening-hero-bg-img"
+            />
+            <div className="whitening-hero-scrim" />
+          </div>
+
+          <div className="container whitening-hero-foreground">
             <div className="whitening-hero-copy">
               <Breadcrumbs
                 items={[
@@ -219,9 +363,14 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                   { label: spec.hero.breadcrumbLabel },
                 ]}
               />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> {spec.hero.eyebrow}
-              </span>
+              <div className="whitening-hero-meta">
+                <span className="eyebrow">
+                  <span className="eyebrow-dot" /> {spec.hero.eyebrow}
+                </span>
+                <span className="gd-hero-badge-pill">
+                  <Sparkles size={14} aria-hidden="true" /> {spec.hero.heroBadge}
+                </span>
+              </div>
               <h1>{spec.hero.h1}</h1>
               <p>
                 <RichText content={spec.hero.lead} />
@@ -237,24 +386,11 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                   concern={heroCta.concern}
                   note={heroCta.note}
                   whatsappText={heroCta.whatsappText}
+                  whatsappButtonText={heroCta.whatsappButtonText}
                   checkOfferLabel={heroCta.checkOfferLabel}
                   checkOfferSublabel={heroCta.checkOfferSublabel}
                   checkOfferMode={heroCta.checkOfferMode}
                 />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src={spec.hero.heroImage}
-                alt={spec.hero.heroAlt}
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> {spec.hero.heroBadge}
               </div>
             </div>
           </div>
@@ -301,7 +437,11 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
             {spec.signs.subsections &&
               spec.signs.subsections.map((sub, idx) => (
                 <div key={idx} className="braces-inclusions-box">
-                  {sub.heading && <h3>{sub.heading}</h3>}
+                  {sub.heading && (
+                    <h3>
+                      <RichText content={sub.heading} />
+                    </h3>
+                  )}
                   <ul>
                     {sub.bullets.map((bullet, bIdx) => (
                       <li key={bIdx}>
@@ -313,12 +453,29 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                       </li>
                     ))}
                   </ul>
+                  {sub.cta && (
+                    <div style={{ marginTop: 18 }}>
+                      <TreatmentCtaGroup
+                        location="signs_block"
+                        variant="inline"
+                        bookLabel={sub.cta.bookLabel ?? heroCta.bookLabel}
+                        bookEvent={sub.cta.bookEvent ?? heroCta.bookEvent}
+                        category={heroCta.category}
+                        concern={heroCta.concern}
+                        note={sub.cta.note ?? heroCta.note}
+                        whatsappText={sub.cta.whatsappText ?? heroCta.whatsappText}
+                        whatsappButtonText={sub.cta.whatsappButtonText}
+                      />
+                    </div>
+                  )}
                 </div>
               ))}
 
             {spec.signs.checklist && (
               <div className="braces-inclusions-box">
-                <h3>{spec.signs.checklist.heading}</h3>
+                <h3>
+                  <RichText content={spec.signs.checklist.heading} />
+                </h3>
                 <ul>
                   {spec.signs.checklist.items.map((item, idx) => (
                     <li key={idx}>
@@ -380,9 +537,33 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               ))}
             </div>
 
+            {spec.steps.stepPhotos && spec.steps.stepPhotos.length > 0 && (
+              <div className="gd-step-photos-grid">
+                {spec.steps.stepPhotos.map((photo, idx) => (
+                  <figure key={photo.src + idx} className="gd-step-photo-card">
+                    <div className="gd-step-photo-media">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={360}
+                        height={240}
+                        loading="eager"
+                      />
+                      {photo.step && (
+                        <span className="gd-step-photo-badge">{photo.step}</span>
+                      )}
+                    </div>
+                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+
             {spec.steps.checklist && (
               <div className="braces-inclusions-box">
-                <h3>{spec.steps.checklist.heading}</h3>
+                <h3>
+                  <RichText content={spec.steps.checklist.heading} />
+                </h3>
                 <ul>
                   {spec.steps.checklist.items.map((item, idx) => (
                     <li key={idx}>
@@ -427,6 +608,10 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                 ))}
               </div>
             )}
+
+            {spec.steps.techStrip && (
+              <TechMarqueeStrip techStrip={spec.steps.techStrip} />
+            )}
           </div>
         </section>
 
@@ -447,7 +632,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               <div key={tIdx} style={{ marginTop: tIdx === 0 ? 0 : 28 }}>
                 {table.title && (
                   <h3 style={{ font: "700 20px/1.3 var(--heading)", marginBottom: table.subtitle ? 6 : 14 }}>
-                    {table.title}
+                    <RichText content={table.title} />
                   </h3>
                 )}
                 {table.subtitle && (
@@ -481,6 +666,13 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                   <p className="whitening-section-intro" style={{ marginTop: 14, marginBottom: 0 }}>
                     <RichText content={table.afterNote} />
                   </p>
+                )}
+                {table.afterCta && (
+                  <div style={{ marginTop: 14 }}>
+                    <Link href={table.afterCta.href} className="text-link">
+                      {table.afterCta.label} <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
                 )}
               </div>
             ))}
@@ -517,6 +709,21 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                     <RichText content={spec.pricing.warranty.afterNote} />
                   </p>
                 )}
+                {spec.pricing.warranty.cta && (
+                  <div style={{ marginTop: 18 }}>
+                    <TreatmentCtaGroup
+                      location="pricing_warranty"
+                      variant="inline"
+                      bookLabel={spec.pricing.warranty.cta.bookLabel ?? heroCta.bookLabel}
+                      bookEvent={spec.pricing.warranty.cta.bookEvent ?? heroCta.bookEvent}
+                      category={heroCta.category}
+                      concern={heroCta.concern}
+                      note={spec.pricing.warranty.cta.note ?? heroCta.note}
+                      whatsappText={spec.pricing.warranty.cta.whatsappText ?? heroCta.whatsappText}
+                      whatsappButtonText={spec.pricing.warranty.cta.whatsappButtonText}
+                    />
+                  </div>
+                )}
               </div>
             )}
 
@@ -538,6 +745,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                       concern={heroCta.concern}
                       note={spec.pricing.banner.note ?? heroCta.note}
                       whatsappText={spec.pricing.banner.whatsappText ?? heroCta.whatsappText}
+                      whatsappButtonText={spec.pricing.banner.whatsappButtonText}
                       checkOfferLabel={spec.pricing.banner.checkOfferLabel}
                       checkOfferMode={spec.pricing.banner.checkOfferMode}
                     />
@@ -602,7 +810,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
           </div>
         </section>
 
-        {/* Block 7: Before & After Showcase / Sterilization Assurance + Reviews */}
+        {/* Block 7: Patient Reviews First, Followed by Before & After Showcase */}
         <section className="section-pad whitening-gallery">
           <div className="container">
             <div className="section-heading">
@@ -618,8 +826,20 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               </p>
             )}
 
+            {spec.results.reviews.map((review, idx) => (
+              <blockquote
+                key={review.cite}
+                className="whitening-review"
+                style={idx === 0 ? { marginTop: 0 } : undefined}
+              >
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>&ldquo;{review.quote}&rdquo;</p>
+                <cite>{review.cite}</cite>
+              </blockquote>
+            ))}
+
             {spec.results.sliders && spec.results.sliders.length > 0 && (
-              <div className="ba-grid">
+              <div className="ba-grid" style={{ marginTop: 26 }}>
                 {spec.results.sliders.map((slider) => (
                   <BeforeAfterSlider key={slider.id} {...slider} />
                 ))}
@@ -640,7 +860,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                   </figcaption>
                 </figure>
 
-                {spec.results.showcase.safetyBadge && (
+                {!spec.infectionControl && spec.results.showcase.safetyBadge && (
                   <div className="braces-inclusions-box">
                     <h3>{spec.results.showcase.safetyBadge.title}</h3>
                     <ul>
@@ -656,15 +876,58 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               </>
             )}
 
-            {spec.results.reviews.map((review) => (
-              <blockquote key={review.cite} className="whitening-review">
-                <div aria-label="5 out of 5 stars">★★★★★</div>
-                <p>&ldquo;{review.quote}&rdquo;</p>
-                <cite>{review.cite}</cite>
-              </blockquote>
-            ))}
+            {spec.results.techStrip && (
+              <TechMarqueeStrip techStrip={spec.results.techStrip} />
+            )}
           </div>
         </section>
+
+        {/* Dedicated Sterilization & Infection Control Section */}
+        {spec.infectionControl && (
+          <section
+            id={spec.infectionControl.id ?? "strict-infection-control"}
+            className="section-pad gd-sterilization-block"
+          >
+            <div className="container">
+              <div className="section-heading">
+                <div>
+                  <span className="eyebrow">
+                    {spec.infectionControl.eyebrow ?? "STRICT INFECTION CONTROL & SAFETY"}
+                  </span>
+                  <h2>{spec.infectionControl.heading}</h2>
+                </div>
+              </div>
+
+              <div className="gd-sterilization-card">
+                <div className="gd-sterilization-media">
+                  <Image
+                    src={spec.infectionControl.imageSrc}
+                    alt={spec.infectionControl.imageAlt}
+                    width={420}
+                    height={280}
+                  />
+                </div>
+                <div className="gd-sterilization-body">
+                  <h3>
+                    <ShieldCheck size={20} aria-hidden="true" />{" "}
+                    {spec.infectionControl.badgeTitle}
+                  </h3>
+                  <p>
+                    <RichText content={spec.infectionControl.detail} />
+                  </p>
+                  <Link
+                    href={spec.infectionControl.linkHref ?? "/about/sterilization"}
+                    className="text-link"
+                  >
+                    {spec.infectionControl.linkLabel ??
+                      "Explore Our 7-Step Sterilization Protocol"}{" "}
+                    <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Block 8: Dentist-Reviewed FAQs */}
         <section className="section-pad whitening-faq">
@@ -675,17 +938,12 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                 <h2>{spec.faqs.heading}</h2>
               </div>
             </div>
-            <div className="whitening-faq-list">
-              {spec.faqs.items.map((item) => (
-                <details key={item.question}>
-                  <summary>
-                    {item.question}
-                    <ChevronDown size={18} />
-                  </summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              renderedItems={spec.faqs.items.map((item) => ({
+                question: item.question,
+                content: <RichText content={item.answerRich ?? item.answer} />,
+              }))}
+            />
           </div>
         </section>
 
@@ -695,9 +953,16 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
             <div className="section-heading">
               <div>
                 <span className="eyebrow">{spec.related.eyebrow}</span>
-                <h2>{spec.related.heading}</h2>
+                <h2>
+                  <RichText content={spec.related.heading} />
+                </h2>
               </div>
             </div>
+            {spec.related.intro && (
+              <p className="whitening-section-intro">
+                <RichText content={spec.related.intro} />
+              </p>
+            )}
             <div className="whitening-related-grid">
               {spec.related.links.map((item) => (
                 <Link key={item.href + item.label} href={item.href}>
@@ -729,6 +994,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               concern={heroCta.concern}
               note={spec.finalCta.note ?? heroCta.note}
               whatsappText={heroCta.whatsappText}
+              whatsappButtonText={spec.finalCta.whatsappButtonText}
               checkOfferLabel={spec.finalCta.checkOfferLabel}
               checkOfferMode={spec.finalCta.checkOfferMode}
             />

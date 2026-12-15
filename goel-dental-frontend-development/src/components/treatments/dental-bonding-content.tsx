@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -63,9 +64,9 @@ const BONDING_STEPS = [
 const BONDING_CASES = [
   {
     id: "gd-bd01",
-    title: "Case ID #GD-BD01: Midline Front Teeth Gap (Diastema)",
+    title: "Midline Front Teeth Gap (Diastema)",
     system: "Composite Dental Bonding",
-    shadeOrResult: "Case ID #GD-BD01 · 45 Mins",
+    shadeOrResult: "45 Mins · 1 Visit",
     summary:
       "Midline front teeth gap (diastema) closed seamlessly in a single 45-minute bonding session (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -77,9 +78,9 @@ const BONDING_CASES = [
   },
   {
     id: "gd-bd02",
-    title: "Case ID #GD-BD02: Chipped Front Tooth Edge Repair",
+    title: "Chipped Front Tooth Edge Repair",
     system: "Biomimetic Composite Sculpting",
-    shadeOrResult: "Case ID #GD-BD02 · Zero Injections",
+    shadeOrResult: "Zero Injections · 1 Visit",
     summary:
       "Fractured upper front incisor edge rebuilt to match natural tooth symmetry without anesthesia (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-invisalign-before.webp",
@@ -91,9 +92,9 @@ const BONDING_CASES = [
   },
   {
     id: "gd-bd03",
-    title: "Case ID #GD-BD03: Uneven Smile Contouring with Bonding",
+    title: "Uneven Smile Contouring with Bonding",
     system: "Multi-Shade Nano-Hybrid Resin",
-    shadeOrResult: "Case ID #GD-BD03 · 1 Visit",
+    shadeOrResult: "1 Visit · Custom Shade",
     summary:
       "Uneven front tooth edges contoured and brightened with shade-matched composite bonding (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-cleaning-before.webp",
@@ -522,17 +523,9 @@ export function DentalBondingContent() {
                 <h2>Composite Dental Bonding Cost, Lifespan &amp; Care FAQs in Delhi</h2>
               </div>
             </div>
-            <div className="whitening-faq-list">
-              {BONDING_FAQS.map(([q, a]) => (
-                <details key={q}>
-                  <summary>
-                    {q}
-                    <ChevronDown size={18} />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              items={BONDING_FAQS.map(([question, answer]) => ({ question, answer }))}
+            />
           </div>
         </section>
 

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BracesCtaGroup } from "@/components/treatments/braces-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -78,9 +79,9 @@ const QUOTE_INCLUSIONS = [
 const BRACES_CASES = [
   {
     id: "gd-brz01",
-    title: "Case ID #GD-BRZ01: Severe Crowding & Uneven Smile",
+    title: "Severe Crowding & Uneven Smile",
     system: "Fixed Orthodontic Braces",
-    shadeOrResult: "Case ID #GD-BRZ01",
+    shadeOrResult: "Crowding Correction",
     summary:
       "Severe crowding and uneven smile aligned with fixed orthodontic braces (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-invisalign-before.webp",
@@ -92,9 +93,9 @@ const BRACES_CASES = [
   },
   {
     id: "gd-brz02",
-    title: "Case ID #GD-BRZ02: Front Teeth Gap Closure & Arch Symmetry",
+    title: "Front Teeth Gap Closure & Arch Symmetry",
     system: "Tooth-Colored Ceramic Braces",
-    shadeOrResult: "Case ID #GD-BRZ02",
+    shadeOrResult: "Gap Closure & Symmetry",
     summary:
       "Front teeth gap closure and arch symmetry correction using tooth-colored ceramic braces (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-veneers-before.webp",
@@ -106,9 +107,9 @@ const BRACES_CASES = [
   },
   {
     id: "gd-brz03",
-    title: "Case ID #GD-BRZ03: Outward-Protruding Front Teeth & Bite Correction",
+    title: "Outward-Protruding Front Teeth & Bite Correction",
     system: "Precision Orthodontic Correction",
-    shadeOrResult: "Case ID #GD-BRZ03",
+    shadeOrResult: "Bite Correction",
     summary:
       "Outward-protruding front teeth alignment and bite correction (shared with written patient consent).",
     beforeImage: "/images/clinic/ba-cleaning-before.webp",
@@ -578,17 +579,9 @@ export function DentalBracesContent() {
                 <h2>Metal, Ceramic &amp; Lingual Braces Cost &amp; Care FAQs in Delhi</h2>
               </div>
             </div>
-            <div className="whitening-faq-list">
-              {BRACES_FAQS.map(([q, a]) => (
-                <details key={q}>
-                  <summary>
-                    {q}
-                    <ChevronDown size={18} />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              items={BRACES_FAQS.map(([question, answer]) => ({ question, answer }))}
+            />
           </div>
         </section>
 

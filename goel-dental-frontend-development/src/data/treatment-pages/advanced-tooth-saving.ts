@@ -301,7 +301,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         sliders: [
           {
             id: "gd-gbt01",
-            title: "Case ID #GD-GBT01: Heavy Tobacco, Tea & Coffee Stain Removal",
+            title: "Heavy Tobacco, Tea & Coffee Stain Removal",
             system: "Swiss EMS Airflow® + Perioflow® + Smart Piezon®",
             shadeOrResult: "1 Visit (~45 Mins) • Zero Sensitivity",
             summary:

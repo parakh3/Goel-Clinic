@@ -447,7 +447,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       },
       {
         step: "Step 02",
-        src: "/images/clinic/patient-dentist.webp",
+        src: "/images/clinic/dr-shikha-reception.webp",
         alt: "Gentle numbing gel and local anesthesia consultation at Goel Dental South Delhi",
         caption: "Targeted Local Anesthesia",
       },
@@ -743,7 +743,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       },
       {
         step: "Step 02",
-        src: "/images/clinic/patient-dentist.webp",
+        src: "/images/clinic/dr-shikha-reception.webp",
         alt: "Topical gel and gentle local anesthesia before surgical extraction at Goel Dental",
         caption: "Two-Step Comfort Anesthesia",
       },

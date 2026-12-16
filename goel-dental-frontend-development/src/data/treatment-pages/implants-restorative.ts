@@ -18,8 +18,8 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
       { strong: "in-house Full Mouth X-Ray, 3D CBCT scanner, 3D surgical guide printing" },
       ", and ",
       { strong: "chairside CEREC CAD/CAM crown unit" },
-      ". Performed by full-time implantologist ",
-      { strong: "Dr. Shikha Goel (MDS, 5,000+ implants placed)" },
+      ". Performed by ",
+      { strong: "an expert team of Implantologists & Dr. Shikha Goel (MDS, 5,000+ implants placed)" },
       " on Main Shivalik Road—starting at ",
       { strong: "₹17,000 onwards" },
       ".",
@@ -56,31 +56,26 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
     heading: "Why Replace Missing Teeth Promptly with Dental Implants?",
     intro:
       "Leaving an empty gap after tooth loss or extraction causes neighboring teeth to drift and triggers silent jawbone shrinkage. Dental implants act as biocompatible titanium tooth roots that protect your oral health when you experience:",
-    cards: [
+    bullets: [
       {
-        num: "01",
         title: "Difficulty Chewing Fibrous Foods",
-        detail: "One or more missing teeth making it difficult to chew nuts, rotis, or fibrous foods comfortably.",
+        text: "One or more missing teeth making it difficult to chew nuts, rotis, or fibrous foods comfortably.",
       },
       {
-        num: "02",
         title: "Visible Smile-Zone Gap",
-        detail: "A visible gap in your smile zone affecting speech clarity or facial fullness.",
+        text: "A visible gap in your smile zone affecting speech clarity or facial fullness.",
       },
       {
-        num: "03",
         title: "Loose or Uncomfortable Dentures",
-        detail: "Loose, slipping, or uncomfortable removable dentures that require messy adhesives.",
+        text: "Loose, slipping, or uncomfortable removable dentures that require messy adhesives.",
       },
       {
-        num: "04",
         title: "Avoid Grinding Healthy Teeth",
-        detail: "Desire to avoid grinding down healthy neighboring teeth, which is required for a traditional Dental Bridge.",
+        text: "Desire to avoid grinding down healthy neighboring teeth, which is required for a traditional Dental Bridge.",
       },
       {
-        num: "05",
         title: "Extraction + Same-Visit Replacement",
-        detail: "A severely decayed or fractured tooth needing immediate extraction and same-visit root replacement.",
+        text: "A severely decayed or fractured tooth needing immediate extraction and same-visit root replacement.",
       },
     ],
   },
@@ -140,6 +135,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
       {
         src: "/images/clinic/dr-shikha-implant.webp",
         alt: "Dr. Shikha Goel performing 3D CBCT-guided dental implant planning in Malviya Nagar South Delhi",
+        objectPosition: "top",
         caption: [
           { strong: "All-in-One In-House Digital Workflow: " },
           "3D CBCT mapping, 3D-printed surgical stents, and chairside CEREC CAD/CAM Titanium-base crowns completed under one roof.",
@@ -262,6 +258,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
         altAfter: "After Osstem dental implant and CAD CAM ceramic crown restoration at Goel Dental Delhi",
       },
     ],
+    reviewsHeading: "Hear from our Happily Implanted Patients",
     reviews: [
       {
         quote:
@@ -396,7 +393,9 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
     eyebrow: "CONSERVATIVE DENTISTRY + CEREC PRECISION",
     heading: "Why Choose Conservative Inlays & Onlays Over Routine Root Canals & Crowns?",
     intro:
-      "When a back molar suffers from a large cavity, a cracked cusp, or a failing old filling, a routine dental clinic's default approach is to perform a root canal treatment and grind down the entire tooth for a 360-degree crown—sacrificing healthy tooth structure and devitalizing a nerve that was never infected. At Goel Dental, preserving your living, natural tooth always comes first:",
+      "When a back molar suffers from a large cavity, a cracked cusp, or a failing old filling, a routine dental clinic's default approach is to perform a root canal treatment and grind down the entire tooth for a 360-degree crown—sacrificing healthy tooth structure and devitalizing a nerve that was never infected.",
+    subIntro:
+      "At Goel Dental, preserving your living, natural tooth always comes first. Achieving a long-lasting partial restoration requires two critical elements working together:",
     cards: [
       {
         num: "01",
@@ -435,14 +434,6 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
         "A recommendation elsewhere for a root canal and full crown on a tooth that still has healthy, vital nerve tissue",
       ],
     },
-    figure: {
-      src: "/images/clinic/rct-model.webp",
-      alt: "Comparison diagram of conservative dental inlay and onlay vs full tooth crown grinding",
-      caption: [
-        { strong: "Preserving Living Enamel: " },
-        "Compare an Inlay (inside cusps), an Onlay (covering weakened cusps), and a full 360° Crown that requires circumferential tooth grinding.",
-      ],
-    },
   },
   steps: {
     eyebrow: "SINGLE 60-MINUTE VISIT · ZERO PUTTY MOLDS",
@@ -475,13 +466,26 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
           "Your ceramic inlay or onlay is shade-matched, glazed for natural enamel luster, and chemically bonded into the tooth—restoring full chewing strength before you leave the chair.",
       },
     ],
+    interactiveWidget: "restoration-3d",
     figures: [
       {
-        src: "/images/clinic/tour-operatories.webp",
-        alt: "Chairside 3D optical scan and CEREC CAD CAM design for same-day ceramic inlay in South Delhi",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "Ceramic dental inlay fitting inside central chewing grooves of a molar at Goel Dental",
         caption: [
-          { strong: "In-House Optical Scan & CEREC Milling: " },
-          "Micron-level ceramic margins bond chemically to tooth enamel—preventing recurrent bacterial leakage underneath.",
+          { strong: "Visual Guide — Dental Inlay: " },
+          "Sits neatly within the central biting grooves between healthy cusps, strengthening deep cavities without grinding outer walls.",
+        ],
+      },
+      {
+        src: "/images/clinic/tour-operatories.webp",
+        alt: "Chairside 3D optical scan and CEREC CAD CAM design for same-day ceramic onlay covering weak cusps",
+        cta: {
+          label: "German CEREC CAD CAM",
+          href: "/about/technology#cerec-system",
+        },
+        caption: [
+          { strong: "Visual Guide — Dental Onlay & CEREC Milling: " },
+          "Reinforces weakened biting cusps with micron-level ceramic margins bonded chemically to tooth enamel—preventing recurrent bacterial leakage underneath.",
         ],
       },
     ],
@@ -581,6 +585,7 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
         altAfter: "Before and after same-day Emax ceramic inlay replacing failing molar filling at Goel Dental Delhi",
       },
     ],
+    reviewsHeading: "Happy Clients makes us Happy",
     reviews: [
       {
         quote:
@@ -643,6 +648,11 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
         badge: "If Deep Decay Has Reached the Nerve",
         label: "Root Canal Treatment in Malviya Nagar (1–2 Visits)",
         href: "/treatments/root-canal-treatment",
+      },
+      {
+        badge: "If Filling Needs 25 Times Magnification",
+        label: "Microscopic Dentistry",
+        href: "/advanced-dentistry/microscopic-root-canal",
       },
     ],
   },
@@ -761,10 +771,40 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
           "Your finished crown is glazed for natural tooth luster, verified against your opposite teeth, and permanently bonded—all before you leave the chair.",
       },
     ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/tour-operatories.webp",
+        alt: "Conservative enamel shaping for custom tooth cap at Goel Dental",
+        caption: "01 · Gentle Enamel Shaping",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/invisalign-case.webp",
+        alt: "Digital 3D optical intraoral scan without putty impressions",
+        caption: "02 · 3-Min 3D Optical Scan",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "Chairside Dentsply Sirona CEREC CAD/CAM crown milling in Malviya Nagar",
+        caption: "03 · Chairside CEREC Milling",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/ba-veneers-after.webp",
+        alt: "Glazed natural-looking metal-free Emax crown bonded permanently",
+        caption: "04 · Glazing & Final Bonding",
+      },
+    ],
     figures: [
       {
         src: "/images/clinic/tour-operatories.webp",
         alt: "Dentsply Sirona CEREC CAD CAM milling same-day Emax tooth crown at Goel Dental Delhi",
+        cta: {
+          label: "Check our One appointment Metal Free Crowns",
+          href: "/advanced-dentistry/same-day-cad-cam-crown",
+        },
         caption: [
           { strong: "Zero Temporary Caps & Zero 7-Day Lab Waits: " },
           "Our chairside CEREC milling unit crafts solid Emax ceramic crowns in 20–30 minutes.",
@@ -789,7 +829,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
           ],
           [
             [{ strong: "Outsourced Lab Metal-Free Crown" }, " (10-Year Warranty on 3M & Emax)"],
-            "3M™, Lab Emax, or Unbranded Zirconia / All-Ceramic crowns",
+            "3M™, Lab Emax, or Branded Zirconia / All-Ceramic crowns",
             "Front and back teeth needing durable, metal-free aesthetics",
             "2 Visits (3–5 working days)",
             "₹12,000 – ₹15,000",
@@ -821,6 +861,17 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
           "Breakage due to tooth loss or a new tooth issue, accidental injury, hard biting (such as ice, bones, or hard nuts), damage caused by gum or bone disease or tobacco chewing, or damage resulting from dental work, handling, or procedures (such as general anesthesia) performed at another clinic.",
         ],
       ],
+      warrantyCard: {
+        duration: "10-Year",
+        title: "CAD/CAM Crown Warranty",
+        subtitle: "CEREC Emax, Lab Emax & 3M™ Metal-Free Crowns",
+        code: "GD-CROWN-10YR",
+        highlights: [
+          "10-year coverage against chipping & discoloration",
+          "Covers dislodgement under normal oral chewing",
+          "Official clinic warranty card handed at completion",
+        ],
+      },
     },
     banner: {
       eyebrow: "COMPARE PHYSICAL SHADES & MATERIALS",
@@ -871,6 +922,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
         altAfter: "After same-day CEREC Emax dental crown restoration in Malviya Nagar South Delhi",
       },
     ],
+    reviewsHeading: "Listen from our Happily Crowned Patients",
     reviews: [
       {
         quote:
@@ -886,7 +938,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
       {
         question: "1. How much does a zirconia or ceramic tooth cap cost in South Delhi?",
         answer:
-          "At Goel Dental in Malviya Nagar, outsourced metal-free crowns (3M, Emax, and unbranded zirconia/ceramic) cost ₹12,000 to ₹15,000 per tooth, while in-house CEREC same-day Emax crowns cost ₹14,000 to ₹18,000 per tooth. Budget-friendly PFM crowns are ₹6,500, and metal crowns are ₹2,500.",
+          "At Goel Dental in Malviya Nagar, outsourced metal-free crowns (3M, Emax, and branded zirconia/ceramic) cost ₹12,000 to ₹15,000 per tooth, while in-house CEREC same-day Emax crowns cost ₹14,000 to ₹18,000 per tooth. Budget-friendly PFM crowns are ₹6,500, and metal crowns are ₹2,500.",
       },
       {
         question: "2. Which tooth cap is best: CEREC Emax, 3M, or PFM?",
@@ -969,7 +1021,7 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
       " at our Main Shivalik Road clinic—starting at ",
       { strong: "₹2,500/unit (Metal)" },
       ", ",
-      { strong: "₹5,850/unit (PFM)" },
+      { strong: "₹6,500/unit (PFM)" },
       ", and ",
       { strong: "₹8,000/unit (Zirconia Bridge — ₹24,000 for 3 units)" },
       ", with ",
@@ -1014,23 +1066,20 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
     heading: "Why Replace Missing Teeth Promptly with a Fixed Dental Bridge?",
     intro:
       "Leaving an empty space after an extraction or tooth loss causes neighboring teeth to tilt into the gap and throws off your bite. A fixed dental bridge restores chewing comfort and smile symmetry when you have:",
-    cards: [
-      { num: "01", title: "1 to 3 Missing Teeth in a Row", detail: "Replacing one to three consecutive missing teeth causing difficulty chewing on one side." },
-      { num: "02", title: "Visible Front Smile Gap", detail: "Closing a visible gap in your front teeth affecting speech clarity or smile confidence." },
+    bullets: [
+      { title: "1 to 3 Missing Teeth in a Row", text: "Replacing one to three consecutive missing teeth causing difficulty chewing on one side." },
+      { title: "Visible Front Smile Gap", text: "Closing a visible gap in your front teeth affecting speech clarity or smile confidence." },
       {
-        num: "03",
         title: "Anchor Teeth Already Have Crowns/Fillings",
-        detail: "Neighboring teeth already have large fillings, cracks, or Root Canal Treatments and would benefit from protective crowns anyway.",
+        text: "Neighboring teeth already have large fillings, cracks, or Root Canal Treatments and would benefit from protective crowns anyway.",
       },
       {
-        num: "04",
         title: "Non-Surgical Fixed Replacement",
-        detail: "Preference for a non-surgical fixed option completed in days rather than waiting 3–4 months for implant healing.",
+        text: "Preference for a non-surgical fixed option completed in days rather than waiting 3–4 months for implant healing.",
       },
       {
-        num: "05",
         title: "Upgrade Old Dark-Margined PFM Bridge",
-        detail: "Replacing an old, loose, or grey-margined PFM bridge with natural, metal-free Zirconia or Emax ceramic.",
+        text: "Replacing an old, loose, or grey-margined PFM bridge with natural, metal-free Zirconia or Emax ceramic.",
       },
     ],
   },
@@ -1054,14 +1103,49 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
       {
         num: "03",
         title: "Precision Fabrication (Same-Day CEREC or 3–5 Day Lab)",
-        detail:
-          "Eligible 3-unit Emax bridges are milled chairside on our Dentsply Sirona CEREC CAD/CAM machine in 30–45 minutes; Zirconia, 3M™, and multi-unit lab bridges include a natural temporary bridge for 3 to 5 working days.",
+        detail: "",
+        subPoints: [
+          {
+            label: "For eligible 3-unit Emax bridges",
+            text: "Our chairside Dentsply Sirona CEREC CAD/CAM system mills your solid Emax bridge in 30–45 minutes in the very same visit.",
+          },
+          {
+            label: "For Zirconia, 3M™, or multi-unit lab bridges",
+            text: "You leave with a natural-looking temporary bridge while our partner CAD/CAM lab crafts your permanent bridge in 3 to 5 working days.",
+          },
+        ],
       },
       {
         num: "04",
         title: "Bite Calibration & Permanent Cementation (15 Mins)",
         detail:
           "We verify gumline emergence, color match, and chewing contacts before bonding your bridge permanently—and provide simple floss-threader or water-flosser care tips.",
+      },
+    ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/tour-consultation.webp",
+        alt: "Digital RVG X-ray and anchor tooth check for fixed dental bridge",
+        caption: "01 · Anchor Tooth & X-Ray Check",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/invisalign-case.webp",
+        alt: "3D optical intraoral scan eliminating putty bridge impressions",
+        caption: "02 · 3D Optical Bridge Scan",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "Same-day CEREC Emax or 3–5 day lab zirconia bridge fabrication",
+        caption: "03 · CEREC / Lab Fabrication",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/ba-veneers-after.webp",
+        alt: "Precision bite calibration and fixed bridge bonding at Goel Dental",
+        caption: "04 · Bite Check & Cementation",
       },
     ],
     figures: [
@@ -1176,6 +1260,10 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
         { strong: "3-Unit Dental Bridge vs. Single Dental Implant: " },
         "Compare non-surgical fixed bridge support across adjacent anchor crowns versus a standalone titanium root implant.",
       ],
+      cta: {
+        label: "Explore Dental Implants",
+        href: "/treatments/dental-implants",
+      },
     },
     warranty: {
       heading: "Dental Bridge Warranty Coverage at Goel Dental",
@@ -1187,6 +1275,17 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
           "Breakage due to supporting tooth loss or a new tooth issue, accidental injury, hard biting (such as ice, bones, or hard nuts), damage caused by gum or bone disease or tobacco chewing, or damage resulting from dental work or general anesthesia performed at another clinic.",
         ],
       ],
+      warrantyCard: {
+        duration: "5 to 10-Yr",
+        title: "Fixed Dental Bridge Warranty",
+        subtitle: "10-Yr CEREC, Emax & 3M™ · 5-Yr Monolithic Zirconia",
+        code: "GD-BRIDGE-WARRANTY",
+        highlights: [
+          "10-year CAD/CAM warranty on CEREC, Emax & 3M™",
+          "5-year coverage on Monolithic Zirconia bridges",
+          "Protects against chipping & dislodgement",
+        ],
+      },
     },
     banner: {
       eyebrow: "GET AN EXACT COMPARISON FOR YOUR GAP",
@@ -1237,6 +1336,7 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
         altAfter: "Before and after front teeth zirconia dental bridge transformation at Goel Dental South Delhi",
       },
     ],
+    reviewsHeading: "Hear our Happily Bridged Patients",
     reviews: [
       {
         quote:
@@ -1299,6 +1399,11 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
         badge: "Multi-Teeth Replacement Without Natural Anchor Teeth",
         label: "All-on-4 & All-on-6 Implant Bridges",
         href: "/advanced-dentistry/all-on-4-6-dental-implants",
+      },
+      {
+        badge: "Low cost Missing Teeth Replacement",
+        label: "Dentures",
+        href: "/treatments/denture",
       },
     ],
   },

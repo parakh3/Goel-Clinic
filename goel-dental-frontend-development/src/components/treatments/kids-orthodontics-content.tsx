@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -161,58 +161,40 @@ export function KidsOrthodonticsContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Kids Orthodontics" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> AGE-7 INTERCEPTIVE ORTHODONTICS · MALVIYA NAGAR
-              </span>
-              <h1>Kids Orthodontics &amp; Early Jaw Guidance in Malviya Nagar, South Delhi</h1>
-              <p>
-                Guide your child&apos;s developing jawbones and incoming adult teeth before severe crowding or bite
-                issues set in. Led by Senior Orthodontist <strong>Dr. Prince Bedi (MDS Orthodontics)</strong> and{" "}
-                <strong>Dr. Shikha Goel (MDS)</strong>, Goel Dental offers proactive <strong>Age-7 orthodontic evaluations</strong>,{" "}
-                <strong>bone growth modification appliances</strong>, and wire-free{" "}
-                <strong>Invisalign® First clear aligners</strong> at our Malviya Nagar center.
-              </p>
-
-              <div className="whitening-actions">
-                <TreatmentCtaGroup
-                  location="hero"
-                  variant="hero"
-                  bookLabel="Book Child's Ortho Checkup"
-                  bookEvent="book_childs_ortho_checkup"
-                  category="kids_orthodontics"
-                  concern="Kids"
-                  note="Kids Orthodontics Age-7 Checkup"
-                  whatsappText="Hi Goel Dental, I would like to book an early Kids Orthodontics / Invisalign First checkup in Malviya Nagar."
-                />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Child smiling during early orthodontic checkup and Invisalign First consultation at Goel Dental"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Age-7 Jaw Guidance &amp; Invisalign® First · Malviya Nagar
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Kids Orthodontics" },
+          ]}
+          eyebrow="AGE-7 INTERCEPTIVE ORTHODONTICS · MALVIYA NAGAR"
+          heroBadge="Age-7 Jaw Guidance & Invisalign® First · Malviya Nagar"
+          h1="Kids Orthodontics & Early Jaw Guidance in Malviya Nagar, South Delhi"
+          heroImage="/images/clinic/kids-checkup.webp"
+          heroAlt="Child smiling during early orthodontic checkup and Invisalign First consultation at Goel Dental"
+          lead={
+            <>
+              Guide your child&apos;s developing jawbones and incoming adult teeth before severe crowding or bite
+              issues set in. Led by Senior Orthodontist <strong>Dr. Prince Bedi (MDS Orthodontics)</strong> and{" "}
+              <strong>Dr. Shikha Goel (MDS)</strong>, Goel Dental offers proactive <strong>Age-7 orthodontic evaluations</strong>,{" "}
+              <strong>bone growth modification appliances</strong>, and wire-free{" "}
+              <strong>Invisalign® First clear aligners</strong> at our Malviya Nagar center.
+            </>
+          }
+          actions={
+            <TreatmentCtaGroup
+              location="hero"
+              variant="hero"
+              bookLabel="Book Child's Ortho Checkup"
+              bookEvent="book_childs_ortho_checkup"
+              category="kids_orthodontics"
+              concern="Kids"
+              note="Kids Orthodontics Age-7 Checkup"
+              whatsappText="Hi Goel Dental, I would like to book an early Kids Orthodontics / Invisalign First checkup in Malviya Nagar."
+            />
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">

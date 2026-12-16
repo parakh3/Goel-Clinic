@@ -6,7 +6,6 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   CheckCircle2,
   ChevronDown,
   Clock3,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
 import { GatedOfferModal } from "@/components/ui/gated-offer-modal";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
@@ -74,41 +73,39 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
     <>
       <SiteHeader />
       <main id="top">
-        {/* Hero with Breadcrumb matching UI Design System */}
-        <section className="td-hero">
-          <div className="container td-hero-grid">
-            <div className="td-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: parentLabel, href: parentHref },
-                  { label: treatment.shortTitle },
-                ]}
-              />
-
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> {treatment.eyebrow}
-              </span>
-              <h1>{treatment.title}</h1>
-              <p className="td-hero-lead">{treatment.summary}</p>
-
-              <div className="td-meta-strip">
-                <div>
-                  <span>Published Fee</span>
-                  <strong>{treatment.priceLabel}</strong>
-                </div>
-                <div>
-                  <span>Typical Duration</span>
-                  <strong>
-                    <Clock3 size={14} /> {treatment.duration}
-                  </strong>
-                </div>
-                <div>
-                  <span>Lead Specialist</span>
-                  <strong>{specialist.name}</strong>
-                </div>
+        {/* Unified Blended Full-Bleed Hero matching Home Design */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: parentLabel, href: parentHref },
+            { label: treatment.shortTitle },
+          ]}
+          eyebrow={treatment.eyebrow}
+          heroBadge="Written fee confirmed before treatment"
+          h1={treatment.title}
+          lead={treatment.summary}
+          heroImage={treatment.heroImage}
+          heroAlt={treatment.heroAlt}
+          extraMeta={
+            <div className="td-meta-strip">
+              <div>
+                <span>Published Fee</span>
+                <strong>{treatment.priceLabel}</strong>
               </div>
-
+              <div>
+                <span>Typical Duration</span>
+                <strong>
+                  <Clock3 size={14} /> {treatment.duration}
+                </strong>
+              </div>
+              <div>
+                <span>Lead Specialist</span>
+                <strong>{specialist.name}</strong>
+              </div>
+            </div>
+          }
+          actions={
+            <>
               <div className="td-hero-actions">
                 <BookAppointmentButton
                   className="button button-primary"
@@ -127,7 +124,7 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
                   className="button button-outline"
                   onClick={() => trackEvent("whatsapp_us", { treatment: treatment.slug })}
                 >
-                  <MessageCircle size={16} /> WhatsApp Clinic
+                  <MessageCircle size={16} /> WhatsApp
                 </a>
               </div>
 
@@ -144,25 +141,9 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
                   <ArrowRight size={16} />
                 </button>
               )}
-            </div>
-
-            <div className="td-hero-visual">
-              <div className="td-hero-image-box">
-                <Image
-                  src={treatment.heroImage}
-                  alt={treatment.heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 45vw"
-                  className="td-hero-img"
-                />
-              </div>
-              <div className="td-hero-badge">
-                <BadgeCheck size={16} /> Written fee confirmed before treatment
-              </div>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
 
         {/* Tabbed Clinical Breakdown (Overview | Procedure | Benefits | FAQs) */}
         <section className="section-pad td-tabs-section">

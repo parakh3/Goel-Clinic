@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   CheckCircle2,
   HeartHandshake,
   ShieldCheck,
@@ -13,7 +12,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export const metadata: Metadata = {
@@ -35,48 +34,33 @@ export default function GeneralDentistryPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="treatment-hero">
-          <div className="treatment-hero-image" />
-          <div className="treatment-hero-overlay" />
-          <div className="container treatment-hero-content">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Treatments", href: "/treatments" },
-                { label: "General Dentistry" },
-              ]}
-            />
-            <div className="treatment-hero-copy">
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> EVERYDAY CARE, THOUGHTFULLY DONE
-              </span>
-              <h1>
-                General dentistry
-                <br />
-                <em>for a healthier smile.</em>
-              </h1>
-              <p>
-                From routine examinations and professional cleaning to fillings and extractions, explore the general dental care available at Goel Dental.
-              </p>
-              <div className="treatment-hero-actions">
-                <BookAppointmentButton className="button button-dark" note="General Dentistry" source="general_hero">
-                  Book an appointment <ArrowUpRight size={17} />
-                </BookAppointmentButton>
-                <a href="#our-services" className="treatment-scroll-link">
-                  Explore general care <ArrowRight size={16} />
-                </a>
-              </div>
-              <div className="treatment-trust-row">
-                <span>
-                  <BadgeCheck size={17} /> Personalised treatment plans
-                </span>
-                <span>
-                  <HeartHandshake size={17} /> Patient-first approach
-                </span>
-              </div>
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "General Dentistry" },
+          ]}
+          eyebrow="EVERYDAY CARE, THOUGHTFULLY DONE"
+          heroBadge="Personalised treatment plans · Patient-first approach"
+          h1={
+            <>
+              General dentistry <em>for a healthier smile.</em>
+            </>
+          }
+          lead="From routine examinations and professional cleaning to fillings and extractions, explore the general dental care available at Goel Dental."
+          heroImage="/images/clinic/hero-reception.webp"
+          heroAlt="Goel Dental patient reception for general dentistry in Malviya Nagar"
+          actions={
+            <div className="treatment-hero-actions" style={{ marginTop: 0 }}>
+              <BookAppointmentButton className="button button-dark" note="General Dentistry" source="general_hero">
+                Book an appointment <ArrowUpRight size={17} />
+              </BookAppointmentButton>
+              <a href="#our-services" className="treatment-scroll-link">
+                Explore general care <ArrowRight size={16} />
+              </a>
             </div>
-          </div>
-        </section>
+          }
+        />
 
         <section className="general-intro section-pad">
           <div className="container general-intro-grid">

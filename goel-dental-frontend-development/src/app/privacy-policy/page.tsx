@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 import { CLINIC_INFO } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -18,24 +18,19 @@ export default function PrivacyPolicyPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Privacy Policy" },
-              ]}
-            />
-            <span className="eyebrow">
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Privacy Policy" },
+          ]}
+          eyebrow={
+            <>
               <ShieldCheck size={14} /> PATIENT PRIVACY &amp; CONSENT
-            </span>
-            <h1 className="gd-subpage-h1">Privacy Policy</h1>
-            <p className="td-hero-lead">
-              Effective 2026 · Goel Dental ({CLINIC_INFO.malviyaNagar.address}). We respect your personal health and
-              contact information and never sell or share patient details with third-party marketers.
-            </p>
-          </div>
-        </section>
+            </>
+          }
+          title="Privacy Policy"
+          lead={`Effective 2026 · Goel Dental (${CLINIC_INFO.malviyaNagar.address}). We respect your personal health and contact information and never sell or share patient details with third-party marketers.`}
+        />
 
         <section className="section-pad">
           <div className="container" style={{ display: "grid", gap: 20, maxWidth: 860 }}>

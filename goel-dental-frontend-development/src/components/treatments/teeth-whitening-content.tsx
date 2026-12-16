@@ -8,14 +8,14 @@ import {
   ArrowUpRight,
   MessageCircle,
   Phone,
-  Sparkles,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { GatedOfferModal } from "@/components/ui/gated-offer-modal";
+import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BEFORE_AFTER_CASES, CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
@@ -87,27 +87,30 @@ export function TeethWhiteningContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Teeth Whitening" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> DENTIST-SUPERVISED SMILE BRIGHTENING
-              </span>
-              <h1>Professional Teeth Whitening in Malviya Nagar, South Delhi</h1>
-              <p>
-                Brighten dull, yellowed teeth safely in 45 to 60 minutes with dentist-supervised whitening by{" "}
-                <strong>Dr. Shikha Goel (MDS)</strong>. Unlike over-the-counter strips or harsh powders that irritate gums without changing true tooth shade, Goel Dental offers three calibrated clinical systems—<strong>Pola Office (₹6,000)</strong>,{" "}
-                <strong>Philips Dash (₹8,000)</strong>, and{" "}
-                <strong>Philips Zoom! WhiteSpeed LED (₹18,000)</strong>—alongside honest diagnostic guidance on when EMS GBT Airflow or Emax Veneers will deliver a better result.
-              </p>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Teeth Whitening" },
+          ]}
+          eyebrow="DENTIST-SUPERVISED SMILE BRIGHTENING"
+          heroBadge="Philips Zoom! WhiteSpeed LED · Malviya Nagar"
+          h1="Professional Teeth Whitening in Malviya Nagar, South Delhi"
+          heroImage="/images/clinic/zoom-whitening.webp"
+          heroAlt="Philips Zoom LED professional teeth whitening setup at Goel Dental Malviya Nagar South Delhi"
+          lead={
+            <>
+              Brighten dull, yellowed teeth safely in 45 to 60 minutes with dentist-supervised whitening by{" "}
+              <strong>Dr. Shikha Goel (MDS)</strong>. Unlike over-the-counter strips or harsh powders that irritate gums
+              without changing true tooth shade, Goel Dental offers three calibrated clinical systems—
+              <strong>Pola Office (₹6,000)</strong>, <strong>Philips Dash (₹8,000)</strong>, and{" "}
+              <strong>Philips Zoom! WhiteSpeed LED (₹18,000)</strong>—alongside clear diagnostic guidance on when EMS
+              GBT Airflow or Emax Veneers will deliver a better result.
+            </>
+          }
+          actions={
+            <>
               <div className="whitening-actions">
                 <BookAppointmentButton
                   className="button button-dark"
@@ -124,28 +127,23 @@ export function TeethWhiteningContent() {
                   className="button button-outline"
                   onClick={whatsapp}
                 >
-                  <MessageCircle size={16} /> WhatsApp Us (+91 9310207552)
+                  <MessageCircle size={16} /> WhatsApp
+                </a>
+                <a
+                  href={`tel:${CLINIC_INFO.phoneRaw}`}
+                  className="button button-outline"
+                  onClick={call}
+                >
+                  <Phone size={16} /> Call {CLINIC_INFO.phoneShort}
                 </a>
               </div>
               <button type="button" className="whitening-offer-trigger" onClick={openOffer}>
-                Check Offer <span>Unlock Up to ₹2,500 Off Cleaning + Whitening Combos</span>
+                Check Offer <span>Unlock Hygiene + Whitening Combos</span>
                 <ArrowRight size={16} />
               </button>
-            </div>
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/zoom-whitening.webp"
-                alt="Philips Zoom LED professional teeth whitening setup at Goel Dental Malviya Nagar South Delhi"
-                width={640}
-                height={480}
-                priority
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Philips Zoom! WhiteSpeed LED · Malviya Nagar
-              </div>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
@@ -194,19 +192,24 @@ export function TeethWhiteningContent() {
                 <h3>White Chalky Spots, Dental Fluorosis, or Grey Tetracycline Bands</h3>
                 <strong>Choose Dental Bonding or Emax Veneers</strong>
                 <p>
-                  Developmental enamel defects and deep antibiotic staining cannot be bleached evenly; conservative composite bonding (₹2,500/tooth) or ultra-thin Emax veneers (₹12,000–₹14,000/tooth) mask them permanently.
+                  Developmental enamel defects and deep antibiotic staining cannot be bleached evenly; conservative composite bonding (₹2,500/tooth) or ultra-thin Emax veneers (Only ₹14,000) mask them permanently.
                 </p>
               </article>
             </div>
             <figure className="whitening-diagnostic-visual">
               <Image
-                src="/images/clinic/ba-cleaning-before.webp"
+                src="/images/clinic/tour-consultation.webp"
                 alt="Difference between extrinsic tobacco stains and intrinsic yellow teeth whitening in Delhi"
                 width={320}
                 height={190}
               />
               <figcaption>
                 Diagnostic Tip: External tobacco, pan, and heavy coffee deposits require Swiss EMS GBT Airflow polishing first; intrinsic yellow enamel responds directly to clinical peroxide whitening.
+                <div style={{ marginTop: 12 }}>
+                  <Link href="/advanced-dentistry/ems-gbt-airflow-teeth-cleaning" className="button button-primary">
+                    Explore EMS GBT Teeth Cleaning <ArrowUpRight size={16} />
+                  </Link>
+                </div>
               </figcaption>
             </figure>
           </div>
@@ -261,12 +264,39 @@ export function TeethWhiteningContent() {
                 </article>
               ))}
             </div>
-            <Image
-              className="whitening-protocol-image"
-              src="/images/clinic/tour-operatories.webp"
-              alt="Dentist-supervised gum isolation and light-activated teeth whitening procedure in South Delhi"
-              width={1100}
-              height={340}
+            <StepPhotosStrip
+              photos={[
+                {
+                  step: "Step 01",
+                  src: "/images/clinic/tour-consultation.webp",
+                  alt: "Enamel cavity and baseline tooth shade evaluation at Goel Dental",
+                  caption: "01 · Enamel & Shade Check",
+                },
+                {
+                  step: "Step 02",
+                  src: "/images/clinic/scaling-polishing.webp",
+                  alt: "Pre-whitening clean enamel surface verification",
+                  caption: "02 · Plaque-Free Preparation",
+                },
+                {
+                  step: "Step 03",
+                  src: "/images/clinic/tour-operatories.webp",
+                  alt: "Light-cured protective gum resin barrier isolation",
+                  caption: "03 · Protective Gum Barrier",
+                },
+                {
+                  step: "Step 04",
+                  src: "/images/clinic/zoom-whitening.webp",
+                  alt: "Philips Zoom WhiteSpeed LED calibrated whitening cycles",
+                  caption: "04 · Calibrated LED Cycles",
+                },
+                {
+                  step: "Step 05",
+                  src: "/images/clinic/ba-cleaning-after.webp",
+                  alt: "Final bright shade verification and 48-hour white diet aftercare",
+                  caption: "05 · Final Shade Verification",
+                },
+              ]}
             />
           </div>
         </section>
@@ -325,12 +355,8 @@ export function TeethWhiteningContent() {
                 <span className="eyebrow eyebrow-light">HYGIENE + WHITENING COMBO PRIVILEGE</span>
                 <h3>Planning Both Teeth Cleaning &amp; Whitening Together?</h3>
                 <p>
-                  Because clean, stain-free enamel delivers dramatically brighter and more even bleaching results, enter your name and mobile number to unlock our Hygiene + Whitening Combo Privilege:
+                  Because clean, stain-free enamel delivers dramatically brighter and more even bleaching results, enter your name and mobile number to reveal our Hygiene + Whitening Combo Privileges privately.
                 </p>
-                <ul>
-                  <li>• ₹2,500 OFF when combining Swiss EMS GBT Airflow Cleaning + Whitening</li>
-                  <li>• ₹1,000 OFF when combining Ultrasonic Scaling &amp; Polishing + Whitening</li>
-                </ul>
               </div>
               <button type="button" className="button button-accent" onClick={openOffer}>
                 Check Offer <ArrowUpRight size={16} />
@@ -338,7 +364,10 @@ export function TeethWhiteningContent() {
             </div>
 
             <div className="whitening-myths">
-              <h3>Clinical Whitening vs. Purple Serums, Strips &amp; Home Remedies</h3>
+              <h3>
+                Clinical Whitening vs. Purple Serums, Strips &amp;{" "}
+                <span className="gd-text-underline">Home Whitening Remedies</span>
+              </h3>
               <p>
                 <strong>Viral Purple Serums &amp; Toothpastes:</strong> Violet color-correcting serums only deposit a temporary purple tint that washes off after eating or brushing—they do not lighten actual tooth shade.
               </p>
@@ -398,13 +427,16 @@ export function TeethWhiteningContent() {
                 <BeforeAfterSlider key={item.id} {...item} />
               ))}
             </div>
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;Clean clinic, clear written fees before starting, and genuinely gentle care. My EMS Airflow cleaning and whitening removed stubborn coffee stains without sensitivity.&rdquo;
-              </p>
-              <cite>Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <h3 className="gd-results-reviews-heading">Read Teeth Whitening Real Reviews</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;Clean clinic, clear written fees before starting, and genuinely gentle care. My EMS Airflow cleaning and whitening removed stubborn coffee stains without sensitivity.&rdquo;
+                </p>
+                <cite>Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 
@@ -465,7 +497,7 @@ export function TeethWhiteningContent() {
         <section className="whitening-final-cta">
           <div className="container">
             <span className="eyebrow eyebrow-light">GOEL DENTAL · MALVIYA NAGAR</span>
-            <h2>Get an honest diagnosis and a naturally brighter smile in one visit.</h2>
+            <h2>Get a clear diagnosis and a naturally brighter smile in one visit.</h2>
             <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: {CLINIC_INFO.hoursPrimary}</p>
             <div>

@@ -92,7 +92,7 @@ export function TreatmentCtaGroup({
           <MessageCircle size={16} />{" "}
           {whatsappButtonText ??
             (variant === "hero"
-              ? `WhatsApp Us (+91 ${CLINIC_INFO.phoneShort})`
+              ? "WhatsApp"
               : `WhatsApp +91 ${CLINIC_INFO.phoneShort}`)}
         </a>
 

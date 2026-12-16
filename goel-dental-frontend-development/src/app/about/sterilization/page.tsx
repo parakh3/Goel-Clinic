@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 
 export const metadata: Metadata = {
   title: "7-Step Sterilization & Infection Control | Goel Dental",
@@ -56,46 +55,30 @@ export default function SterilizationPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container td-hero-grid">
-            <div className="td-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "About Goel Dental", href: "/about" },
-                  { label: "Sterilization" },
-                ]}
-              />
-              <span className="eyebrow">
-                <ShieldCheck size={14} /> QCI-CERTIFIED INFECTION CONTROL
-              </span>
-              <h1>Zero-compromise 7-step sterilization for every patient.</h1>
-              <p className="td-hero-lead">
-                Patient safety starts long before you sit in the dental chair. Goel Dental operates a dedicated closed sterilization bay following strict QCI &amp; international Class-B autoclave standards.
-              </p>
-              <div className="td-hero-actions">
-                <Link href="/about/clinic-tour" className="button button-primary">
-                  Tour Our Sterilization Bay <ArrowUpRight size={16} />
-                </Link>
-              </div>
-            </div>
-            <div className="td-hero-visual">
-              <div className="td-hero-image-box">
-                <Image
-                  src="/images/clinic/tour-sterilisation.webp"
-                  alt="Goel Dental Class-B autoclave sterilization room"
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 100vw, 45vw"
-                  className="td-hero-img"
-                />
-              </div>
-              <div className="td-hero-badge">
-                <CheckCircle2 size={16} /> Pouches unsealed strictly chairside in front of you
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "About Goel Dental", href: "/about" },
+            { label: "Sterilization" },
+          ]}
+          eyebrow={
+            <>
+              <ShieldCheck size={14} /> QCI-CERTIFIED INFECTION CONTROL
+            </>
+          }
+          title="Zero-compromise 7-step sterilization for every patient."
+          lead="Patient safety starts long before you sit in the dental chair. Goel Dental operates a dedicated closed sterilization bay following strict QCI & international Class-B autoclave standards."
+          actions={
+            <Link href="/about/clinic-tour" className="button button-primary">
+              Tour Our Sterilization Bay <ArrowUpRight size={16} />
+            </Link>
+          }
+          image={{
+            src: "/images/clinic/tour-sterilisation.webp",
+            alt: "Goel Dental Class-B autoclave sterilization room",
+            badge: "Pouches unsealed strictly chairside in front of you",
+          }}
+        />
 
         <section className="section-pad">
           <div className="container">

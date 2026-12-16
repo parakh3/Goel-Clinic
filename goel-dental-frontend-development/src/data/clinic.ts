@@ -44,6 +44,18 @@ export interface FeeCategory {
   rows: { item: string; note: string; fee: string }[];
 }
 
+export const PORTRAIT_CLINIC_IMAGES = new Set([
+  "/images/clinic/dr-shikha-implant.webp",
+  "/images/clinic/dr-shikha-portrait.webp",
+  "/images/clinic/opg-machine.webp",
+  "/images/clinic/tour-opg.webp",
+  "/images/clinic/tour-sterilisation.webp",
+]);
+
+export function isPortraitClinicImage(src: string): boolean {
+  return PORTRAIT_CLINIC_IMAGES.has(src);
+}
+
 export const CLINIC_INFO = {
   brandName: "Goel Dental",
   tagline: "Advanced Dentistry | India",

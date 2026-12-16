@@ -7,7 +7,6 @@ import {
   BadgeCheck,
   Check,
   Clock,
-  Globe,
   HeartHandshake,
   Mail,
   MapPin,
@@ -16,7 +15,6 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
-  Users,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -33,6 +31,7 @@ import { ReviewsGrid } from "@/components/ui/reviews-grid";
 import { VideoTestimonialsGrid } from "@/components/ui/video-testimonials-grid";
 import { InternationalBanner } from "@/components/home/international-banner";
 import { JsonLd } from "@/components/seo/json-ld";
+import { HeroTrustStrips } from "@/components/ui/hero-trust-strips";
 import {
   BEFORE_AFTER_CASES,
   CLINIC_INFO,
@@ -144,64 +143,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Continuous Trust Credentials Ticker Strip */}
-          <div className="gd-trust-marquee" aria-label="Clinic credentials and verified patient review milestones">
-            <div className="gd-trust-marquee-track">
-              {[0, 1].map((dup) => (
-                <div className="gd-trust-marquee-group" key={dup} aria-hidden={dup === 1}>
-                  {CLINIC_INFO.trustTickerItems.map((item) => (
-                    <span key={`${dup}-${item}`} className="gd-trust-marquee-item">
-                      <span className="gd-trust-marquee-star" aria-hidden="true">
-                        ★
-                      </span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="gd-hero-strip">
-            <div className="container gd-hero-strip-grid">
-              <Link href="/about/technology" className="gd-hero-strip-item">
-                <span className="gd-strip-icon">
-                  <Microscope size={20} />
-                </span>
-                <div>
-                  <strong>Advanced Technology</strong>
-                  <span>CEREC, Zeiss Microscope &amp; Robotic</span>
-                </div>
-              </Link>
-              <Link href="/international-patients" className="gd-hero-strip-item">
-                <span className="gd-strip-icon">
-                  <Globe size={20} />
-                </span>
-                <div>
-                  <strong>International Patients</strong>
-                  <span>Dedicated travel &amp; 1-trip plans</span>
-                </div>
-              </Link>
-              <Link href="/advanced-dentistry/same-day-cad-cam-crown" className="gd-hero-strip-item">
-                <span className="gd-strip-icon">
-                  <Clock size={20} />
-                </span>
-                <div>
-                  <strong>Same Day Treatments</strong>
-                  <span>Single-sitting RCT &amp; CAD/CAM</span>
-                </div>
-              </Link>
-              <Link href="/about/team" className="gd-hero-strip-item">
-                <span className="gd-strip-icon">
-                  <Users size={20} />
-                </span>
-                <div>
-                  <strong>Experienced Dentists</strong>
-                  <span>8 MDS specialists under one roof</span>
-                </div>
-              </Link>
-            </div>
-          </div>
+          <HeroTrustStrips />
         </section>
 
         {/* 11-Tab Interactive Symptom Guide */}

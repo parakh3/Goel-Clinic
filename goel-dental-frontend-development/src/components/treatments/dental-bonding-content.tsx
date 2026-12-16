@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { ClinicVideoShowcase } from "@/components/ui/clinic-video-showcase";
+import { WarrantyCardVisual } from "@/components/ui/warranty-card-visual";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -167,59 +169,41 @@ export function DentalBondingContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Dental Bonding" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> SINGLE-VISIT COSMETIC SCULPTING · 3-YEAR WARRANTY
-              </span>
-              <h1>Dental &amp; Composite Bonding in Malviya Nagar, South Delhi</h1>
-              <p>
-                Close front teeth gaps, repair chipped edges, and mask stubborn tooth stains in one{" "}
-                <strong>30-to-60-minute visit</strong>—with{" "}
-                <strong>little to no enamel drilling and zero injections</strong> in most cases. Performed chairside
-                using multi-shade biomimetic composite resins at Goel Dental, Malviya Nagar by{" "}
-                <strong>Dr. Shikha Goel (MDS)</strong> at <strong>₹2,500 per tooth</strong>, backed by a{" "}
-                <strong>3-year warranty</strong>.
-              </p>
-
-              <div className="whitening-actions">
-                <TreatmentCtaGroup
-                  location="hero"
-                  variant="hero"
-                  bookLabel="Book Appointment"
-                  bookEvent="book_appointment"
-                  category="dental_bonding"
-                  concern="Veneers/Crowns"
-                  note="Dental Bonding Consultation (₹2,500/tooth)"
-                  whatsappText="Hi Goel Dental, I would like to enquire about Dental & Composite Bonding (₹2,500/tooth) in Malviya Nagar."
-                />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/ba-veneers-after.webp"
-                alt="Composite dental bonding closing front teeth gap in single visit at Goel Dental Malviya Nagar South Delhi"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Single-Visit Composite Bonding · ₹2,500/tooth
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Dental Bonding" },
+          ]}
+          eyebrow="SINGLE-VISIT COSMETIC SCULPTING · 3-YEAR WARRANTY"
+          heroBadge="Single-Visit Composite Bonding · ₹2,500/tooth"
+          h1="Dental & Composite Bonding in Malviya Nagar, South Delhi"
+          heroImage="/images/clinic/ba-veneers-after.webp"
+          heroAlt="Composite dental bonding closing front teeth gap in single visit at Goel Dental Malviya Nagar South Delhi"
+          lead={
+            <>
+              Close front teeth gaps, repair chipped edges, and mask stubborn tooth stains in one{" "}
+              <strong>30-to-60-minute visit</strong>—with{" "}
+              <strong>little to no enamel drilling and zero injections</strong> in most cases. Performed chairside
+              using multi-shade biomimetic composite resins at Goel Dental, Malviya Nagar by{" "}
+              <strong>Dr. Shikha Goel (MDS)</strong> at <strong>₹2,500 per tooth</strong>, backed by a{" "}
+              <strong>3-year warranty</strong>.
+            </>
+          }
+          actions={
+            <TreatmentCtaGroup
+              location="hero"
+              variant="hero"
+              bookLabel="Book Appointment"
+              bookEvent="book_appointment"
+              category="dental_bonding"
+              concern="Veneers/Crowns"
+              note="Dental Bonding Consultation (₹2,500/tooth)"
+              whatsappText="Hi Goel Dental, I would like to enquire about Dental & Composite Bonding (₹2,500/tooth) in Malviya Nagar."
+            />
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
@@ -287,18 +271,19 @@ export function DentalBondingContent() {
               ))}
             </div>
 
-            <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
-              <Image
-                src="/images/clinic/tour-operatories.webp"
-                alt="Shade-matched composite resin layering and LED curing for dental bonding in South Delhi"
-                width={320}
-                height={190}
-              />
-              <figcaption>
-                <strong>Multi-Shade Nano-Hybrid Sculpting &amp; Blue LED Curing:</strong> Translucent enamel and
-                natural dentin shades are layered freehand under daylight-balanced lighting for an invisible finish.
-              </figcaption>
-            </figure>
+            <ClinicVideoShowcase
+              posterSrc="/images/clinic/tour-operatories.webp"
+              posterAlt="Shade-matched composite resin layering and LED curing for dental bonding in South Delhi"
+              youtubeId="mLdJ6nZorm8"
+              badgeLabel="WATCH CLINICAL BONDING VIDEO"
+              title="Multi-Shade Composite Dental Bonding Artistry at Goel Dental"
+              caption={
+                <p>
+                  <strong>Multi-Shade Nano-Hybrid Sculpting &amp; Blue LED Curing:</strong> Translucent enamel and
+                  natural dentin shades are layered freehand under daylight-balanced lighting for an invisible finish.
+                </p>
+              }
+            />
           </div>
         </section>
 
@@ -359,10 +344,53 @@ export function DentalBondingContent() {
                     <td>
                       15–20 Years <em>(Backed by 10-Year Warranty)</em>
                     </td>
-                    <td>₹12,000 – ₹14,000</td>
+                    <td>₹14,000</td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            <div className="braces-inclusions-box gd-warranty-split">
+              <div className="gd-warranty-copy">
+                <h3>3-Year Dental Bonding Warranty at Goel Dental</h3>
+                <ul>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>
+                      <strong>Warranty Duration:</strong> 3 Years on chairside composite dental bonding placed at Goel
+                      Dental.
+                    </span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>
+                      <strong>What Is Covered:</strong> Structural chipping or debonding under normal chewing function,
+                      maintained with your <strong>complimentary annual checkup</strong> and routine hygiene visit at our
+                      Malviya Nagar clinic.
+                    </span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>
+                      <strong>What Is Not Covered:</strong> Breakage due to accidental trauma/injury, biting hard objects
+                      (ice, fingernails, pens, bones, or hard nuts), teeth grinding without a night guard, surface staining
+                      from heavy tobacco/turmeric/coffee intake <em>(easily refreshed with routine polishing)</em>, or
+                      dental work performed at another clinic.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <WarrantyCardVisual
+                duration="3-Year"
+                title="Composite Bonding Warranty"
+                subtitle="Chairside Multi-Shade Nano-Hybrid Resin Repair"
+                code="GD-BONDING-3YR"
+                highlights={[
+                  "3-year warranty against chipping or debonding",
+                  "Complimentary annual checkup evaluation included",
+                  "Official clinic warranty card handed at completion",
+                ]}
+              />
             </div>
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
@@ -374,7 +402,7 @@ export function DentalBondingContent() {
               />
               <figcaption>
                 Compare single-visit Chairside Composite Bonding (₹2,500) with CEREC CAD/CAM Composite (₹8,000) and
-                stain-proof Emax Porcelain Veneers (₹12k–₹14k) on Main Shivalik Road.{" "}
+                stain-proof Emax Porcelain Veneers (₹14,000) on Main Shivalik Road.{" "}
                 <span style={{ display: "block", marginTop: 6 }}>
                   <em>
                     Prefer closing gaps by moving your natural teeth without any composite or ceramic? Compare bonding
@@ -387,36 +415,6 @@ export function DentalBondingContent() {
                 </span>
               </figcaption>
             </figure>
-
-            <div className="braces-inclusions-box">
-              <h3>3-Year Dental Bonding Warranty at Goel Dental</h3>
-              <ul>
-                <li>
-                  <CheckCircle2 size={17} />
-                  <span>
-                    <strong>Warranty Duration:</strong> 3 Years on chairside composite dental bonding placed at Goel
-                    Dental.
-                  </span>
-                </li>
-                <li>
-                  <CheckCircle2 size={17} />
-                  <span>
-                    <strong>What Is Covered:</strong> Structural chipping or debonding under normal chewing function,
-                    maintained with your <strong>complimentary annual checkup</strong> and routine hygiene visit at our
-                    Malviya Nagar clinic.
-                  </span>
-                </li>
-                <li>
-                  <CheckCircle2 size={17} />
-                  <span>
-                    <strong>What Is Not Covered:</strong> Breakage due to accidental trauma/injury, biting hard objects
-                    (ice, fingernails, pens, bones, or hard nuts), teeth grinding without a night guard, surface staining
-                    from heavy tobacco/turmeric/coffee intake <em>(easily refreshed with routine polishing)</em>, or
-                    dental work performed at another clinic.
-                  </span>
-                </li>
-              </ul>
-            </div>
 
             <div className="whitening-combo braces-payment-banner">
               <div>
@@ -502,15 +500,18 @@ export function DentalBondingContent() {
                 <BeforeAfterSlider key={item.id} {...item} />
               ))}
             </div>
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;Dr Shikha is having very good hand, you will really feel the difference and moreover all new
-                technology. Hence better to visit and get your treatment done. The staff is also responsible and knows
-                the work, good coordination and expertise with experience. Amazed.&rdquo;
-              </p>
-              <cite>— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <h3 className="gd-results-reviews-heading">Hear from our Happy Bonded Patients</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;Dr Shikha is having very good hand, you will really feel the difference and moreover all new
+                  technology. Hence better to visit and get your treatment done. The staff is also responsible and knows
+                  the work, good coordination and expertise with experience. Amazed.&rdquo;
+                </p>
+                <cite>— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 

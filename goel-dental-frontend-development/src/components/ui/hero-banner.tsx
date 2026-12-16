@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
+import { HeroTrustStrips } from "@/components/ui/hero-trust-strips";
 
 interface HeroBannerProps {
   breadcrumbs: BreadcrumbItem[];
@@ -8,6 +9,7 @@ interface HeroBannerProps {
   title: ReactNode;
   lead: string;
   actions?: ReactNode;
+  showTrustStrips?: boolean;
   image?: {
     src: string;
     alt: string;
@@ -21,40 +23,44 @@ export function HeroBanner({
   title,
   lead,
   actions,
+  showTrustStrips = true,
   image,
 }: HeroBannerProps) {
+  const bgSrc = image?.src ?? "/images/clinic/hero-reception.webp";
+  const bgAlt =
+    image?.alt ?? "Goel Dental Multispeciality Clinic reception in Malviya Nagar, South Delhi";
+
   return (
-    <section className="td-hero">
-      <div className={`container${image ? " td-hero-grid" : ""}`}>
-        <div className="td-hero-copy">
-          <Breadcrumbs items={breadcrumbs} />
-          <span className="eyebrow">{eyebrow}</span>
-          {image ? (
-            <h1>{title}</h1>
-          ) : (
-            <h1 className="gd-subpage-h1">{title}</h1>
-          )}
-          <p className="td-hero-lead">{lead}</p>
-          {actions && <div className="td-hero-actions">{actions}</div>}
+    <section className="whitening-hero whitening-hero-blended gd-unified-hero">
+      <div className="gd-unified-hero-stage">
+        <div className="whitening-hero-backdrop" aria-hidden="true">
+          <Image
+            src={bgSrc}
+            alt={bgAlt}
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 640px) 100vw, min(98vw, 1460px)"
+            className="whitening-hero-bg-img"
+          />
+          <div className="whitening-hero-scrim" />
         </div>
 
-        {image && (
-          <div className="td-hero-visual">
-            <div className="td-hero-image-box">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                priority
-                sizes="(max-width: 960px) 100vw, 45vw"
-                className="td-hero-img"
-              />
+        <div className="container whitening-hero-foreground">
+          <div className="whitening-hero-copy">
+            <Breadcrumbs items={breadcrumbs} />
+            <div className="whitening-hero-meta">
+              <span className="gd-hero-eyebrow-pill">{eyebrow}</span>
+              {image?.badge && <span className="gd-hero-badge-pill">{image.badge}</span>}
             </div>
-            {image.badge && <div className="td-hero-badge">{image.badge}</div>}
+            <h1>{title}</h1>
+            <p className="td-hero-lead">{lead}</p>
+            {actions && <div className="td-hero-actions">{actions}</div>}
           </div>
-        )}
+        </div>
       </div>
+
+      {showTrustStrips && <HeroTrustStrips />}
     </section>
   );
 }
-

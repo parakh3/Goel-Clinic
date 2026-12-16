@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone, Star, Train } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { CLINIC_INFO } from "@/data/clinic";
 
@@ -18,26 +18,24 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Contact Us" },
-              ]}
-            />
-            <span className="eyebrow">
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Contact Us" },
+          ]}
+          eyebrow={
+            <>
               <span className="eyebrow-dot" /> BOOK YOUR VISIT · SOUTH DELHI
-            </span>
-            <h1 style={{ font: "800 clamp(32px, 4vw, 52px)/1.12 var(--heading)", margin: "12px 0 14px", maxWidth: "24ch" }}>
-              Plan your appointment in under 30 seconds.
-            </h1>
-            <p className="td-hero-lead">
-              No advance payment required to book. During clinic hours, our front desk confirms your appointment time and
-              MDS specialist within 30 minutes.
-            </p>
-          </div>
-        </section>
+            </>
+          }
+          title="Plan your appointment in under 30 seconds."
+          lead="No advance payment required to book. During clinic hours, our front desk confirms your appointment time and MDS specialist within 30 minutes."
+          image={{
+            src: "/images/clinic/tour-reception.webp",
+            alt: "Goel Dental reception lounge in Malviya Nagar, South Delhi",
+            badge: "Same-Day Confirmation · No Advance Fee",
+          }}
+        />
 
         <section className="section-pad" id="appointment">
           <div className="container td-main-layout gd-contact-layout" style={{ alignItems: "start" }}>

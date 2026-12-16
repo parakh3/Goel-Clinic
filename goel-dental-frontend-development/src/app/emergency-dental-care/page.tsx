@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 import { CLINIC_INFO } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -51,24 +51,20 @@ export default function EmergencyDentalCarePage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Emergency Dental Care" },
-              ]}
-            />
-            <span className="eyebrow" style={{ color: "#a8361f" }}>
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Emergency Dental Care" },
+          ]}
+          eyebrow={
+            <span style={{ color: "#a8361f", display: "inline-flex", alignItems: "center", gap: 6 }}>
               <AlertTriangle size={14} /> SAME-DAY URGENT TRIAGE · CALL FIRST
             </span>
-            <h1 style={{ font: "800 clamp(32px, 4vw, 52px)/1.12 var(--heading)", margin: "12px 0 14px", maxWidth: "24ch" }}>
-              In dental pain right now? Call before you travel.
-            </h1>
-            <p className="td-hero-lead">
-              We reserve daily emergency slots at our Malviya Nagar clinic for severe toothaches, facial/gum swelling, broken front teeth, and fallen crowns. Calling ahead lets our MDS team prepare an X-ray and rapid pain relief immediately.
-            </p>
-            <div className="td-hero-actions">
+          }
+          title="In dental pain right now? Call before you travel."
+          lead="We reserve daily emergency slots at our Malviya Nagar clinic for severe toothaches, facial/gum swelling, broken front teeth, and fallen crowns. Calling ahead lets our MDS team prepare an X-ray and rapid pain relief immediately."
+          actions={
+            <>
               <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="button button-accent">
                 <Phone size={16} /> Call {CLINIC_INFO.phoneDisplay}
               </a>
@@ -85,9 +81,14 @@ export default function EmergencyDentalCarePage() {
               >
                 <MessageCircle size={16} /> WhatsApp a Photo
               </a>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+          image={{
+            src: "/images/clinic/tour-operatories.webp",
+            alt: "Same-day emergency dental triage operatory at Goel Dental Malviya Nagar",
+            badge: "Daily Urgent Care Slots · Same-Day Relief",
+          }}
+        />
 
         <section className="section-pad">
           <div className="container" style={{ display: "grid", gap: 36 }}>

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BracesCtaGroup } from "@/components/treatments/braces-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -189,52 +190,32 @@ export function DentalBracesContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Dental Braces" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> SPECIALIST ORTHODONTICS · MALVIYA NAGAR
-              </span>
-              <h1>Dental Braces in Malviya Nagar, South Delhi (Metal, Ceramic &amp; Lingual)</h1>
-              <p>
-                Achieve a balanced, healthy, and confident smile for children, teenagers, or adults with specialist
-                orthodontic care led by <strong>Dr. Prince Bedi (MDS Orthodontics)</strong> and{" "}
-                <strong>Dr. Shikha Goel (MDS, Endodontics)</strong>. Choose from durable{" "}
-                <strong>Metal Braces (starting ₹35,000)</strong>, discreet{" "}
-                <strong>Tooth-Colored Ceramic Braces (starting ₹45,000)</strong>, or hidden{" "}
-                <strong>Lingual Braces (starting ₹75,000)</strong>—with all-inclusive diagnostic X-rays, pre-braces
-                cleaning, post-treatment retainers, and convenient <strong>part-payment plans</strong> on Main Shivalik
-                Road.
-              </p>
-
-              <div className="whitening-actions">
-                <BracesCtaGroup location="hero" variant="hero" />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/ba-invisalign-after.webp"
-                alt="Metal ceramic and lingual dental braces treatment options at Goel Dental Malviya Nagar South Delhi"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Metal, Ceramic &amp; Lingual Braces · Malviya Nagar
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Dental Braces" },
+          ]}
+          eyebrow="SPECIALIST ORTHODONTICS · MALVIYA NAGAR"
+          heroBadge="Metal, Ceramic & Lingual Braces · Starting ₹35,000+"
+          h1="Dental Braces in Malviya Nagar, South Delhi (Metal, Ceramic & Lingual)"
+          heroImage="/images/clinic/invisalign-case.webp"
+          heroAlt="Metal ceramic and lingual dental braces treatment options at Goel Dental Malviya Nagar South Delhi"
+          lead={
+            <>
+              Achieve a balanced, healthy, and confident smile for children, teenagers, or adults with specialist
+              orthodontic care led by <strong>Dr. Prince Bedi (MDS Orthodontics)</strong> and{" "}
+              <strong>Dr. Shikha Goel (MDS, Endodontics)</strong>. Choose from durable{" "}
+              <strong>Metal Braces (starting ₹35,000)</strong>, discreet{" "}
+              <strong>Tooth-Colored Ceramic Braces (starting ₹45,000)</strong>, or hidden{" "}
+              <strong>Lingual Braces (starting ₹75,000)</strong>—with all-inclusive diagnostic X-rays, pre-braces
+              cleaning, post-treatment retainers, and convenient <strong>part-payment plans</strong> on Main Shivalik
+              Road.
+            </>
+          }
+          actions={<BracesCtaGroup location="hero" variant="hero" />}
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
@@ -264,14 +245,18 @@ export function DentalBracesContent() {
               designs—delivering predictable root-and-crown control at every age:
             </p>
 
-            <div className="braces-issues-grid">
-              {ALIGNMENT_ISSUES.map((issue) => (
-                <article key={issue.num} className="braces-issue-card">
-                  <span className="whitening-number">{issue.num}</span>
-                  <h3>{issue.title}</h3>
-                  <p>{issue.detail}</p>
-                </article>
-              ))}
+            <div className="braces-inclusions-box">
+              <ul>
+                {ALIGNMENT_ISSUES.map((issue) => (
+                  <li key={issue.num}>
+                    <CheckCircle2 size={17} />
+                    <span>
+                      <strong>{issue.title}: </strong>
+                      {issue.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="braces-age-block">
@@ -341,7 +326,42 @@ export function DentalBracesContent() {
               ))}
             </div>
 
-            <figure className="whitening-diagnostic-visual braces-opg-figure">
+            <StepPhotosStrip
+              photos={[
+                {
+                  step: "Step 01",
+                  src: "/images/clinic/tour-consultation.webp",
+                  alt: "Specialist orthodontic consultation and facial bite evaluation at Goel Dental",
+                  caption: "01 · MDS Consultation & Bite Check",
+                },
+                {
+                  step: "Step 02",
+                  src: "/images/clinic/opg-machine.webp",
+                  alt: "In-house Digital OPG X-ray and 3D orthodontic model scanning",
+                  caption: "02 · Digital OPG & 3D Scan",
+                },
+                {
+                  step: "Step 03",
+                  src: "/images/clinic/scaling-polishing.webp",
+                  alt: "Pre-braces ultrasonic hygiene cleaning and customized bracket bonding",
+                  caption: "03 · Hygiene & Bracket Bonding",
+                },
+                {
+                  step: "Step 04",
+                  src: "/images/clinic/dr-shikha-reception.webp",
+                  alt: "Monthly 15-minute wire progression adjustment appointments",
+                  caption: "04 · 3–4 Week Wire Adjustments",
+                },
+                {
+                  step: "Step 05",
+                  src: "/images/clinic/invisalign-case.webp",
+                  alt: "In-house German Erkoform 3D Motion post-braces retainers",
+                  caption: "05 · Post-Braces Erkoform Retainers",
+                },
+              ]}
+            />
+
+            <figure className="whitening-diagnostic-visual braces-opg-figure gd-visual-portrait">
               <Image
                 src="/images/clinic/opg-machine.webp"
                 alt="In-house digital OPG X-ray and 3D orthodontic scan for braces treatment in South Delhi"
@@ -352,6 +372,11 @@ export function DentalBracesContent() {
               <figcaption>
                 <strong>In-House Digital OPG, Lateral Ceph &amp; 3D Scanner:</strong> Capture all diagnostic X-rays and
                 digital 3D tooth models in minutes on Main Shivalik Road—no external scan-center visits required.
+                <div style={{ marginTop: 12 }}>
+                  <Link href="/about/technology#opg-cbct" className="button button-primary">
+                    See our Diagnostic Suite <ArrowUpRight size={16} />
+                  </Link>
+                </div>
               </figcaption>
             </figure>
           </div>
@@ -558,15 +583,18 @@ export function DentalBracesContent() {
                 <BeforeAfterSlider key={item.id} {...item} />
               ))}
             </div>
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
-                couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
-                extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
-              </p>
-              <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Review (719+ Clinic Reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <h3 className="gd-results-reviews-heading">Read Real Reviews from Real People</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
+                  couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
+                  extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
+                </p>
+                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Review (719+ Clinic Reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 

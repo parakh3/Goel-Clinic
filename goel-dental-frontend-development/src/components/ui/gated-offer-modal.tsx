@@ -161,18 +161,18 @@ export function GatedOfferModal({
             </span>
             <h2 id="offer-modal-title">
               {isVeneers
-                ? "Unlock at least 10% OFF on 4+ Veneers."
+                ? "Unlock Your Multi-Veneer Smile Makeover Privilege."
                 : isRct
                 ? "Check RCT + Same-Day CEREC Crown Offer."
                 : isScaling
                 ? "Unlock 10%–15% OFF Scaling & Polishing."
                 : isWhitening
-                ? "Unlock up to ₹2,500 Off."
+                ? "Unlock Your Teeth Whitening Privilege."
                 : "Get your instant fee guide."}
             </h2>
             <p className="gd-modal-lead">
               {isVeneers
-                ? "Enter your name and mobile number to reveal your multi-veneer smile makeover privilege (4+ Emax or CAD/CAM veneers) instantly."
+                ? "Enter your name and mobile number to reveal your private multi-veneer clinic privilege (for 4+ Emax or CAD/CAM veneers) instantly."
                 : isRct
                 ? "Enter your name and mobile number to reveal your RCT + Same-Day CEREC Crown privilege voucher."
                 : isScaling
@@ -264,7 +264,7 @@ export function GatedOfferModal({
                 ) : (
                   <>
                     {isVeneers
-                      ? "Check Offer & Reveal 10%+ Off"
+                      ? "Check Offer"
                       : isRct
                       ? "Check RCT + Crown Offer"
                       : isScaling
@@ -332,10 +332,6 @@ export function GatedOfferModal({
                   <div className="gd-voucher">
                     <strong>₹1,000 OFF</strong>
                     <span>Ultrasonic Scaling &amp; Polishing + In-Office Teeth Whitening Combo</span>
-                  </div>
-                  <div className="gd-voucher">
-                    <strong>10% PRIVILEGE</strong>
-                    <span>Clinic Offer on Dental Implants &amp; Root Canal Procedures</span>
                   </div>
                 </>
               )}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Globe, MessageCircle, Plane, ShieldCheck, Video } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 import { SmileCostEstimator } from "@/components/ui/smile-cost-estimator";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -28,24 +28,20 @@ export default function InternationalPatientsPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "International Patients" },
-              ]}
-            />
-            <span className="eyebrow">
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "International Patients" },
+          ]}
+          eyebrow={
+            <>
               <Globe size={14} /> DENTAL TOURISM · NEW DELHI, INDIA
-            </span>
-            <h1 style={{ font: "800 clamp(32px, 4vw, 52px)/1.12 var(--heading)", margin: "12px 0 14px", maxWidth: "24ch" }}>
-              World-class dental care in South Delhi—planned around your flight dates.
-            </h1>
-            <p className="td-hero-lead">
-              Welcoming NRIs and dental travellers from the US, UK, Canada, Australia, Europe, and the Middle East with QCI-certified sterilization, global implant brands, and same-day CEREC digital dentistry.
-            </p>
-            <div className="td-hero-actions">
+            </>
+          }
+          title="World-class dental care in South Delhi—planned around your flight dates."
+          lead="Welcoming NRIs and dental travellers from the US, UK, Canada, Australia, Europe, and the Middle East with QCI-certified sterilization, global implant brands, and same-day CEREC digital dentistry."
+          actions={
+            <>
               <a
                 href={`${CLINIC_INFO.whatsappBase}?text=${encodeURIComponent(
                   "Hi Goel Dental, I am an international patient planning a visit to Delhi and would like a free video/X-ray treatment estimate."
@@ -59,9 +55,14 @@ export default function InternationalPatientsPage() {
               <Link href="/fees" className="button button-outline">
                 See Full 2026 Fee Guide
               </Link>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+          image={{
+            src: "/images/clinic/hero-reception.webp",
+            alt: "International patient dental care concierge at Goel Dental New Delhi",
+            badge: "65–75% Savings · Dedicated Travel Coordinator",
+          }}
+        />
 
         {/* Section 1: Why India (Goel Dental) */}
         <section className="section-pad">

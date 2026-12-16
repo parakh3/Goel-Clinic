@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -109,7 +110,7 @@ const VENEER_CASES = [
 const VENEER_FAQS = [
   [
     "1. How much do veneers cost?",
-    "CAD/CAM Composite veneers are ₹8,000/tooth (5-year warranty), while Emax Porcelain veneers range from ₹12,000–₹14,000/tooth (10-year warranty). Multi-veneer packages (4+ teeth) unlock at least 10% off via the \"Check Offer\" button.",
+    "CAD/CAM Composite veneers are ₹8,000/tooth (5-year warranty), while Emax Porcelain veneers are ₹14,000/tooth (10-year warranty). Click the \"Check Offer\" button on this page to reveal multi-veneer privileges (4+ teeth).",
   ],
   [
     "2. What is the difference between Emax and Composite?",
@@ -171,62 +172,43 @@ export function DentalVeneersContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Dental Veneers" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> 3D DIGITAL SMILE DESIGN · CEREC CAD/CAM
-              </span>
-              <h1>Dental Veneers in Malviya Nagar, South Delhi (Emax &amp; CAD/CAM)</h1>
-              <p>
-                Transform gapped, stained, chipped, or uneven front teeth into a natural, camera-ready smile in{" "}
-                <strong>just one day</strong>. Using <strong>3D Digital Smile Design</strong> and our in-house{" "}
-                <strong>Dentsply Sirona CEREC CAD/CAM</strong> system, <strong>Dr. Shikha Goel (MDS)</strong>{" "}
-                previews your new smile <em>before</em> touching a single tooth—crafting precision{" "}
-                <strong>Emax Porcelain</strong> and <strong>CAD/CAM Composite</strong> veneers on Main Shivalik Road
-                starting at <strong>₹8,000 per tooth</strong> with up to a <strong>10-year warranty</strong>.
-              </p>
-
-              <div className="whitening-actions">
-                <TreatmentCtaGroup
-                  location="hero"
-                  variant="hero"
-                  bookLabel="Book 3D Smile Preview"
-                  bookEvent="book_3d_smile_preview"
-                  category="dental_veneers"
-                  concern="Veneers/Crowns"
-                  note="3D Smile Preview for Dental Veneers"
-                  whatsappText="Hi Goel Dental, I would like to book a 3D Smile Preview for Dental Veneers (Emax / CAD/CAM) in Malviya Nagar."
-                  checkOfferLabel="Check Offer"
-                  checkOfferSublabel="Unlock 10%+ Off on 4+ Veneers"
-                  checkOfferMode="veneers"
-                />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/ba-veneers-after.webp"
-                alt="Ultra-thin Emax porcelain veneers for natural smile makeover at Goel Dental Malviya Nagar South Delhi"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> CEREC Emax &amp; CAD/CAM Veneers · 1-Day Smile Makeover
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Dental Veneers" },
+          ]}
+          eyebrow="3D DIGITAL SMILE DESIGN · CEREC CAD/CAM"
+          heroBadge="CEREC Emax & CAD/CAM Veneers · 1-Day Smile Makeover"
+          h1="Dental Veneers in Malviya Nagar, South Delhi (Emax & CAD/CAM)"
+          heroImage="/images/clinic/ba-veneers-after.webp"
+          heroAlt="Ultra-thin Emax porcelain veneers for natural smile makeover at Goel Dental Malviya Nagar South Delhi"
+          lead={
+            <>
+              Transform gapped, stained, chipped, or uneven front teeth into a natural, camera-ready smile in{" "}
+              <strong>just one day</strong>. Using <strong>3D Digital Smile Design</strong> and our in-house{" "}
+              <strong>Dentsply Sirona CEREC CAD/CAM</strong> system, <strong>Dr. Shikha Goel (MDS)</strong>{" "}
+              previews your new smile <em>before</em> touching a single tooth—crafting precision{" "}
+              <strong>Emax Porcelain</strong> and <strong>CAD/CAM Composite</strong> veneers on Main Shivalik Road
+              starting at <strong>₹8,000 per tooth</strong> with up to a <strong>10-year warranty</strong>.
+            </>
+          }
+          actions={
+            <TreatmentCtaGroup
+              location="hero"
+              variant="hero"
+              bookLabel="Book 3D Smile Preview"
+              bookEvent="book_3d_smile_preview"
+              category="dental_veneers"
+              concern="Veneers/Crowns"
+              note="3D Smile Preview for Dental Veneers"
+              whatsappText="Hi Goel Dental, I would like to book a 3D Smile Preview for Dental Veneers (Emax / CAD/CAM) in Malviya Nagar."
+              checkOfferLabel="Check Offer"
+              checkOfferMode="veneers"
+            />
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
@@ -236,7 +218,7 @@ export function DentalVeneersContent() {
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, custom veneers cost{" "}
               <strong>₹8,000/tooth for CAD/CAM Composite</strong> (5-year warranty) and{" "}
-              <strong>₹12,000–₹14,000/tooth for Emax Porcelain</strong> (10-year warranty)—or{" "}
+              <strong>₹14,000 per tooth for CEREC Emax Porcelain</strong> (10-year warranty)—or{" "}
               <strong>₹16,000 to ₹28,000 total for 2 front teeth</strong>. Chairside CEREC veneers finish in{" "}
               <strong>1 day</strong>.
             </p>
@@ -258,14 +240,18 @@ export function DentalVeneersContent() {
               healthy tooth structure:
             </p>
 
-            <div className="braces-issues-grid">
-              {VENEER_CONCERNS.map((item) => (
-                <article key={item.num} className="braces-issue-card">
-                  <span className="whitening-number">{item.num}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </article>
-              ))}
+            <div className="braces-inclusions-box">
+              <ul>
+                {VENEER_CONCERNS.map((item) => (
+                  <li key={item.num}>
+                    <CheckCircle2 size={17} />
+                    <span>
+                      <strong>{item.title}: </strong>
+                      {item.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -297,32 +283,34 @@ export function DentalVeneersContent() {
               ))}
             </div>
 
-            <div className="treatment-visual-pair" style={{ marginTop: 22 }}>
-              <figure className="whitening-diagnostic-visual">
-                <Image
-                  src="/images/clinic/tour-digital-zone.webp"
-                  alt="3D digital smile simulation preview before dental veneers in South Delhi"
-                  width={320}
-                  height={190}
-                />
-                <figcaption>
-                  <strong>Step 1 — 3D Digital Smile Preview:</strong> See your tooth proportions and shade on screen
-                  before any enamel preparation begins.
-                </figcaption>
-              </figure>
-              <figure className="whitening-diagnostic-visual">
-                <Image
-                  src="/images/clinic/tour-operatories.webp"
-                  alt="In-house CEREC CAD CAM machine milling same-day Emax veneers in Malviya Nagar Delhi"
-                  width={320}
-                  height={190}
-                />
-                <figcaption>
-                  <strong>Step 3 — In-House CEREC Milling:</strong> Genuine Ivoclar Emax and CAD/CAM composite blocks
-                  milled chairside with zero week-long plastic temporaries.
-                </figcaption>
-              </figure>
-            </div>
+            <StepPhotosStrip
+              photos={[
+                {
+                  step: "Step 01",
+                  src: "/images/clinic/tour-digital-zone.webp",
+                  alt: "3D digital smile simulation preview before dental veneers in South Delhi",
+                  caption: "01 · 3D Digital Smile Preview",
+                },
+                {
+                  step: "Step 02",
+                  src: "/images/clinic/tour-consultation.webp",
+                  alt: "Ultra-conservative 0.3 to 0.5 mm enamel smoothing and 3D optical scan",
+                  caption: "02 · Minimal-Prep & 3D Scan",
+                },
+                {
+                  step: "Step 03",
+                  src: "/images/clinic/tour-operatories.webp",
+                  alt: "In-house CEREC CAD CAM machine milling same-day Emax veneers in Malviya Nagar Delhi",
+                  caption: "03 · Chairside CEREC Milling",
+                },
+                {
+                  step: "Step 04",
+                  src: "/images/clinic/ba-veneers-after.webp",
+                  alt: "Hand-glazed and bonded permanent porcelain veneers on Main Shivalik Road",
+                  caption: "04 · Shade Glazing & Bonding",
+                },
+              ]}
+            />
           </div>
         </section>
 
@@ -364,9 +352,7 @@ export function DentalVeneersContent() {
                     <td>1 Day (Single Visit)</td>
                     <td>₹14,000</td>
                     <td>₹28,000</td>
-                    <td>
-                      ₹56,000 <em>(Before 10%+ offer)</em>
-                    </td>
+                    <td>₹56,000</td>
                   </tr>
                   <tr>
                     <td>Lab-Fabricated Emax Press Veneers</td>
@@ -375,11 +361,9 @@ export function DentalVeneersContent() {
                       makeovers
                     </td>
                     <td>2 Visits (3–5 working days)</td>
-                    <td>₹12,000</td>
-                    <td>₹24,000</td>
-                    <td>
-                      ₹48,000 <em>(Before 10%+ offer)</em>
-                    </td>
+                    <td>₹18,000</td>
+                    <td>₹28,000</td>
+                    <td>₹72,000</td>
                   </tr>
                   <tr>
                     <td>
@@ -392,9 +376,7 @@ export function DentalVeneersContent() {
                     <td>1 Day (Single Visit)</td>
                     <td>₹8,000</td>
                     <td>₹16,000</td>
-                    <td>
-                      ₹32,000 <em>(Before 10%+ offer)</em>
-                    </td>
+                    <td>₹32,000</td>
                   </tr>
                 </tbody>
               </table>
@@ -416,7 +398,7 @@ export function DentalVeneersContent() {
                 <span className="eyebrow eyebrow-light">MULTI-VENEER SMILE MAKEOVER OFFER</span>
                 <h3>Planning 4 or More Veneers for a Complete Smile Makeover?</h3>
                 <p>
-                  Enter your name and mobile number to unlock <strong>at least 10% OFF</strong> when getting{" "}
+                  Enter your name and mobile number to reveal your private clinic privilege when planning{" "}
                   <strong>4 or more veneers</strong> at Goel Dental.
                 </p>
                 <div style={{ marginTop: 18 }}>
@@ -428,8 +410,8 @@ export function DentalVeneersContent() {
                     category="dental_veneers"
                     concern="Veneers/Crowns"
                     note="4+ Veneers Smile Makeover Consultation"
-                    whatsappText="Hi Goel Dental, I would like to enquire about the 10%+ off offer on 4+ Veneers."
-                    checkOfferLabel="Check Offer (Unlock 10%+ Off 4+ Veneers)"
+                    whatsappText="Hi Goel Dental, I would like to enquire about multi-veneer smile makeover privileges on 4+ Veneers."
+                    checkOfferLabel="Check Offer"
                     checkOfferMode="veneers"
                   />
                 </div>
@@ -581,15 +563,18 @@ export function DentalVeneersContent() {
                 <BeforeAfterSlider key={item.id} {...item} />
               ))}
             </div>
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;Praised by South Delhi patients for painless precision, natural celebrity aesthetics, and
-                advanced CEREC digital technology—I got my front smile restored seamlessly in one sitting without
-                feeling rushed.&rdquo;
-              </p>
-              <cite>— Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <h3 className="gd-results-reviews-heading">Hear from our Smiling Patients</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;Praised by South Delhi patients for painless precision, natural celebrity aesthetics, and
+                  advanced CEREC digital technology—I got my front smile restored seamlessly in one sitting without
+                  feeling rushed.&rdquo;
+                </p>
+                <cite>— Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 
@@ -664,7 +649,7 @@ export function DentalVeneersContent() {
               concern="Veneers/Crowns"
               note="3D Smile Preview for Dental Veneers"
               whatsappText="Hi Goel Dental, I would like to book a 3D Smile Preview for Dental Veneers in Malviya Nagar."
-              checkOfferLabel="Check Offer (10%+ Off 4+ Veneers)"
+              checkOfferLabel="Check Offer"
               checkOfferMode="veneers"
             />
           </div>

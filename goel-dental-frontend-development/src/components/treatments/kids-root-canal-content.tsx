@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -103,61 +103,43 @@ export function KidsRootCanalContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Kids Root Canal Treatment" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> PEDIATRIC ENDODONTICS · FULL-TIME PULP SPECIALIST
-              </span>
-              <h1>Kids Root Canal Treatment (Pulpotomy &amp; Pulpectomy) in Malviya Nagar, South Delhi</h1>
-              <p>
-                When deep tooth decay or injury reaches a child&apos;s tooth nerve, saving the natural tooth prevents
-                painful infections and protects the permanent adult tooth developing underneath. Led on-site by full-time
-                pulp specialist <strong>Dr. Shikha Goel (MDS Endodontics)</strong> alongside Pediatric Dentist{" "}
-                <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental provides gentle{" "}
-                <strong>Kids Root Canals (₹4,000)</strong>,{" "}
-                <strong>Young Permanent Tooth Apexogenesis (₹4,500)</strong>, and protective{" "}
-                <strong>3M™ or Tooth-Colored Metal-Free Kids Crowns</strong>—with Nitrous Oxide comfort care available
-                when needed.
-              </p>
-
-              <div className="whitening-actions">
-                <TreatmentCtaGroup
-                  location="hero"
-                  variant="hero"
-                  bookLabel="Book Child's Visit"
-                  bookEvent="book_childs_visit"
-                  category="kids_root_canal_treatment"
-                  concern="Kids"
-                  note="Kids Root Canal Treatment Consultation"
-                  whatsappText="Hi Goel Dental, I would like to book a Kids Root Canal consultation in Malviya Nagar."
-                />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Dr. Shikha Goel MDS Endodontist examining child patient for kids root canal treatment in South Delhi"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Kids Root Canal (₹4,000) &amp; Protective Kids Crowns
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Kids Root Canal Treatment" },
+          ]}
+          eyebrow="PEDIATRIC ENDODONTICS · FULL-TIME PULP SPECIALIST"
+          heroBadge="Kids Root Canal (₹4,000) & Protective Kids Crowns"
+          h1="Kids Root Canal Treatment (Pulpotomy & Pulpectomy) in Malviya Nagar, South Delhi"
+          heroImage="/images/clinic/kids-checkup.webp"
+          heroAlt="Dr. Shikha Goel MDS Endodontist examining child patient for kids root canal treatment in South Delhi"
+          lead={
+            <>
+              When deep tooth decay or injury reaches a child&apos;s tooth nerve, saving the natural tooth prevents
+              painful infections and protects the permanent adult tooth developing underneath. Led on-site by full-time
+              pulp specialist <strong>Dr. Shikha Goel (MDS Endodontics)</strong> alongside Pediatric Dentist{" "}
+              <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental provides gentle{" "}
+              <strong>Kids Root Canals (₹4,000)</strong>,{" "}
+              <strong>Young Permanent Tooth Apexogenesis (₹4,500)</strong>, and protective{" "}
+              <strong>3M™ or Tooth-Colored Metal-Free Kids Crowns</strong>—with Nitrous Oxide comfort care available
+              when needed.
+            </>
+          }
+          actions={
+            <TreatmentCtaGroup
+              location="hero"
+              variant="hero"
+              bookLabel="Book Child's Visit"
+              bookEvent="book_childs_visit"
+              category="kids_root_canal_treatment"
+              concern="Kids"
+              note="Kids Root Canal Treatment Consultation"
+              whatsappText="Hi Goel Dental, I would like to book a Kids Root Canal consultation in Malviya Nagar."
+            />
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">

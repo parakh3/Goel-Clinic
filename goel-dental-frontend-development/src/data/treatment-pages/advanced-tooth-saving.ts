@@ -258,7 +258,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         },
       },
       specialists: {
-        eyebrow: "LEAD CLINICAL & PERIODONTAL CARE TEAM (E-E-A-T)",
+        eyebrow: "LEAD CLINICAL & PERIODONTAL CARE TEAM",
         heading: "Meet Your Preventive & Periodontal Hygiene Specialists in Malviya Nagar",
         cards: [
           {
@@ -742,9 +742,9 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           { strong: "₹4,500 – ₹8,500" },
           ".",
         ],
-        heroImage: "/images/clinic/dr-shikha-implant.webp",
+        heroImage: "/images/clinic/rct-model.webp",
         heroAlt:
-          "Dr. Shikha Goel MDS Endodontist performing single sitting root canal treatment in Malviya Nagar South Delhi",
+          "Single sitting root canal treatment model and endodontic disinfection at Goel Dental Malviya Nagar South Delhi",
         heroBadge: "Completed in 1 Sitting (45–60 Mins) · ₹4,500 – ₹8,500",
         cta: {
           bookLabel: "Book Single-Sitting RCT",

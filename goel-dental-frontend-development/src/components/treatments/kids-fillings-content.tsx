@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { ClinicVideoShowcase } from "@/components/ui/clinic-video-showcase";
+import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
 import { CLINIC_INFO } from "@/data/clinic";
@@ -118,60 +119,42 @@ export function KidsFillingsContent() {
     <>
       <SiteHeader />
       <main className="whitening-page" id="top">
-        {/* Block 1: Hero Section (Above the Fold) */}
-        <section className="whitening-hero">
-          <div className="container whitening-hero-grid">
-            <div className="whitening-hero-copy">
-              <Breadcrumbs
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Treatments", href: "/treatments" },
-                  { label: "Kids Tooth Fillings" },
-                ]}
-              />
-              <span className="eyebrow">
-                <span className="eyebrow-dot" /> TEAR-FREE PEDIATRIC DENTISTRY · MALVIYA NAGAR
-              </span>
-              <h1>Kids Tooth Fillings &amp; Sealants in Malviya Nagar, South Delhi</h1>
-              <p>
-                Protect your child&apos;s milk teeth and developing permanent smile in a calm, tear-free environment.
-                Treated by Pediatric Dentist <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental
-                offers bioactive <strong>fluoride-releasing fillings</strong>, seamless{" "}
-                <strong>tooth-colored composites</strong>, and fun <strong>colorful glitter fillings</strong> (
-                <strong>₹1,500 – ₹2,000 per tooth</strong>), alongside preventive{" "}
-                <strong>pit &amp; fissure sealants (₹2,500 per arch)</strong>—with{" "}
-                <strong>Nitrous Oxide (laughing gas)</strong> comfort care available whenever needed.
-              </p>
-
-              <div className="whitening-actions">
-                <TreatmentCtaGroup
-                  location="hero"
-                  variant="hero"
-                  bookLabel="Book Child's Visit"
-                  bookEvent="book_childs_visit"
-                  category="kids_fillings"
-                  concern="Kids"
-                  note="Kids Tooth Fillings & Sealants Checkup"
-                  whatsappText="Hi Goel Dental, I would like to book a Kids Tooth Fillings / Sealants visit in Malviya Nagar."
-                />
-              </div>
-            </div>
-
-            <div className="whitening-hero-visual">
-              <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Happy child during a gentle pediatric dental checkup at Goel Dental Malviya Nagar South Delhi"
-                width={640}
-                height={480}
-                priority
-                fetchPriority="high"
-              />
-              <div className="whitening-image-label">
-                <Sparkles size={17} /> Tear-Free Kids Fillings (₹1,500–₹2,000) &amp; Sealants
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Block 1: Unified Blended Hero Section + Hero Trust Strips */}
+        <BlendedTreatmentHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Treatments", href: "/treatments" },
+            { label: "Kids Tooth Fillings" },
+          ]}
+          eyebrow="TEAR-FREE PEDIATRIC DENTISTRY · MALVIYA NAGAR"
+          heroBadge="Tear-Free Kids Fillings (₹1,500–₹2,000) & Sealants"
+          h1="Kids Tooth Fillings & Sealants in Malviya Nagar, South Delhi"
+          heroImage="/images/clinic/kids-checkup.webp"
+          heroAlt="Happy child during a gentle pediatric dental checkup at Goel Dental Malviya Nagar South Delhi"
+          lead={
+            <>
+              Protect your child&apos;s milk teeth and developing permanent smile in a calm, tear-free environment.
+              Treated by Pediatric Dentist <strong>Dr. Pravesh Bhardwaj (MDS Pedodontics)</strong>, Goel Dental
+              offers bioactive <strong>fluoride-releasing fillings</strong>, seamless{" "}
+              <strong>tooth-colored composites</strong>, and fun <strong>colorful glitter fillings</strong> (
+              <strong>₹1,500 – ₹2,000 per tooth</strong>), alongside preventive{" "}
+              <strong>pit &amp; fissure sealants (₹2,500 per arch)</strong>—with{" "}
+              <strong>Nitrous Oxide (laughing gas)</strong> comfort care available whenever needed.
+            </>
+          }
+          actions={
+            <TreatmentCtaGroup
+              location="hero"
+              variant="hero"
+              bookLabel="Book Child's Visit"
+              bookEvent="book_childs_visit"
+              category="kids_fillings"
+              concern="Kids"
+              note="Kids Tooth Fillings & Sealants Checkup"
+              whatsappText="Hi Goel Dental, I would like to book a Kids Tooth Fillings / Sealants visit in Malviya Nagar."
+            />
+          }
+        />
 
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
@@ -235,8 +218,8 @@ export function KidsFillingsContent() {
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
               <Image
-                src="/images/clinic/rct-model.webp"
-                alt="Diagram showing why treating milk tooth cavities protects permanent teeth in children"
+                src="/images/clinic/kids-checkup.webp"
+                alt="Gentle pediatric checkup protecting underlying permanent tooth buds at Goel Dental Delhi"
                 width={320}
                 height={190}
               />
@@ -275,18 +258,23 @@ export function KidsFillingsContent() {
               ))}
             </div>
 
-            <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
-              <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Dr. Pravesh Bhardwaj MDS Pedodontist using gentle tell-show-do technique for kids tooth filling in Delhi"
-                width={320}
-                height={190}
-              />
-              <figcaption>
-                <strong>Tell-Show-Do &amp; Nitrous Oxide Relaxation:</strong> Every instrument is introduced gently in
-                playful language—with optional laughing gas to keep nervous little patients smiling.
-              </figcaption>
-            </figure>
+            <ClinicVideoShowcase
+              posterSrc="/images/clinic/kids-checkup.webp"
+              posterAlt="Dr. Pravesh Bhardwaj MDS Pedodontist using gentle tell-show-do technique for kids tooth filling in Delhi"
+              youtubeId="yzci_b4DlkQ"
+              badgeLabel="TEAR-FREE TELL-SHOW-DO & SEDATION"
+              title="Gentle Kids Fillings & Nitrous Oxide Comfort Care at Goel Dental"
+              caption={
+                <p>
+                  <strong>Tell-Show-Do &amp; Nitrous Oxide Relaxation:</strong> Every instrument is introduced gently in
+                  playful language—with optional laughing gas to keep nervous little patients smiling.
+                </p>
+              }
+              cta={{
+                label: "Understand Conscious Sedation",
+                href: "/advanced-dentistry/conscious-sedation",
+              }}
+            />
           </div>
         </section>
 
@@ -437,7 +425,7 @@ export function KidsFillingsContent() {
           </div>
         </section>
 
-        {/* Block 7: Comfort-First Pediatric Care Showcase & Parent Review */}
+        {/* Block 7: Parent Reviews Showcase */}
         <section className="section-pad whitening-gallery">
           <div className="container">
             <div className="section-heading">
@@ -447,21 +435,7 @@ export function KidsFillingsContent() {
               </div>
             </div>
 
-            <figure className="whitening-diagnostic-visual">
-              <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Gentle pediatric dental care and Nitrous Oxide comfort setup at Goel Dental South Delhi"
-                width={320}
-                height={190}
-              />
-              <figcaption>
-                <strong>Comfort-First Pediatric Care Showcase:</strong> Gentle pediatric dentistry at Goel Dental in
-                Malviya Nagar—combining playful Tell-Show-Do guidance, fun colorful filling options, and Nitrous Oxide
-                comfort care to eliminate dental fear.
-              </figcaption>
-            </figure>
-
-            <blockquote className="whitening-review">
+            <blockquote className="whitening-review" style={{ marginTop: 0 }}>
               <div aria-label="5 out of 5 stars">★★★★★</div>
               <p>
                 &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
@@ -514,6 +488,12 @@ export function KidsFillingsContent() {
                 <strong>For Adult &amp; Permanent Tooth Cavities</strong>
                 <span>
                   Tooth-Colored Composite Fillings <ArrowUpRight size={16} />
+                </span>
+              </Link>
+              <Link href="/advanced-dentistry/conscious-sedation">
+                <strong>Understand how Conscious Sedation Helps</strong>
+                <span>
+                  Kids Conscious Sedation <ArrowUpRight size={16} />
                 </span>
               </Link>
             </div>

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroBanner } from "@/components/ui/hero-banner";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { CLINIC_INFO, CLINIC_TOUR_PHOTOS } from "@/data/clinic";
 
@@ -26,26 +26,25 @@ export default function ClinicTourPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="td-hero">
-          <div className="container">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "About Goel Dental", href: "/about" },
-                { label: "Clinic Tour" },
-              ]}
-            />
-            <span className="eyebrow">
+        <HeroBanner
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "About Goel Dental", href: "/about" },
+            { label: "Clinic Tour" },
+          ]}
+          eyebrow={
+            <>
               <span className="eyebrow-dot" /> INSIDE GOEL DENTAL, MALVIYA NAGAR
-            </span>
-            <h1 style={{ font: "800 clamp(32px, 4vw, 52px)/1.12 var(--heading)", margin: "12px 0 14px", maxWidth: "24ch" }}>
-              Bright, calm operatories built around hygiene &amp; comfort.
-            </h1>
-            <p className="td-hero-lead">
-              Located at {CLINIC_INFO.malviyaNagar.address} ({CLINIC_INFO.malviyaNagar.landmark}).
-            </p>
-          </div>
-        </section>
+            </>
+          }
+          title="Bright, calm operatories built around hygiene & comfort."
+          lead={`Located at ${CLINIC_INFO.malviyaNagar.address} (${CLINIC_INFO.malviyaNagar.landmark}).`}
+          image={{
+            src: "/images/clinic/tour-entrance.webp",
+            alt: "Ground-floor entrance and bright reception at Goel Dental Malviya Nagar",
+            badge: "Ground-Floor Clinic · Step-Free Access",
+          }}
+        />
 
         <section className="section-pad">
           <div className="container">

@@ -62,31 +62,26 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
     eyebrow: "WIRE-FREE REMOVABLE ORTHODONTICS",
     heading: "Dental Alignment Issues Treated with Invisalign® & Clear Aligners",
     intro: "Using custom-engineered, removable transparent trays, clear aligners gently guide teeth into ideal alignment for both working adults and teenagers:",
-    cards: [
+    bullets: [
       {
-        num: "01",
         title: "Front Teeth Gaps (Midline Diastema & Spacing)",
-        detail: "Closes single or multiple spaces between teeth cleanly without shaving down healthy enamel for veneers.",
+        text: "Closes single or multiple spaces between teeth cleanly without shaving down healthy enamel for veneers.",
       },
       {
-        num: "02",
         title: "Protruding or Outward-Slanting Front Teeth",
-        detail: "Gently pulls flared upper or lower front teeth back into a balanced, natural profile.",
+        text: "Gently pulls flared upper or lower front teeth back into a balanced, natural profile.",
       },
       {
-        num: "03",
         title: "Crowded & Overlapping Teeth",
-        detail: "Creates space and aligns twisted teeth so brushing and flossing become effortless.",
+        text: "Creates space and aligns twisted teeth so brushing and flossing become effortless.",
       },
       {
-        num: "04",
         title: "Overbite, Underbite & Crossbite",
-        detail: "Corrects uneven jaw closure that causes premature enamel wear or jaw strain.",
+        text: "Corrects uneven jaw closure that causes premature enamel wear or jaw strain.",
       },
       {
-        num: "05",
         title: "Orthodontic Relapse After Past Braces",
-        detail: "Re-aligns teeth that shifted back because old retainers were lost or stopped early.",
+        text: "Re-aligns teeth that shifted back because old retainers were lost or stopped early.",
       },
     ],
   },
@@ -126,10 +121,46 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
           "Once your final tray completes your smile, we fabricate custom clear retainers in-house within 24 hours on our German Erkoform 3D Motion system so your teeth stay permanently aligned.",
       },
     ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/tour-consultation.webp",
+        alt: "Complimentary orthodontic bite check and aligner consultation at Goel Dental",
+        caption: "01 · Bite & Alignment Check",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "In-house 3D intraoral optical scanner creating pre and post smile simulation",
+        caption: "02 · 3D Scan & Smile Simulation",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/invisalign-case.webp",
+        alt: "Precision-trimmed BPA-free Invisalign and Novoalign aligner trays",
+        caption: "03 · Custom Aligner Delivery",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/dr-shikha-reception.webp",
+        alt: "Quick 6-to-8 week progress review with orthodontic specialist",
+        caption: "04 · 6–8 Week Check-Ins",
+      },
+      {
+        step: "Step 05",
+        src: "/images/clinic/ba-invisalign-after.webp",
+        alt: "Same-day in-house German Erkoform clear retainer holding aligned teeth",
+        caption: "05 · In-House Retention",
+      },
+    ],
     figures: [
       {
         src: "/images/clinic/tour-digital-zone.webp",
         alt: "In-house 3D intraoral optical scanner and digital smile simulation at Goel Dental South Delhi",
+        cta: {
+          label: "Understand 3D Smile Analysis",
+          href: "/advanced-dentistry/3d-smile-analysis",
+        },
         caption: [
           { strong: "3D Pre- & Post-Treatment Smile Simulation: " },
           "Preview your tooth movements and timeline digitally on screen before committing.",
@@ -171,12 +202,14 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
       },
     ],
     figure: {
-      src: "/images/clinic/ba-invisalign-after.webp",
-      alt: "Transparent clear aligner tray alignment result at Goel Dental Malviya Nagar Delhi",
+      src: "/images/clinic/invisalign-case.webp",
+      alt: "Clinic-supervised Invisalign and Novoalign clear aligner trays at Goel Dental Malviya Nagar",
       caption: [
-        { strong: "Clinic-Supervised vs. Mail-Order Kits: " },
-        "Unlike unsupervised DIY kits, every Invisalign® and Novoalign case at Goel Dental is planned and monitored by MDS Orthodontists & Dr. Shikha Goel—zero food restrictions, effortless brushing, and predictable root movement. Prefer fixed brackets? Explore ",
-        { link: { label: "Dental Braces (₹35,000+)", href: "/treatments/dental-braces" } },
+        { strong: "Clinic-Supervised Aligners vs. Mail-Order / Home Kits: " },
+        "Unlike unsupervised at-home brands that rely on DIY impression putty, every Invisalign® and Novoalign case at Goel Dental is planned and monitored in person by MDS Orthodontists & Dr. Shikha Goel with chairside attachments and interproximal enamel polishing when needed for predictable root movement. ",
+        { strong: "Clear Aligners vs. Fixed Braces: " },
+        "Removable trays mean zero food restrictions, effortless brushing and flossing, and no cheek irritation from metal wires. ",
+        { link: { label: "Explore Metallic & Ceramic Braces", href: "/treatments/dental-braces" } },
         ".",
       ],
     },
@@ -254,6 +287,7 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
         altAfter: "After 3D clear aligner therapy showing symmetrical arch alignment",
       },
     ],
+    reviewsHeading: "Listen to our Happily Aligned Patients",
     reviews: [
       {
         quote:
@@ -321,6 +355,11 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
         badge: "Post-Treatment Smile Protection",
         label: "In-House Custom Teeth Retainers (24-Hour Delivery)",
         href: "/treatments/teeth-retainers",
+      },
+      {
+        badge: "3D Digital Smile Analysis",
+        label: "AI driven Teeth alignment",
+        href: "/advanced-dentistry/3d-smile-analysis",
       },
     ],
   },
@@ -428,6 +467,32 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
           "Each retainer is scalloped smoothly along your gumline so it stays virtually invisible, speech-friendly, and comfortable—ready to wear the same day or within 24 hours.",
       },
     ],
+    stepPhotos: [
+      {
+        step: "Step 01",
+        src: "/images/clinic/tour-consultation.webp",
+        alt: "Post-braces alignment and bite check before fabricating custom clear retainer",
+        caption: "01 · Alignment & Bite Check",
+      },
+      {
+        step: "Step 02",
+        src: "/images/clinic/tour-digital-zone.webp",
+        alt: "High-accuracy digital scan of upper and lower tooth arches",
+        caption: "02 · 3D Arch Scan",
+      },
+      {
+        step: "Step 03",
+        src: "/images/clinic/invisalign-case.webp",
+        alt: "German Erkodent Erkoform 3D Motion thermoforming unit molding clear retainer",
+        caption: "03 · Erkoform 3D Motion Forming",
+      },
+      {
+        step: "Step 04",
+        src: "/images/clinic/ba-invisalign-after.webp",
+        alt: "Smoothly scalloped invisible Erkodent retainer verified chairside",
+        caption: "04 · Gumline Scalloping & Fit",
+      },
+    ],
   },
   pricing: {
     eyebrow: "CLEAR · HAWLEY · FIXED LINGUAL RETAINERS",
@@ -495,7 +560,7 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
     eyebrow: "IN-HOUSE FABRICATION SHOWCASE",
     heading: "Crystal-Clear Comfort Trusted by South Delhi Patients",
     showcase: {
-      src: "/images/clinic/invisalign-case.webp",
+      src: "/images/clinic/tour-digital-zone.webp",
       alt: "Ultra-clear custom-trimmed Erkodent removable teeth retainer made on Erkoform 3D Motion",
       caption: [
         { strong: "In-House Retainer Showcase: " },
@@ -565,6 +630,11 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
         label: "In-House Custom Night Guards (Erkoform 3D Motion)",
         href: "/treatments/night-guard",
       },
+      {
+        badge: "You Are Into Combat Sports",
+        label: "Sports Guard",
+        href: "/treatments/sports-guard",
+      },
     ],
   },
   finalCta: {
@@ -579,7 +649,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
   schema: {
     name: "Custom Night Guard for Teeth Grinding in Malviya Nagar, South Delhi",
     description:
-      "In-house custom Erkodent Erkoform 3D Motion night guards (Soft, Dual-Laminate, Hard Occlusal Splints) starting ₹2,500 onwards with 24-hour delivery at Goel Dental Malviya Nagar.",
+      "In-house custom Erkodent Erkoform 3D Motion night guards (Soft, Dual-Laminate, Hard Occlusal Splints) starting ₹2,500 onwards crafted within 60 minutes at Goel Dental Malviya Nagar.",
     procedureType: "Occlusal Splint Therapy",
     performers: [
       { name: "Dr. Loveleen Gupta", specialty: "Prosthodontics & Occlusal Rehabilitation" },
@@ -588,7 +658,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
   },
   hero: {
     breadcrumbLabel: "Custom Night Guard",
-    eyebrow: "GERMAN ERKODENT® ERKOFORM-3DMOTION · 24-HOUR IN-HOUSE DELIVERY",
+    eyebrow: "GERMAN ERKODENT® ERKOFORM-3DMOTION · READY WITHIN 60 MINUTES",
     h1: "Custom Night Guard for Teeth Grinding in Malviya Nagar, South Delhi",
     lead: [
       "Protect your natural tooth enamel, jaw joints, and ceramic crowns from unconscious nighttime grinding (bruxism) and clenching. Unlike clinics that outsource generic guards to outside labs, Goel Dental fabricates every night guard ",
@@ -601,7 +671,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
     ],
     heroImage: "/images/clinic/tour-digital-zone.webp",
     heroAlt: "Custom Erkodent night guard fabricated in-house on Erkoform 3D Motion at Goel Dental Malviya Nagar",
-    heroBadge: "24-Hr In-House Custom Night Guard · From ₹2,500+",
+    heroBadge: "60-Min In-House Custom Night Guard · From ₹2,500+",
     cta: {
       bookLabel: "Book Appointment",
       bookEvent: "book_appointment",
@@ -612,7 +682,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
     },
   },
   quickAnswer: {
-    eyebrow: "QUICK ANSWER · MULTIPLE THICKNESSES IN 24 HOURS",
+    eyebrow: "QUICK ANSWER · MULTIPLE THICKNESSES IN 60 MINUTES",
     question: "How much does a custom dental night guard cost in South Delhi, and how fast is it made?",
     answer: [
       "At Goel Dental in Malviya Nagar, South Delhi, custom night guards start at ",
@@ -622,7 +692,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
       "). Fabricated ",
       { strong: "in-house on our German Erkoform 3D Motion" },
       " machine using branded thermoforming sheets, your guard is delivered within ",
-      { strong: "24 hours (or same day)" },
+      { strong: "60 minutes" },
       ".",
     ],
   },
@@ -686,21 +756,21 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
             { strong: "Soft Flexible Night Guard (Erkoflex)" },
             "1.5 mm – 2.0 mm cushioned, flexible medical-grade polymer",
             "Mild teeth clenching, light bruxism & daytime stress habits",
-            "Same Day / 24 Hours (Made in-house)",
+            "Within 60 Minutes (Made in-house)",
             "₹2,500 onwards (by thickness)",
           ],
           [
             [{ strong: "Dual-Laminate Night Guard" }, " (Erkodent Dual-Layer — Most Chosen)"],
             "2.5 mm – 3.5 mm soft comfort inner layer fused to a tough, wear-resistant outer shell",
             "Moderate-to-heavy grinders & protecting Ceramic Crowns, Veneers & Implants",
-            "Same Day / 24 Hours (Made in-house)",
+            "Within 60 Minutes (Made in-house)",
             "From ₹3,500+ (confirmed after checkup)",
           ],
           [
             { strong: "Hard Occlusal / TMJ Splint (Erkodur Rigid)" },
             "2.0 mm – 4.0 mm rigid, bite-calibrated copolyester splint",
             "Severe bruxism, jaw joint (TMJ) clicking/pain & significant enamel wear",
-            "24 Hours (Made in-house)",
+            "Within 60 Minutes (Made in-house)",
             "Custom calibrated fee (from ₹5,000+)",
           ],
         ],
@@ -735,13 +805,12 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
     ],
   },
   results: {
-    eyebrow: "IN-HOUSE FABRICATION SHOWCASE",
+    eyebrow: "CUSTOM NIGHT GUARD SHOWCASE",
     heading: "Precision Fit & Comfort Trusted by South Delhi Patients",
     showcase: {
       src: "/images/clinic/tour-consultation.webp",
       alt: "Custom Dual-Laminate Erkodent Night Guard precision-trimmed on Erkoform 3D Motion",
       caption: [
-        { strong: "In-House Fabrication Showcase: " },
         "Custom Dual-Laminate Erkodent Night Guard formed on our Erkoform 3D Motion unit—precision-trimmed to hug the teeth securely without irritating the gums or gagging.",
       ],
     },
@@ -780,7 +849,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
       {
         question: "5. How fast is my night guard ready, and is it easy to sleep with?",
         answer:
-          "Because everything is fabricated in-house without external lab couriers, your guard is ready within 24 hours (or even the same day). Most patients adapt completely within 1 to 3 nights, thanks to its slim, custom-trimmed profile that avoids touching the gums or palate.",
+          "Because everything is fabricated in-house without external lab couriers, your guard is ready within 60 minutes. Most patients adapt completely within 1 to 3 nights, thanks to its slim, custom-trimmed profile that avoids touching the gums or palate.",
       },
       {
         question: "6. Will a night guard stop me from grinding, or just protect my teeth?",
@@ -812,6 +881,11 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
         badge: "Deep Nerve Pain from a Cracked Tooth?",
         label: "Root Canal Treatment in Malviya Nagar",
         href: "/treatments/root-canal-treatment",
+      },
+      {
+        badge: "Hold Your Newly Aligned Teeth in Place",
+        label: "Same Day Removable Retainer",
+        href: "/treatments/teeth-retainers",
       },
     ],
   },
@@ -1182,7 +1256,7 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
       },
       {
         step: "Step 4",
-        src: "/images/clinic/patient-dentist.webp",
+        src: "/images/clinic/dr-shikha-reception.webp",
         alt: "Bite alignment check and final composite polishing with specialist dentist",
         caption: "Bite Check & Gloss Polish",
       },

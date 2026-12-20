@@ -271,30 +271,40 @@ export function TeethWhiteningContent() {
                   src: "/images/clinic/tour-consultation.webp",
                   alt: "Enamel cavity and baseline tooth shade evaluation at Goel Dental",
                   caption: "01 · Enamel & Shade Check",
+                  description:
+                    "We inspect enamel thickness, existing restorations, and sensitivity history while recording your baseline shade before choosing the ideal gel strength.",
                 },
                 {
                   step: "Step 02",
                   src: "/images/clinic/scaling-polishing.webp",
                   alt: "Pre-whitening clean enamel surface verification",
                   caption: "02 · Plaque-Free Preparation",
+                  description:
+                    "A gentle ultrasonic or EMS GBT polish clears surface biofilm and coffee deposits so the whitening gel contacts clean enamel evenly.",
                 },
                 {
                   step: "Step 03",
                   src: "/images/clinic/tour-operatories.webp",
                   alt: "Light-cured protective gum resin barrier isolation",
                   caption: "03 · Protective Gum Barrier",
+                  description:
+                    "A soft light-cured gingival barrier carefully shields lips, cheeks, and gum margins to keep your gums calm and irritation-free.",
                 },
                 {
                   step: "Step 04",
                   src: "/images/clinic/zoom-whitening.webp",
                   alt: "Philips Zoom WhiteSpeed LED calibrated whitening cycles",
                   caption: "04 · Calibrated LED Cycles",
+                  description:
+                    "Multiple 15-minute Philips Dash or Zoom! WhiteSpeed LED cycles lift deep intrinsic discoloration steadily while protecting enamel minerals.",
                 },
                 {
                   step: "Step 05",
                   src: "/images/clinic/ba-cleaning-after.webp",
                   alt: "Final bright shade verification and 48-hour white diet aftercare",
                   caption: "05 · Final Shade Verification",
+                  description:
+                    "Desensitizing ACP relief gel finishes your session alongside your updated shade comparison and simple 48-hour white-diet aftercare tips.",
                 },
               ]}
             />
@@ -428,6 +438,7 @@ export function TeethWhiteningContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Read Teeth Whitening Real Reviews</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>

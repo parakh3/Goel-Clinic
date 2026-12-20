@@ -39,7 +39,7 @@ export function HeroTrustStrips({ className }: HeroTrustStripsProps) {
             </span>
             <div>
               <strong>Advanced Technology</strong>
-              <span>CEREC, Zeiss Microscope &amp; Robotic</span>
+              <span>CEREC, Dental Microscope &amp; Dental Laser</span>
             </div>
           </Link>
           <Link href="/international-patients" className="gd-hero-strip-item">

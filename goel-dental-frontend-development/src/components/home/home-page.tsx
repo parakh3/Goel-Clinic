@@ -26,12 +26,14 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { ClinicStatusBadge } from "@/components/ui/clinic-status-badge";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { SmileCostEstimator } from "@/components/ui/smile-cost-estimator";
 import { ReviewsGrid } from "@/components/ui/reviews-grid";
 import { VideoTestimonialsGrid } from "@/components/ui/video-testimonials-grid";
 import { InternationalBanner } from "@/components/home/international-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { HeroTrustStrips } from "@/components/ui/hero-trust-strips";
+import { QuickCallbackForm } from "@/components/forms/quick-callback-form";
 import {
   BEFORE_AFTER_CASES,
   CLINIC_INFO,
@@ -106,40 +108,44 @@ export function HomePage() {
       <main id="top">
         {/* Seamless Blended Full-Bleed Hero */}
         <section className="gd-hero-shell">
-          <div className="gd-hero-backdrop">
-            <Image
-              src="/goel-reference-hero.png"
-              alt="Happy patient smiling during dental care at Goel Dental Malviya Nagar, South Delhi"
-              fill
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 1460px) 100vw, 1460px"
-              className="gd-hero-bg-img"
-            />
-            <div className="gd-hero-gradient" aria-hidden="true" />
-          </div>
+          <div className="gd-unified-hero-stage">
+            <div className="gd-hero-backdrop">
+              <Image
+                src="/goel-reference-hero.png"
+                alt="Happy patient smiling during dental care at Goel Dental Malviya Nagar, South Delhi"
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 1460px) 100vw, 1460px"
+                className="gd-hero-bg-img"
+              />
+              <div className="gd-hero-gradient" aria-hidden="true" />
+            </div>
 
-          <div className="container gd-hero-foreground">
-            <div className="gd-hero-copy">
-              <div className="gd-hero-badges">
-                <span className="gd-pill-badge">Outstanding Patient Experience</span>
-                <ClinicStatusBadge />
+            <div className="container gd-hero-foreground">
+              <div className="gd-hero-copy">
+                <div className="gd-hero-badges">
+                  <span className="gd-pill-badge">Outstanding Patient Experience</span>
+                  <ClinicStatusBadge />
+                </div>
+
+                <h1>Expert Dental Care with Advanced Technology</h1>
+                <p>
+                  World-class dental treatments, advanced technology and a patient-centric experience – all in one trusted
+                  clinic in Malviya Nagar, South Delhi.
+                </p>
+
+                <div className="gd-hero-actions">
+                  <BookAppointmentButton className="button button-primary" source="hero">
+                    Book Appointment <ArrowRight size={17} />
+                  </BookAppointmentButton>
+                  <Link href="/treatments" className="button button-secondary">
+                    Explore Treatments
+                  </Link>
+                </div>
               </div>
 
-              <h1>Expert Dental Care with Advanced Technology</h1>
-              <p>
-                World-class dental treatments, advanced technology and a patient-centric experience – all in one trusted
-                clinic in Malviya Nagar, South Delhi.
-              </p>
-
-              <div className="gd-hero-actions">
-                <BookAppointmentButton className="button button-primary" source="hero">
-                  Book Appointment <ArrowRight size={17} />
-                </BookAppointmentButton>
-                <Link href="/treatments" className="button button-secondary">
-                  Explore Treatments
-                </Link>
-              </div>
+              <QuickCallbackForm defaultTopic="General Dental Checkup" />
             </div>
           </div>
 
@@ -243,7 +249,7 @@ export function HomePage() {
           <div className="container">
             <RevealOnScroll>
               <SectionHeader
-                eyebrow="21 SPECIALIST TREATMENTS UNDER ONE ROOF"
+                eyebrow="23 SPECIALIST TREATMENTS UNDER ONE ROOF"
                 title={
                   <>
                     Specialist Treatments. <em>Transparent 2026 Fees.</em>
@@ -251,7 +257,7 @@ export function HomePage() {
                 }
                 action={
                   <Link href="/treatments" className="button button-outline">
-                    View All 21 Treatments <ArrowUpRight size={16} />
+                    View All Treatments <ArrowUpRight size={16} />
                   </Link>
                 }
               />
@@ -269,57 +275,99 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* The Goel Dental Approach (Navy Contrast Section) */}
+        {/* The Goel Dental Approach (Navy Contrast Section + Quick Patient FAQs) */}
         <section className="difference-section section-pad">
-          <div className="container difference-grid">
-            <RevealOnScroll>
-              <div className="difference-copy">
-                <span className="eyebrow eyebrow-light">THE GOEL DENTAL APPROACH</span>
-                <h2>
-                  Thoughtful details.
-                  <br />
-                  <em>Meaningful care.</em>
-                </h2>
-                <p>
-                  We bring together experienced MDS dentists, advanced digital &amp; microscopic technology, and clear
-                  guidance so every visit feels calm and transparent.
-                </p>
-                <Link href="/about/sterilization" className="button button-light">
-                  Our 7-Step Sterilization <ArrowUpRight size={16} />
-                </Link>
-              </div>
-            </RevealOnScroll>
-            <RevealOnScroll delay={100}>
-              <div className="benefit-list">
-                {[
-                  {
-                    icon: Microscope,
-                    title: "25× Microscopic & Digital CAD/CAM Precision",
-                    text: "Dental operating microscopes, 3D CBCT imaging, and chairside CEREC CAD/CAM protect healthy enamel, nerves, and bone.",
-                  },
-                  {
-                    icon: HeartHandshake,
-                    title: "Honest Written Treatment Plans",
-                    text: "Every option—from conservative bonding to E.max veneers—is explained clearly with written fees upfront.",
-                  },
-                  {
-                    icon: ShieldCheck,
-                    title: "QCI-Certified Hygiene & Comfort",
-                    text: "Class-B vacuum autoclaves, gentle child-friendly care, and Nitrous Oxide relaxation for nervous patients.",
-                  },
-                ].map(({ icon: Icon, title, text }, i) => (
-                  <div className="benefit-item" key={title}>
-                    <span className="benefit-number">0{i + 1}</span>
-                    <span className="benefit-icon">
-                      <Icon size={20} />
-                    </span>
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                    </div>
-                    <Check size={17} className="benefit-check" />
+          <div className="container">
+            <div className="difference-grid">
+              <RevealOnScroll>
+                <div className="difference-copy">
+                  <span className="eyebrow eyebrow-light">THE GOEL DENTAL APPROACH</span>
+                  <h2>
+                    Thoughtful details.
+                    <br />
+                    <em>Meaningful dental care.</em>
+                  </h2>
+                  <p>
+                    We bring together experienced MDS dentists, advanced digital &amp; microscopic technology, and clear
+                    guidance so every visit feels calm and transparent.
+                  </p>
+                  <div className="difference-actions">
+                    <Link href="/about/sterilization" className="button button-light">
+                      Our 7-Step Sterilization <ArrowUpRight size={16} />
+                    </Link>
+                    <Link href="/resources/faqs" className="button difference-outline-btn">
+                      Browse All FAQs <ArrowUpRight size={16} />
+                    </Link>
                   </div>
-                ))}
+                </div>
+              </RevealOnScroll>
+              <RevealOnScroll delay={100}>
+                <div className="benefit-list">
+                  {[
+                    {
+                      icon: Microscope,
+                      title: "25× Microscopic & Digital CAD/CAM Precision",
+                      text: "Dental operating microscopes, 3D CBCT imaging, and chairside CEREC CAD/CAM protect healthy enamel, nerves, and bone.",
+                    },
+                    {
+                      icon: HeartHandshake,
+                      title: "Honest Written Treatment Plans",
+                      text: "Every option—from conservative bonding to E.max veneers—is explained clearly with written fees upfront.",
+                    },
+                    {
+                      icon: ShieldCheck,
+                      title: "QCI-Certified Hygiene & Comfort",
+                      text: "Class-B vacuum autoclaves, gentle child-friendly care, and Nitrous Oxide relaxation for nervous patients.",
+                    },
+                  ].map(({ icon: Icon, title, text }, i) => (
+                    <div className="benefit-item" key={title}>
+                      <span className="benefit-number">0{i + 1}</span>
+                      <span className="benefit-icon">
+                        <Icon size={20} />
+                      </span>
+                      <div>
+                        <h3>{title}</h3>
+                        <p>{text}</p>
+                      </div>
+                      <Check size={17} className="benefit-check" />
+                    </div>
+                  ))}
+                </div>
+              </RevealOnScroll>
+            </div>
+
+            <RevealOnScroll delay={140}>
+              <div className="difference-faq-wrap">
+                <div className="difference-faq-head">
+                  <span className="eyebrow eyebrow-light">QUICK ANSWERS BEFORE YOUR VISIT</span>
+                  <h3>Common Questions Patients Ask Goel Dental</h3>
+                </div>
+                <div className="difference-faq-dark">
+                  <FaqAccordion
+                    items={[
+                      {
+                        question: "Are fees shared in writing before starting any treatment?",
+                        answer:
+                          "Yes—after your specialist examination and any digital X-ray/scan, we present a clear written treatment plan with exact fee options before beginning.",
+                      },
+                      {
+                        question: "Is Goel Dental open on Sundays, and how fast do you confirm bookings?",
+                        answer:
+                          "Yes, we are open Saturday through Thursday (9:30 AM – 8:00 PM), including Sundays (closed on Fridays). Our front desk confirms requests within 30 minutes during clinic hours.",
+                      },
+                      {
+                        question: "How do you keep root canals and extractions comfortable for anxious patients?",
+                        answer:
+                          "Every procedure starts with topical numbing gel and targeted local anesthesia, plus optional Nitrous Oxide (laughing gas) conscious sedation for nervous adults and children.",
+                      },
+                      {
+                        question: "How are dental instruments sterilized between patients?",
+                        answer:
+                          "All instruments follow a QCI-certified 7-step sterilization protocol using Class-B vacuum autoclaves, individually sealed pouches, and chairside opening in front of each patient.",
+                      },
+                    ]}
+                  />
+                </div>
               </div>
             </RevealOnScroll>
           </div>

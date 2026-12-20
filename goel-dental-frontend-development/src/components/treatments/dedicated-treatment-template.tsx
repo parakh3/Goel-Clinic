@@ -18,7 +18,7 @@ import {
   InlineOfferLink,
   TreatmentCtaGroup,
 } from "@/components/treatments/treatment-cta-group";
-import { CLINIC_INFO, isPortraitClinicImage } from "@/data/clinic";
+import { CLINIC_INFO, ensureMinThreeCases, isPortraitClinicImage } from "@/data/clinic";
 
 export type OfferMode = "whitening" | "quote" | "veneers" | "rct" | "scaling";
 
@@ -55,7 +55,7 @@ export interface DedicatedTreatmentSpec {
     lead: RichContent;
     heroImage: string;
     heroAlt: string;
-    heroBadge: string;
+    heroBadge?: string;
     cta: {
       bookLabel: string;
       bookEvent: string;
@@ -112,7 +112,7 @@ export interface DedicatedTreatmentSpec {
       detail: RichContent;
       subPoints?: { label: string; text: RichContent }[];
     }[];
-    stepPhotos?: { step?: string; src: string; alt: string; caption?: string }[];
+    stepPhotos?: { step?: string; src: string; alt: string; caption?: string; description?: string }[];
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     interactiveWidget?: "restoration-3d";
     figures?: {
@@ -246,7 +246,7 @@ export interface DedicatedTreatmentSpec {
   };
 }
 
-function richContentToText(content: RichContent): string {
+export function richContentToText(content: RichContent): string {
   const tokens = Array.isArray(content) ? content : [content];
   return tokens
     .map((token) => {
@@ -608,7 +608,16 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
             </div>
 
             {spec.steps.stepPhotos && spec.steps.stepPhotos.length > 0 && (
-              <StepPhotosStrip photos={spec.steps.stepPhotos} />
+              <StepPhotosStrip
+                photos={spec.steps.stepPhotos.map((photo, idx) => ({
+                  ...photo,
+                  description:
+                    photo.description ??
+                    (spec.steps.items[idx]
+                      ? richContentToText(spec.steps.items[idx].detail)
+                      : undefined),
+                }))}
+              />
             )}
 
             {spec.steps.interactiveWidget === "restoration-3d" && <Restoration3DPreview />}
@@ -938,7 +947,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
 
             {spec.results.sliders && spec.results.sliders.length > 0 && (
               <div className="ba-grid">
-                {spec.results.sliders.map((slider) => (
+                {ensureMinThreeCases(spec.results.sliders, 3).map((slider) => (
                   <BeforeAfterSlider key={slider.id} {...slider} />
                 ))}
               </div>
@@ -981,9 +990,10 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
 
             {spec.results.reviews.length > 0 && (
               <div className="gd-results-reviews-block">
-                {spec.results.reviewsHeading && (
-                  <h3 className="gd-results-reviews-heading">{spec.results.reviewsHeading}</h3>
-                )}
+                <span className="gd-results-reviews-eyebrow">Verified Google Reviews · 4.8★ (719+ Reviews)</span>
+                <h3 className="gd-results-reviews-heading">
+                  {spec.results.reviewsHeading || "Read Real Reviews from Real People"}
+                </h3>
                 {spec.results.reviews.map((review, idx) => (
                   <blockquote
                     key={review.cite + idx}

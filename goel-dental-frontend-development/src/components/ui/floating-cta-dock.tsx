@@ -132,14 +132,17 @@ export function FloatingCtaDock() {
         </section>
       )}
 
-      {/* Desktop Dark-Saffron Floating CTA Dock with 5 Clearly Demarcated Buttons */}
+      {/* Desktop Reference-Style Frosted Floating CTA Dock with Circular Badges */}
       <aside className="gd-dock" aria-label="Quick clinic actions">
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
           className="gd-dock-btn gd-dock-call"
           onClick={() => trackEvent("call_9310207552", { location: "desktop_dock" })}
         >
-          <Phone size={15} /> <span>Call</span>
+          <span className="gd-dock-icon gd-dock-icon-call" aria-hidden="true">
+            <Phone size={15} />
+          </span>
+          <span>Call</span>
         </a>
         <a
           href={quickWaUrl}
@@ -148,7 +151,10 @@ export function FloatingCtaDock() {
           className="gd-dock-btn gd-dock-wa"
           onClick={() => trackEvent("whatsapp_us", { location: "desktop_dock" })}
         >
-          <MessageCircle size={15} /> <span>WhatsApp</span>
+          <span className="gd-dock-icon gd-dock-icon-wa" aria-hidden="true">
+            <MessageCircle size={15} />
+          </span>
+          <span>WhatsApp</span>
         </a>
         <button
           type="button"
@@ -160,7 +166,10 @@ export function FloatingCtaDock() {
             trackEvent("get_price_list_click", { location: "desktop_dock" });
           }}
         >
-          <IndianRupee size={15} /> <span>Get Price List</span>
+          <span className="gd-dock-icon gd-dock-icon-price" aria-hidden="true">
+            <IndianRupee size={15} />
+          </span>
+          <span>Price List</span>
         </button>
         <button
           type="button"
@@ -171,7 +180,10 @@ export function FloatingCtaDock() {
             openBookingModal({ source: "desktop_dock" });
           }}
         >
-          <Calendar size={15} /> <span>Book Appointment</span>
+          <span className="gd-dock-icon gd-dock-icon-book" aria-hidden="true">
+            <Calendar size={15} />
+          </span>
+          <span>Book Appointment</span>
         </button>
         <button
           type="button"
@@ -183,7 +195,10 @@ export function FloatingCtaDock() {
             setAssistantOpen(false);
           }}
         >
-          <Zap size={15} /> <span>Quick Connect</span>
+          <span className="gd-dock-icon gd-dock-icon-quick" aria-hidden="true">
+            <Zap size={15} />
+          </span>
+          <span>Quick Connect</span>
         </button>
       </aside>
 
@@ -260,14 +275,17 @@ export function FloatingCtaDock() {
         </section>
       )}
 
-      {/* Mobile Dark-Saffron Sticky Bottom Bar with 5 Clearly Demarcated Buttons */}
+      {/* Mobile & Tablet Frosted Cream Sticky Bottom Bar with Uniform Pill Chips & Circular Badges */}
       <nav className="gd-mobile-bar" aria-label="Mobile quick actions">
         <a
           href={`tel:${CLINIC_INFO.phoneRaw}`}
           className="call"
           onClick={() => trackEvent("call_9310207552", { location: "mobile_bar" })}
         >
-          <Phone size={14} /> <span>Call</span>
+          <span className="gd-dock-icon gd-dock-icon-call" aria-hidden="true">
+            <Phone size={15} />
+          </span>
+          <span>Call</span>
         </a>
         <a
           href={quickWaUrl}
@@ -276,7 +294,10 @@ export function FloatingCtaDock() {
           className="wa"
           onClick={() => trackEvent("whatsapp_us", { location: "mobile_bar" })}
         >
-          <MessageCircle size={14} /> <span>WhatsApp</span>
+          <span className="gd-dock-icon gd-dock-icon-wa" aria-hidden="true">
+            <MessageCircle size={15} />
+          </span>
+          <span>WhatsApp</span>
         </a>
         <button
           type="button"
@@ -288,7 +309,10 @@ export function FloatingCtaDock() {
             trackEvent("get_price_list_click", { location: "mobile_bar" });
           }}
         >
-          <IndianRupee size={14} /> <span>Price</span>
+          <span className="gd-dock-icon gd-dock-icon-price" aria-hidden="true">
+            <IndianRupee size={15} />
+          </span>
+          <span>Price</span>
         </button>
         <button
           type="button"
@@ -299,7 +323,10 @@ export function FloatingCtaDock() {
             openBookingModal({ source: "mobile_bar" });
           }}
         >
-          <Calendar size={14} /> <span>Book</span>
+          <span className="gd-dock-icon gd-dock-icon-book" aria-hidden="true">
+            <Calendar size={15} />
+          </span>
+          <span>Book</span>
         </button>
         <button
           type="button"
@@ -311,7 +338,10 @@ export function FloatingCtaDock() {
             setAssistantOpen(false);
           }}
         >
-          <Zap size={14} /> <span>Connect</span>
+          <span className="gd-dock-icon gd-dock-icon-quick" aria-hidden="true">
+            <Zap size={15} />
+          </span>
+          <span>Connect</span>
         </button>
       </nav>
 

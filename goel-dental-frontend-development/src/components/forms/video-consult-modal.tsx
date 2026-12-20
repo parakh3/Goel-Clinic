@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Globe, Loader2, Lock, MessageCircle, Video, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
-import { COUNTRY_CODES, validatePhoneNumber } from "@/lib/validation";
+import { COUNTRY_CODES, normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 import { InvisibleTurnstile } from "@/components/forms/invisible-turnstile";
 
 interface VideoConsultModalProps {
@@ -197,7 +197,12 @@ export function VideoConsultModal({ onClose }: VideoConsultModalProps) {
                   <select
                     aria-label="Country code"
                     value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
+                    onChange={(e) => {
+                      const nextCode = e.target.value;
+                      setCountryCode(nextCode);
+                      setPhone((prev) => normalizePhoneInput(nextCode, prev));
+                      setErrorMsg("");
+                    }}
                   >
                     {COUNTRY_CODES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -207,9 +212,14 @@ export function VideoConsultModal({ onClose }: VideoConsultModalProps) {
                   </select>
                   <input
                     required
-                    inputMode="tel"
+                    inputMode="numeric"
+                    pattern={countryCode === "+91" ? "[6-9][0-9]{9}" : undefined}
+                    maxLength={COUNTRY_CODES.find((c) => c.code === countryCode)?.maxDigits ?? 12}
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => {
+                      setPhone(normalizePhoneInput(countryCode, e.target.value));
+                      if (errorMsg) setErrorMsg("");
+                    }}
                     placeholder="Phone / WhatsApp number"
                   />
                 </div>

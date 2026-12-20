@@ -158,7 +158,7 @@ export const ALL_ADVANCED_TREATMENTS: TreatmentItem[] = [
     group: "Microscopic & Laser",
     title: "Microscopic Root Canal Treatment (25× Magnification)",
     shortTitle: "Microscopic Root Canal",
-    eyebrow: "CARL ZEISS / DENTAL OPERATING MICROSCOPE",
+    eyebrow: "DENTAL OPERATING MICROSCOPE",
     summary: "Save complex, calcified and failed root canal teeth with 25× magnification, 50,000-lux illumination, live apex tracking and 3D warm obturation.",
     heroImage: "/images/clinic/microscope.webp",
     heroAlt: "Dr. Shikha Goel operating a 25x dental microscope for microscopic root canal treatment in South Delhi",
@@ -475,7 +475,7 @@ export const ALL_ADVANCED_TREATMENTS: TreatmentItem[] = [
     ],
     internalLinks: [
       { label: "3D Printing Technology", description: "See how our in-house 3D printing lab operates", href: "/about/technology#3d-printing" },
-      { label: "Dentures & Prosthetics", description: "Compare BPS, cast partial, and 3D printed dentures", href: "/treatments/denture" },
+      { label: "Dentures & Prosthetics", description: "Compare BPS, cast partial, and flexible dentures", href: "/treatments/dentures" },
     ],
   },
   {

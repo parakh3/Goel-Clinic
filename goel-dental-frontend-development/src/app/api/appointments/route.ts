@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   checkRateLimit,
+  containsSuspiciousPayload,
   generateServerRefCode,
   getClientIp,
   sanitizeText,
@@ -75,7 +76,15 @@ export async function POST(request: Request) {
       );
     }
 
-    // 5. Strict validation & sanitization
+    // 5. Reject obvious injection probes & validate/sanitize
+    const rawInputs = [body.name, body.concern, body.notes];
+    if (rawInputs.some((val) => typeof val === "string" && containsSuspiciousPayload(val))) {
+      return NextResponse.json(
+        { ok: false, error: "Invalid characters detected in form input." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const name = sanitizeText(body.name, 80);
     const countryCode = sanitizeText(body.countryCode, 8) || "+91";
     const mobile = sanitizeText(body.mobile, 20);

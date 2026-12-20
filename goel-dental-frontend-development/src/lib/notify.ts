@@ -5,6 +5,10 @@ function formatLeadTypeLabel(type: LeadRecord["type"]): string {
   switch (type) {
     case "appointment":
       return "Clinic Appointment Request";
+    case "quick_call":
+      return "Quick Callback Request";
+    case "contact":
+      return "Contact Us Enquiry";
     case "video_consult":
       return "International / Video Pre-Consult";
     case "fee_guide":

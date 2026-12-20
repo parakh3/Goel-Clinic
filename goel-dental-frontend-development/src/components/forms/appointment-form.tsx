@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
-import { COUNTRY_CODES, validatePhoneNumber } from "@/lib/validation";
+import { COUNTRY_CODES, normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 import { InvisibleTurnstile } from "@/components/forms/invisible-turnstile";
 
 const QUICK_CONCERNS = [
@@ -176,7 +176,7 @@ export function AppointmentForm({
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [mobile, setMobile] = useState("");
-  const [showNote, setShowNote] = useState(Boolean(defaultNote));
+  const [showNote, setShowNote] = useState(true);
   const [notes, setNotes] = useState(defaultNote.slice(0, 150));
   const [websiteUrl, setWebsiteUrl] = useState(""); // Hidden Honeypot
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -565,7 +565,12 @@ export function AppointmentForm({
               name="countryCode"
               aria-label="Country dialing code"
               value={countryCode}
-              onChange={(e) => setCountryCode(e.target.value)}
+              onChange={(e) => {
+                const nextCode = e.target.value;
+                setCountryCode(nextCode);
+                setMobile((prev) => normalizePhoneInput(nextCode, prev));
+                setErrorMsg("");
+              }}
             >
               {COUNTRY_CODES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -579,11 +584,15 @@ export function AppointmentForm({
               required
               aria-label="Mobile number"
               autoComplete="tel-national"
-              inputMode="tel"
+              inputMode="numeric"
+              pattern={countryCode === "+91" ? "[6-9][0-9]{9}" : undefined}
               value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
+              onChange={(e) => {
+                setMobile(normalizePhoneInput(countryCode, e.target.value));
+                if (errorMsg) setErrorMsg("");
+              }}
               placeholder={`${countryConfig.placeholder} *`}
-              maxLength={15}
+              maxLength={countryConfig.maxDigits}
             />
           </div>
         </div>
@@ -598,7 +607,7 @@ export function AppointmentForm({
         ) : (
           <label className="gd-field">
             <span className="gd-label-row">
-              <span>Optional note / symptoms</span>
+              <span>Reason for visit / symptoms (optional)</span>
               <small>{notes.length}/150</small>
             </span>
             <textarea

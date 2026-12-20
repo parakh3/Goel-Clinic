@@ -501,6 +501,7 @@ export function DentalBondingContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Hear from our Happy Bonded Patients</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>

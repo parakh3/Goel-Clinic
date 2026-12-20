@@ -504,7 +504,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
           ", ",
           { link: { label: "Dental Bridges", href: "/treatments/dental-bridges" } },
           ", and ",
-          { link: { label: "Dentures", href: "/treatments/denture" } },
+          { link: { label: "Dentures", href: "/treatments/dentures" } },
           "—under one roof.",
         ],
       ],
@@ -628,7 +628,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         badge: "LOW COST MISSING TEETH REPLACEMENT",
         label: "Dentures",
-        href: "/treatments/denture",
+        href: "/treatments/dentures",
       },
     ],
   },

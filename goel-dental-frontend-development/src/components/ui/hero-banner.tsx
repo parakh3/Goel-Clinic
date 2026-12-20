@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { HeroTrustStrips } from "@/components/ui/hero-trust-strips";
+import { QuickCallbackForm } from "@/components/forms/quick-callback-form";
 
 interface HeroBannerProps {
   breadcrumbs: BreadcrumbItem[];
@@ -57,6 +58,10 @@ export function HeroBanner({
             <p className="td-hero-lead">{lead}</p>
             {actions && <div className="td-hero-actions">{actions}</div>}
           </div>
+
+          <QuickCallbackForm
+            defaultTopic={breadcrumbs[breadcrumbs.length - 1]?.label || "General Enquiry"}
+          />
         </div>
       </div>
 

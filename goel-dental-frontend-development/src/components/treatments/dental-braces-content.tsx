@@ -333,30 +333,40 @@ export function DentalBracesContent() {
                   src: "/images/clinic/tour-consultation.webp",
                   alt: "Specialist orthodontic consultation and facial bite evaluation at Goel Dental",
                   caption: "01 · MDS Consultation & Bite Check",
+                  description:
+                    "Dr. Prince Bedi assesses crowding, spacing, jaw balance, and smile profile to recommend Metal, Ceramic, Self-Ligating, or Lingual options.",
                 },
                 {
                   step: "Step 02",
                   src: "/images/clinic/opg-machine.webp",
                   alt: "In-house Digital OPG X-ray and 3D orthodontic model scanning",
                   caption: "02 · Digital OPG & 3D Scan",
+                  description:
+                    "Instant in-house panoramic X-rays and 3D digital arch models map root positions safely with zero outside lab visits or messy putty trays.",
                 },
                 {
                   step: "Step 03",
                   src: "/images/clinic/scaling-polishing.webp",
                   alt: "Pre-braces ultrasonic hygiene cleaning and customized bracket bonding",
                   caption: "03 · Hygiene & Bracket Bonding",
+                  description:
+                    "Enamel is gently cleaned and polished before precision bracket placement and light-cured bonding for comfortable, accurate tooth movement.",
                 },
                 {
                   step: "Step 04",
                   src: "/images/clinic/dr-shikha-reception.webp",
                   alt: "Monthly 15-minute wire progression adjustment appointments",
                   caption: "04 · 3–4 Week Wire Adjustments",
+                  description:
+                    "Quick 15–20 minute progress reviews update archwires gently while monitoring gum health and oral hygiene throughout your plan.",
                 },
                 {
                   step: "Step 05",
                   src: "/images/clinic/invisalign-case.webp",
                   alt: "In-house German Erkoform 3D Motion post-braces retainers",
                   caption: "05 · Post-Braces Erkoform Retainers",
+                  description:
+                    "Custom crystal-clear German Erkoform retainers fabricated in-house lock your aligned smile in place so teeth never drift back.",
                 },
               ]}
             />
@@ -584,6 +594,7 @@ export function DentalBracesContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Read Real Reviews from Real People</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>

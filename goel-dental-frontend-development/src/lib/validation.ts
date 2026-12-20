@@ -90,6 +90,15 @@ export function validatePhoneNumber(
   return { valid: true, digits };
 }
 
+export function normalizePhoneInput(countryCode: string, value: string): string {
+  const digits = value.replace(/\D/g, "");
+  if (countryCode === "+91") {
+    return digits.slice(0, 10);
+  }
+  const cfg = COUNTRY_CODES.find((c) => c.code === countryCode);
+  return digits.slice(0, cfg?.maxDigits ?? 12);
+}
+
 /**
  * Strips null bytes, control chars, and angle brackets so user strings remain safe plain text
  * (defends against XSS payloads and injection attempts).
@@ -116,6 +125,22 @@ export function escapeHtml(value: string): string {
 export function escapeCsvCell(value: string): string {
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return `"${safe.replace(/"/g, '""')}"`;
+}
+
+export function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 120;
+}
+
+/**
+ * Defense-in-depth detector for common SQLi / XSS script probe patterns.
+ * Note: storage uses parameterized / structured JSON (no raw SQL concatenation),
+ * and output is always escaped via React JSX / escapeHtml.
+ */
+export function containsSuspiciousPayload(value: string): boolean {
+  if (!value) return false;
+  return /(<script\b|javascript:|onerror\s*=|onload\s*=|\bunion\s+select\b|\bdrop\s+table\b|\bdelete\s+from\b|\binsert\s+into\b|;\s*--)/i.test(
+    value
+  );
 }
 
 /**

@@ -1,45 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, MapPin, Menu, Phone, ShieldCheck, Star, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  MapPin,
+  Menu,
+  Phone,
+  Search,
+  ShieldCheck,
+  Star,
+  X,
+} from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import {
   ABOUT_NAV_ITEMS,
   ADVANCED_NAV_GROUPS,
-  ADVANCED_NAV_ITEMS,
-  TREATMENTS_NAV_ITEMS,
+  RESOURCES_NAV_ITEMS,
+  TREATMENT_NAV_GROUPS,
 } from "@/data/navigation";
 import {
   AboutMegaMenu,
   AdvancedMegaMenu,
+  filterMenuItems,
+  ResourcesMegaMenu,
   TreatmentsMegaMenu,
 } from "@/components/layout/mega-menus";
 import { trackEvent } from "@/lib/analytics";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
+type TopAccordion = "about" | "treatments" | "advanced" | "resources" | null;
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openAccordion, setOpenAccordion] = useState<"about" | "treatments" | "advanced" | null>(null);
+  const [openAccordion, setOpenAccordion] = useState<TopAccordion>(null);
+  const [openTreatmentGroup, setOpenTreatmentGroup] = useState<string | null>(null);
+  const [mobileSearch, setMobileSearch] = useState("");
+
+  const searchResults = useMemo(() => filterMenuItems(mobileSearch), [mobileSearch]);
 
   const isHome = pathname === "/";
   const isAbout = pathname.startsWith("/about");
   const isTreatments = pathname.startsWith("/treatments");
   const isAdvanced = pathname.startsWith("/advanced-dentistry");
-  const isEmergency = pathname.startsWith("/emergency-dental-care");
+  const isResources = pathname.startsWith("/resources");
   const isIntl = pathname.startsWith("/international-patients");
   const isGallery = pathname.startsWith("/gallery");
 
   const closeMenu = () => {
     setMobileOpen(false);
     setOpenAccordion(null);
+    setOpenTreatmentGroup(null);
+    setMobileSearch("");
   };
 
-  const toggleAccordion = (section: "about" | "treatments" | "advanced") => {
-    setOpenAccordion((prev) => (prev === section ? null : section));
+  const toggleAccordion = (section: Exclude<TopAccordion, null>) => {
+    setOpenAccordion((prev) => {
+      const next = prev === section ? null : section;
+      if (next !== "treatments") {
+        setOpenTreatmentGroup(null);
+        setMobileSearch("");
+      }
+      return next;
+    });
   };
 
   return (
@@ -106,9 +134,13 @@ export function SiteHeader() {
             <AdvancedMegaMenu />
           </div>
 
-          <Link href="/emergency-dental-care" className={`nav-link${isEmergency ? " active" : ""}`}>
-            Emergency Care
-          </Link>
+          <div className="nav-dropdown">
+            <Link href="/resources" className={`nav-dropdown-trigger${isResources ? " active" : ""}`}>
+              Resources <ChevronDown size={13} className="nav-chevron" />
+            </Link>
+            <ResourcesMegaMenu />
+          </div>
+
           <Link href="/international-patients" className={`nav-link${isIntl ? " active" : ""}`}>
             International Patients
           </Link>
@@ -137,7 +169,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Slim Clinic Address Ribbon matching Page 1 Header Spec */}
+      {/* Slim Clinic Address Ribbon */}
       <div className="gd-address-ribbon">
         <div className="container gd-address-ribbon-inner">
           <a
@@ -152,7 +184,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Off-Canvas Mobile Menu powered by the exact same navigation data */}
+      {/* Off-Canvas Mobile Menu with 5-Cluster Nested Accordion + Quick Search */}
       {mobileOpen && (
         <div className="mobile-menu" role="dialog" aria-label="Mobile navigation">
           <Link href="/" onClick={closeMenu}>
@@ -165,7 +197,7 @@ export function SiteHeader() {
             aria-expanded={openAccordion === "about"}
             onClick={() => toggleAccordion("about")}
           >
-            About Goel Dental <ChevronDown size={16} />
+            About Goel Dental <ChevronDown size={16} className={openAccordion === "about" ? "rotated" : undefined} />
           </button>
           {openAccordion === "about" && (
             <div className="mobile-submenu">
@@ -183,18 +215,83 @@ export function SiteHeader() {
             aria-expanded={openAccordion === "treatments"}
             onClick={() => toggleAccordion("treatments")}
           >
-            Treatments ({TREATMENTS_NAV_ITEMS.length}) <ChevronDown size={16} />
+            Treatments{" "}
+            <ChevronDown size={16} className={openAccordion === "treatments" ? "rotated" : undefined} />
           </button>
           {openAccordion === "treatments" && (
-            <div className="mobile-submenu">
-              <Link href="/treatments" onClick={closeMenu}>
-                All Treatments Directory
+            <div className="mobile-submenu mobile-treatments-drawer">
+              <div className="mega-search-wrap mobile-menu-search" role="search">
+                <Search size={15} className="mega-search-icon" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={mobileSearch}
+                  onChange={(e) => setMobileSearch(e.target.value)}
+                  placeholder="Search treatment... e.g., root canal, braces, veneers"
+                  aria-label="Search treatments and advanced dentistry"
+                  className="mega-search-input"
+                />
+                {mobileSearch && (
+                  <button
+                    type="button"
+                    className="mega-search-clear"
+                    aria-label="Clear treatment search"
+                    onClick={() => setMobileSearch("")}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              <Link href="/treatments" className="mobile-view-all-link" onClick={closeMenu}>
+                View All Treatments <ArrowUpRight size={15} />
               </Link>
-              {TREATMENTS_NAV_ITEMS.map((item) => (
-                <Link key={item.href} href={item.href} onClick={closeMenu}>
-                  {item.label}
-                </Link>
-              ))}
+
+              {mobileSearch.trim().length > 0 ? (
+                <div className="mobile-search-results">
+                  {searchResults.length === 0 ? (
+                    <p className="mega-search-empty">No matching treatments found for &ldquo;{mobileSearch}&rdquo;.</p>
+                  ) : (
+                    searchResults.map((item) => (
+                      <Link key={item.href} href={item.href} className="mobile-search-item" onClick={closeMenu}>
+                        <strong>{item.label}</strong>
+                        <span>
+                          {item.kind === "advanced" ? "Advanced Dentistry · " : ""}
+                          {item.group}
+                        </span>
+                      </Link>
+                    ))
+                  )}
+                </div>
+              ) : (
+                <div className="mobile-nested-accordions">
+                  {TREATMENT_NAV_GROUPS.map((group) => {
+                    const expanded = openTreatmentGroup === group.title;
+                    return (
+                      <div key={group.title} className="mobile-nested-group">
+                        <button
+                          type="button"
+                          className={`mobile-nested-trigger${expanded ? " is-open" : ""}`}
+                          aria-expanded={expanded}
+                          onClick={() => setOpenTreatmentGroup((prev) => (prev === group.title ? null : group.title))}
+                          style={{ borderLeftColor: group.accent }}
+                        >
+                          <span>{group.title}</span>
+                          <ChevronDown size={15} className={expanded ? "rotated" : undefined} />
+                        </button>
+                        {expanded && (
+                          <div className="mobile-nested-panel">
+                            {group.items.map((item) => (
+                              <Link key={item.href} href={item.href} onClick={closeMenu}>
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
@@ -204,7 +301,8 @@ export function SiteHeader() {
             aria-expanded={openAccordion === "advanced"}
             onClick={() => toggleAccordion("advanced")}
           >
-            Advanced Dentistry ({ADVANCED_NAV_ITEMS.length}) <ChevronDown size={16} />
+            Advanced Dentistry{" "}
+            <ChevronDown size={16} className={openAccordion === "advanced" ? "rotated" : undefined} />
           </button>
           {openAccordion === "advanced" && (
             <div className="mobile-submenu">
@@ -229,17 +327,35 @@ export function SiteHeader() {
             </div>
           )}
 
-          <Link href="/emergency-dental-care" onClick={closeMenu}>
-            Emergency Dental Care
-          </Link>
+          <button
+            type="button"
+            className="mobile-treatment-toggle"
+            aria-expanded={openAccordion === "resources"}
+            onClick={() => toggleAccordion("resources")}
+          >
+            Resources <ChevronDown size={16} className={openAccordion === "resources" ? "rotated" : undefined} />
+          </button>
+          {openAccordion === "resources" && (
+            <div className="mobile-submenu">
+              <Link href="/resources" onClick={closeMenu}>
+                Resources Hub
+              </Link>
+              {RESOURCES_NAV_ITEMS.map((item) => (
+                <Link key={item.href} href={item.href} onClick={closeMenu}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          )}
+
           <Link href="/international-patients" onClick={closeMenu}>
             International Patients
           </Link>
           <Link href="/gallery" onClick={closeMenu}>
             Gallery &amp; Results
           </Link>
-          <Link href="/fees" onClick={closeMenu}>
-            2026 Fee Guide
+          <Link href="/contact" onClick={closeMenu}>
+            Contact Us
           </Link>
           <BookAppointmentButton
             className="button button-primary"

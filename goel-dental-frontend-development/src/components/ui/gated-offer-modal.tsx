@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Loader2, Sparkles, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
-import { validatePhoneNumber } from "@/lib/validation";
+import { normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 
 interface GatedOfferModalProps {
   onClose: () => void;
@@ -21,6 +21,7 @@ export function GatedOfferModal({
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [treatment, setTreatment] = useState(defaultTreatment);
+  const [reason, setReason] = useState("");
   const [consent, setConsent] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -73,6 +74,7 @@ export function GatedOfferModal({
           name: name.trim(),
           mobile: phoneCheck.digits,
           treatment,
+          notes: reason.trim() || undefined,
           website_url: websiteUrl,
           loadedAt: loadedAtRef.current,
           ...getAttributionParams(),
@@ -215,13 +217,28 @@ export function GatedOfferModal({
                     name="mobile"
                     autoComplete="tel"
                     required
-                    inputMode="tel"
+                    inputMode="numeric"
+                    pattern="[6-9][0-9]{9}"
                     value={mobile}
-                    onChange={(e) => setMobile(e.target.value)}
+                    onChange={(e) => {
+                      setMobile(normalizePhoneInput("+91", e.target.value));
+                      if (errorMsg) setErrorMsg("");
+                    }}
                     placeholder="10-digit mobile number"
-                    maxLength={13}
+                    maxLength={10}
                   />
                 </div>
+              </label>
+              <label className="gd-field" htmlFor="gd-offer-reason">
+                <span>Reason / note (optional)</span>
+                <input
+                  id="gd-offer-reason"
+                  name="reason"
+                  maxLength={200}
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  placeholder="Briefly describe your dental concern..."
+                />
               </label>
               {!isSpecialOffer && (
                 <label className="gd-field" htmlFor="gd-offer-treatment">

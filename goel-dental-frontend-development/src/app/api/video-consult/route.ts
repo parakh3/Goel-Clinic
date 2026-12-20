@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   checkRateLimit,
+  containsSuspiciousPayload,
   generateServerRefCode,
   getClientIp,
   sanitizeText,
@@ -68,6 +69,14 @@ export async function POST(request: Request) {
             "Retry-After": String(rate.retryAfterSeconds ?? 3600),
           },
         }
+      );
+    }
+
+    const rawInputs = [body.name, body.email, body.country, body.treatment, body.notes];
+    if (rawInputs.some((val) => typeof val === "string" && containsSuspiciousPayload(val))) {
+      return NextResponse.json(
+        { ok: false, error: "Invalid characters detected in form input." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 

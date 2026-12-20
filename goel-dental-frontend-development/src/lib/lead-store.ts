@@ -2,7 +2,13 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export type LeadType = "appointment" | "video_consult" | "fee_guide" | "offer_unlock";
+export type LeadType =
+  | "appointment"
+  | "quick_call"
+  | "contact"
+  | "video_consult"
+  | "fee_guide"
+  | "offer_unlock";
 export type LeadStatus = "new" | "contacted" | "confirmed" | "archived";
 
 export interface LeadRecord {

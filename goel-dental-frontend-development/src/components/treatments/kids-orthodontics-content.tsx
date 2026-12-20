@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
-import { CLINIC_INFO } from "@/data/clinic";
+import { CLINIC_INFO, ensureMinThreeCases } from "@/data/clinic";
 
 const EARLY_ORTHO_BENEFITS = [
   {
@@ -168,8 +168,7 @@ export function KidsOrthodonticsContent() {
             { label: "Treatments", href: "/treatments" },
             { label: "Kids Orthodontics" },
           ]}
-          eyebrow="AGE-7 INTERCEPTIVE ORTHODONTICS · MALVIYA NAGAR"
-          heroBadge="Age-7 Jaw Guidance & Invisalign® First · Malviya Nagar"
+          eyebrow="AGE-7 INTERCEPTIVE ORTHODONTICS · JAW GUIDANCE · INVISALIGN FIRST · MALVIYA NAGAR"
           h1="Kids Orthodontics & Early Jaw Guidance in Malviya Nagar, South Delhi"
           heroImage="/images/clinic/kids-checkup.webp"
           heroAlt="Child smiling during early orthodontic checkup and Invisalign First consultation at Goel Dental"
@@ -251,14 +250,19 @@ export function KidsOrthodonticsContent() {
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
               <Image
-                src="/images/clinic/invisalign-case.webp"
-                alt="Diagram showing palatal expansion and bone growth manipulation for crowding in children"
+                src="/images/clinic/tour-digital-zone.webp"
+                alt="Digital jaw guidance scan and Invisalign First planning for children at Goel Dental"
                 width={320}
-                height={190}
+                height={240}
               />
               <figcaption>
                 <strong>Palatal Expansion &amp; Growth Guidance:</strong> Widening a narrow upper arch early while jaw
                 sutures remain pliable creates natural room for erupting permanent teeth.
+                <div style={{ marginTop: 12 }}>
+                  <Link href="/treatments/invisalign-clear-aligners" className="button button-primary">
+                    Invisalign First for Kids <ArrowUpRight size={16} />
+                  </Link>
+                </div>
               </figcaption>
             </figure>
           </div>
@@ -444,31 +448,6 @@ export function KidsOrthodonticsContent() {
               </article>
 
               <article className="whitening-specialist-grid braces-team-card">
-                <div
-                  className="team-photo-placeholder braces-team-placeholder"
-                  aria-label="Dr. Pravesh Bhardwaj MDS Pedodontics in Malviya Nagar"
-                >
-                  <span className="team-initials">PB</span>
-                  <span className="team-placeholder-label">Dr. Pravesh Bhardwaj</span>
-                </div>
-                <div>
-                  <span className="eyebrow">CONSULTANT PEDIATRIC &amp; PREVENTIVE DENTIST</span>
-                  <h3>Dr. Pravesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>
-                  <p>
-                    <strong>Qualifications:</strong> BDS, MDS (Pedodontics &amp; Preventive Dentistry) · Reg. No.{" "}
-                    <strong>A-13171</strong>
-                  </p>
-                  <p>
-                    Provides child-friendly cavity prevention, space maintainers, and{" "}
-                    <strong>Nitrous Oxide comfort care</strong> so young patients feel relaxed during every visit.
-                  </p>
-                  <Link href="/about/team#dr-parvesh-bhardwaj" className="text-link">
-                    Know more about Dr. Pravesh Bhardwaj <ArrowUpRight size={16} />
-                  </Link>
-                </div>
-              </article>
-
-              <article className="whitening-specialist-grid braces-team-card">
                 <Image
                   src="/images/clinic/dr-shikha-portrait.webp"
                   alt="Dr. Prince Bedi MDS Orthodontist and Goel Dental pediatric care team in Malviya Nagar South Delhi"
@@ -505,19 +484,23 @@ export function KidsOrthodonticsContent() {
               </div>
             </div>
             <div className="ba-grid">
-              {KIDS_ORTHO_CASES.map((item) => (
+              {ensureMinThreeCases(KIDS_ORTHO_CASES, 3).map((item) => (
                 <BeforeAfterSlider key={item.id} {...item} />
               ))}
             </div>
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
-                couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
-                extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
-              </p>
-              <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <h3 className="gd-results-reviews-heading">Happy Reviews from Satisfied Parents</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
+                  couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
+                  extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
+                </p>
+                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 
@@ -526,7 +509,7 @@ export function KidsOrthodonticsContent() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">PARENT-REVIEWED ANSWERS</span>
+                <span className="eyebrow">DENTIST-REVIEWED ANSWERS</span>
                 <h2>Kids Orthodontics, Growth Appliances &amp; Invisalign® First FAQs</h2>
               </div>
             </div>
@@ -581,7 +564,7 @@ export function KidsOrthodonticsContent() {
               <ShieldCheck size={14} /> GOEL DENTAL · MALVIYA NAGAR, SOUTH DELHI
             </span>
             <h2>Give your child a healthy jaw foundation and confident smile early.</h2>
-            <p>Visit Goel Dental at 14/185, Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
+            <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: Saturday – Thursday, 9:30 AM – 8:00 PM (Closed on Fridays)</p>
             <TreatmentCtaGroup
               location="final_cta"

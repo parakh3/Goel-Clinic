@@ -13,6 +13,8 @@ interface LeadsDashboardProps {
 
 const TYPE_LABELS: Record<LeadType, string> = {
   appointment: "Appointment",
+  quick_call: "Quick Call",
+  contact: "Contact Us",
   video_consult: "Video Consult",
   fee_guide: "Fee Guide",
   offer_unlock: "Offer Unlock",
@@ -244,6 +246,8 @@ export function LeadsDashboard({
             [
               ["all", "All"],
               ["appointment", "Appointments"],
+              ["quick_call", "Quick Calls"],
+              ["contact", "Contact Us"],
               ["video_consult", "Video Consults"],
               ["fee_guide", "Fee Guide"],
               ["offer_unlock", "Offers"],

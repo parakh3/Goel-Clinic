@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { AppointmentForm } from "@/components/forms/appointment-form";
+import { ContactForm } from "@/components/forms/contact-form";
 import { CLINIC_INFO } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -103,8 +104,9 @@ export default function ContactPage() {
               </article>
             </div>
 
-            <div className="gd-contact-form-col">
+            <div className="gd-contact-form-col" style={{ display: "grid", gap: 22 }}>
               <AppointmentForm />
+              <ContactForm />
             </div>
           </div>
         </section>

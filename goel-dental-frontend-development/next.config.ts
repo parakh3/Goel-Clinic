@@ -147,6 +147,9 @@ const nextConfig: NextConfig = {
       },
       { source: "/advanced-dentistry/Same-Day-Cad-Cam-Ceramic-Zirconia-Crown", destination: "/advanced-dentistry/same-day-cad-cam-crown", permanent: true },
       { source: "/advanced-dentistry/Same-Day-Cad-Cam-Teeth-Bridge", destination: "/advanced-dentistry/same-day-cad-cam-bridge", permanent: true },
+      { source: "/treatments/sports-guard", destination: "/treatments/sports-mouthguard", permanent: true },
+      { source: "/treatments/denture", destination: "/treatments/dentures", permanent: true },
+      { source: "/post-and-core.html", destination: "/treatments/post-and-core", permanent: true },
     ];
   },
 };

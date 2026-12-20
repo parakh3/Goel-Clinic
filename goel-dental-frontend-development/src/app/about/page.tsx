@@ -26,7 +26,7 @@ const ABOUT_CARDS = [
   {
     icon: Microscope,
     title: "Technology",
-    text: "19 clinical systems: Dental microscopes, CEREC CAD/CAM same-day milling, Claronav EVO robotic implant guidance, RayFace 3D scan & EMS GBT.",
+    text: "19 clinical systems: Dental microscopes, CEREC CAD/CAM same-day milling, Erkoform 3D Motion lab, RayFace 3D scan, Dental Laser & EMS GBT.",
     href: "/about/technology",
   },
   {

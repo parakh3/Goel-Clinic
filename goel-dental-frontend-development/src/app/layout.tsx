@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Goel Dental",
   },
   description:
-    "World-class dental treatments, microscope endodontics, CEREC same-day crowns, robotic dental implants, Invisalign, and Philips Zoom! whitening in Malviya Nagar, South Delhi. 4.8★ (719+ Google Reviews).",
+    "World-class dental treatments, dental microscope endodontics, CEREC same-day crowns, Erkoform appliances, dental lasers, Invisalign, and Philips Zoom! whitening in Malviya Nagar, South Delhi. 4.8★ (719+ Google Reviews).",
   keywords: [
     "Goel Dental",
     "Dentist in Malviya Nagar",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Goel Dental | Advanced Dentistry in South Delhi",
     description:
-      "Microscope root canals, CEREC same-day crowns, robotic implants & Zoom! whitening in South Delhi.",
+      "Dental microscope root canals, CEREC same-day crowns, dental laser care & Zoom! whitening in South Delhi.",
   },
   icons: {
     icon: "/icon.svg",

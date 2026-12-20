@@ -34,9 +34,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/treatments/kids-fillings",
     "/treatments/kids-orthodontics",
     "/treatments/kids-root-canal-treatment",
-    "/treatments/sports-guard",
+    "/treatments/sports-mouthguard",
+    "/treatments/gum-depigmentation",
+    "/treatments/post-and-core",
+    "/treatments/dentures",
     "/advanced-dentistry",
     "/advanced-dentistry/conscious-sedation",
+    "/resources",
+    "/resources/faqs",
+    "/resources/forms",
     "/emergency-dental-care",
     "/international-patients",
     "/gallery",
@@ -45,7 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
   ];
 
-  const treatmentRoutes = STANDARD_TREATMENTS.map((item) => `/treatments/${item.slug}`);
+  const treatmentRoutes = STANDARD_TREATMENTS
+    .filter((item) => item.slug !== "made-in-india-aligners" && item.slug !== "denture" && item.slug !== "post-and-core")
+    .map((item) => `/treatments/${item.slug}`);
   const advancedRoutes = ADVANCED_TREATMENTS.map((item) => `/advanced-dentistry/${item.slug}`);
 
   return [...staticRoutes, ...treatmentRoutes, ...advancedRoutes].map((route) => ({

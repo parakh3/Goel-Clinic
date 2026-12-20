@@ -2,11 +2,42 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Phone, Sparkles } from "lucide-react";
+import {
+  Activity,
+  AlignCenter,
+  AlertCircle,
+  ArrowUpRight,
+  Baby,
+  Calendar,
+  CalendarCheck,
+  Droplets,
+  Moon,
+  Phone,
+  ShieldPlus,
+  SmilePlus,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 import { GatedOfferModal } from "./gated-offer-modal";
 import { useBookingModal } from "@/components/forms/booking-provider";
+
+const CONCERN_ICONS: Record<string, LucideIcon> = {
+  "tooth-pain": AlertCircle,
+  "tooth-fillings": Wrench,
+  "root-canal": Activity,
+  "yellow-stained": Sparkles,
+  "broken-chipped": ShieldPlus,
+  "missing-tooth": SmilePlus,
+  "crooked-gaps": AlignCenter,
+  "teeth-grinding": Moon,
+  "bleeding-gums": Droplets,
+  "wisdom-tooth": AlertCircle,
+  "my-child": Baby,
+  "routine-checkup": CalendarCheck,
+};
 
 interface ConcernOption {
   id: string;
@@ -192,6 +223,21 @@ const CONCERN_OPTIONS: ConcernOption[] = [
     secondaryHref: "#appointment",
     secondaryText: "Book Child's Visit",
   },
+  {
+    id: "routine-checkup",
+    label: "Routine checkup & cleaning",
+    badge: "PREVENTIVE CARE • 6-Month Wellness Visit",
+    specialist: "Dr. Shikha Goel & Dr. Ambika Sharma",
+    headline: "Complete Checkup, Digital X-Ray & Gentle EMS GBT Cleaning",
+    description:
+      "Stay cavity-free with an unhurried specialist exam, early decay screening, and warm-water Swiss EMS GBT biofilm cleaning—leaving teeth visibly brighter and gums healthier in 45 minutes.",
+    bookingConcern: "Cleaning/GBT",
+    primaryHref: "/treatments/teeth-cleaning-scaling",
+    primaryText: "Explore Teeth Cleaning",
+    secondaryType: "book",
+    secondaryHref: "#appointment",
+    secondaryText: "Book Checkup",
+  },
 ];
 
 export function ConcernTriage() {
@@ -214,18 +260,22 @@ export function ConcernTriage() {
         <div className="gd-triage-chips" role="group" aria-label="Select your dental concern">
           {CONCERN_OPTIONS.map((item) => {
             const active = item.id === selectedId;
+            const ChipIcon = CONCERN_ICONS[item.id] ?? Sparkles;
             return (
               <button
                 type="button"
                 key={item.id}
                 aria-pressed={active}
-                className={`gd-triage-chip${active ? " active" : ""}`}
+                className={`gd-triage-chip${active ? " active" : ""}${item.isUrgent ? " is-urgent" : ""}`}
                 onClick={() => {
                   setSelectedId(item.id);
                   trackEvent("triage_select", { concern: item.id });
                 }}
               >
-                {item.label}
+                <span className="gd-triage-chip-icon" aria-hidden="true">
+                  <ChipIcon size={15} />
+                </span>
+                <span className="gd-triage-chip-label">{item.label}</span>
               </button>
             );
           })}

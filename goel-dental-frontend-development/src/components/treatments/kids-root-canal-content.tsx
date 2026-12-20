@@ -364,10 +364,10 @@ export function KidsRootCanalContent() {
 
             <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
               <Image
-                src="/images/clinic/tour-consultation.webp"
+                src="/images/clinic/kids-checkup.webp"
                 alt="Comparison of 3M stainless steel kids crown and tooth-colored metal-free pediatric zirconia crown"
                 width={320}
-                height={190}
+                height={240}
               />
               <figcaption>
                 Compare durable <strong>3M™ Stainless Steel Kids Crowns (₹3,500)</strong> and{" "}
@@ -485,27 +485,36 @@ export function KidsRootCanalContent() {
 
             <figure className="whitening-diagnostic-visual">
               <Image
-                src="/images/clinic/kids-checkup.webp"
-                alt="Gentle pediatric dental care and Nitrous Oxide relaxation for children at Goel Dental Delhi"
+                src="/images/clinic/scaling-polishing.webp"
+                alt="Happy child after getting gentle Swiss EMS GBT Airflow teeth cleaning at Goel Dental Malviya Nagar"
                 width={320}
-                height={190}
+                height={240}
               />
               <figcaption>
-                <strong>Pediatric Endodontics Showcase:</strong> Gentle pulp therapy and prefabricated 3M™ /
-                tooth-colored pediatric crowns at Goel Dental—eliminating toothache while guiding permanent teeth into
-                healthy alignment.
+                <strong>Happy Child after getting EMS GBT Teeth Cleaning Done:</strong> This is a contactless method of
+                cleaning teeth gently without any discomfort or sensitivity. Best method for oral hygiene for kids and
+                adults.
+                <div style={{ marginTop: 12 }}>
+                  <Link href="/advanced-dentistry/ems-gbt-airflow-teeth-cleaning" className="button button-primary">
+                    Swiss Airflow Cleaning <ArrowUpRight size={16} />
+                  </Link>
+                </div>
               </figcaption>
             </figure>
 
-            <blockquote className="whitening-review">
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
-                couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
-                extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
-              </p>
-              <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <h3 className="gd-results-reviews-heading">Hear from Happy Parents</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
+                  couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
+                  extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
+                </p>
+                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 
@@ -552,6 +561,12 @@ export function KidsRootCanalContent() {
                   Microscopic Root Canal (4×–25× Magnification) <ArrowUpRight size={16} />
                 </span>
               </Link>
+              <Link href="/treatments/non-surgical-tooth-extraction">
+                <strong>Extraction of Grossly Decayed Tooth</strong>
+                <span>
+                  Painless Gentle Tooth Extraction <ArrowUpRight size={16} />
+                </span>
+              </Link>
             </div>
           </div>
         </section>
@@ -563,7 +578,7 @@ export function KidsRootCanalContent() {
               <ShieldCheck size={14} /> GOEL DENTAL · MALVIYA NAGAR, SOUTH DELHI
             </span>
             <h2>Relieve your child&apos;s toothache safely and protect their developing adult smile.</h2>
-            <p>Visit Goel Dental at 14/185, Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
+            <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: Saturday – Thursday, 9:30 AM – 8:00 PM (Closed on Fridays)</p>
             <TreatmentCtaGroup
               location="final_cta"

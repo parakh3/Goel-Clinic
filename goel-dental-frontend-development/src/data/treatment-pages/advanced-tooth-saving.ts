@@ -26,7 +26,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
       hero: {
         parentCrumb: { label: "Advanced Dentistry", href: "/advanced-dentistry" },
         breadcrumbLabel: "EMS GBT Airflow Teeth Cleaning",
-        eyebrow: "GUIDED BIOFILM THERAPY · SWISS EMS PROTOCOL",
+        eyebrow: "GUIDED BIOFILM THERAPY · WARM WATER EMS GBT · ZERO SENSITIVITY",
         h1: "Swiss EMS GBT Airflow Teeth Cleaning in Malviya Nagar, South Delhi",
         lead: [
           "Upgrade from cold, scraping ultrasonic scaling to ",
@@ -35,14 +35,13 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           { strong: "warm water" },
           ", and ultra-fine ",
           { strong: "14-micron erythritol powder" },
-          ", Goel Dental lifts stubborn plaque, tartar, and coffee or tobacco stains without scratching enamel or triggering cold sensitivity—starting at ",
+          ", it lifts stubborn plaque, tartar, and coffee or tobacco stains without scratching enamel or triggering cold sensitivity—at ",
           { strong: "₹8,000" },
           " (consultation fee waived; Duo and Family group privileges available).",
         ],
         heroImage: "/images/clinic/tour-operatories.webp",
         heroAlt:
           "Swiss EMS Airflow Prophylaxis Master machine for Guided Biofilm Therapy at Goel Dental Malviya Nagar South Delhi",
-        heroBadge: "Warm-Water Swiss EMS GBT · Zero Cold Sensitivity · ₹8,000",
         cta: {
           bookLabel: "Book EMS GBT Session",
           bookEvent: "book_ems_gbt_session",
@@ -99,8 +98,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             detail: [
               "Metal ultrasonic tips can micro-scratch titanium implants and glazed ceramics; erythritol air polishing cleans around restorations with ",
               { strong: "zero surface abrasion" },
-              ". ",
-              { link: { label: "Compare Dental Implants & Veneers", href: "/treatments/dental-implants" } },
+              ".",
             ],
           },
           {
@@ -118,11 +116,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           alt: "EMS GBT air polishing safe for dental implants porcelain veneers braces and sensitive teeth in Delhi",
           caption: [
             { strong: "Implant, Veneer & Sensitivity Safe: " },
-            "Ultra-fine 14-micron erythritol mist cleans around braces, ",
-            { link: { label: "Porcelain Veneers", href: "/treatments/dental-veneers" } },
-            ", and ",
-            { link: { label: "Ceramic Crowns", href: "/treatments/dental-crowns" } },
-            " without micro-scratching glazed surfaces.",
+            "Ultra-fine 14-micron erythritol mist cleans around braces, Porcelain Veneers, and Ceramic Crowns without micro-scratching glazed surfaces.",
           ],
         },
       },
@@ -165,21 +159,31 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             detail:
               "Because most soft deposits are already cleared by Airflow, our smart Piezon® PS tip only touches remaining hardened calculus—adjusting vibration power automatically for maximum comfort.",
           },
-          {
-            num: "05",
-            title: "Final Quality Check & Enamel Protection (5 Mins)",
-            detail:
-              "Your teeth are inspected under magnification to confirm zero residual biofilm, leaving your mouth feeling silky-smooth and refreshed.",
-          },
         ],
-        figures: [
+        stepPhotos: [
           {
+            step: "Step 01",
+            src: "/images/clinic/tour-consultation.webp",
+            alt: "Oral and gum health assessment before EMS GBT at Goel Dental",
+            caption: "Oral & Gum Assessment",
+          },
+          {
+            step: "Step 02",
             src: "/images/clinic/ba-cleaning-before.webp",
-            alt: "Biofilm disclosing visualization and warm-water erythritol air polishing during EMS GBT in South Delhi",
-            caption: [
-              { strong: "Disclosing Dye + Warm-Water Erythritol Jet: " },
-              "100% of invisible bacterial biofilm is disclosed before targeted warm-water air polishing removes stains gently.",
-            ],
+            alt: "Biofilm disclosing visualization revealing plaque areas",
+            caption: "Biofilm Disclosing Dye",
+          },
+          {
+            step: "Step 03",
+            src: "/images/clinic/scaling-polishing.webp",
+            alt: "Warm-water EMS Airflow erythritol jet polishing",
+            caption: "Warm-Water Airflow®",
+          },
+          {
+            step: "Step 04",
+            src: "/images/clinic/ba-cleaning-after.webp",
+            alt: "Clean smooth teeth after smart Piezon scaling",
+            caption: "Piezon® No-Pain Scaling",
           },
         ],
       },
@@ -316,6 +320,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
               "Before and after warm-water EMS GBT deep plaque and tartar removal in South Delhi",
           },
         ],
+        reviewsHeading: "Hear from our Happy Patients after GBT",
         reviews: [
           {
             quote:
@@ -379,6 +384,11 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             label: "In-House Custom Night Guard (Erkoform 3D Motion)",
             href: "/treatments/night-guard",
           },
+          {
+            badge: "CORRECT TEETH SHAPE & COLOR ANOMALIES",
+            label: "Emax Veneers in Same Day",
+            href: "/treatments/dental-veneers",
+          },
         ],
       },
       finalCta: {
@@ -392,20 +402,20 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
   "microscopic-root-canal": {
     metaTitle: "Microscopic Root Canal Treatment in South Delhi | Goel Dental",
     metaDescription:
-      "Save complex, calcified & failed root canal teeth with 25× Labomed Microscopy, Dentsply X-Smart Pro+ & EndoVac by Dr. Shikha Goel (MDS) in South Delhi.",
+      "Save complex, calcified & failed root canal teeth with 25× Labomed Microscopy and Dentsply X-Smart Pro+ by Dr. Shikha Goel (MDS) in South Delhi.",
     spec: {
       slug: "microscopic-root-canal",
       schema: {
         name: "Microscopic Root Canal Treatment (25x Magnification)",
         description:
-          "25x Labomed ceiling-mounted microscopic root canal treatment, Re-RCT retreatment, calcified canal management, and EndoVac disinfection in Malviya Nagar, South Delhi.",
+          "25x Labomed ceiling-mounted microscopic root canal treatment, Re-RCT retreatment, calcified canal management, and X SMART PRO⁺ disinfection in Malviya Nagar, South Delhi.",
         procedureType: "Microscopic Endodontics",
         performers: [{ name: "Dr. Shikha Goel", specialty: "Conservative Dentistry & Endodontics" }],
       },
       hero: {
         parentCrumb: { label: "Advanced Dentistry", href: "/advanced-dentistry" },
         breadcrumbLabel: "Microscopic Root Canal",
-        eyebrow: "25× LABOMED MICROSCOPE · ENDOVAC® · 99%+ PRECISION",
+        eyebrow: "25× LABOMED MICROSCOPE · X SMART PRO⁺ · 99%+ PRECISION",
         h1: "Microscopic Root Canal Treatment in Malviya Nagar, South Delhi",
         lead: [
           "Save painful, calcified, or previously failed root canal teeth with ",
@@ -415,7 +425,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           ". Combining our ceiling-mounted ",
           { strong: "Labomed Microscope" },
           " with ",
-          { strong: "Dentsply X-Smart® Pro+, SmartLite® Pro EndoActivator, and EndoVac®" },
+          { strong: "Dentsply X SMART PRO⁺ and SmartLite® Pro EndoActivator" },
           ", we achieve ",
           { strong: "99%+ clinical precision" },
           " at ",
@@ -425,7 +435,6 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         heroImage: "/images/clinic/microscope.webp",
         heroAlt:
           "Dr. Shikha Goel operating Labomed 25x dental microscope for root canal treatment in South Delhi",
-        heroBadge: "25× Labomed Microscope · ₹8,000 – ₹12,000",
         cta: {
           bookLabel: "Book Microscopic RCT",
           bookEvent: "book_microscopic_rct",
@@ -437,7 +446,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         },
       },
       quickAnswer: {
-        eyebrow: "QUICK ANSWER · FOR GOOGLE AI OVERVIEWS & PATIENTS",
+        eyebrow: "QUICK ANSWER",
         question: "What is microscopic root canal treatment, and how much does it cost in Delhi?",
         answer: [
           "Microscopic root canal treatment uses ",
@@ -527,24 +536,6 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             ],
           },
         ],
-        figures: [
-          {
-            src: "/images/clinic/tour-operatories.webp",
-            alt: "Dentsply Sirona X-Smart Pro Plus endomotor and apex locator for root canal shaping in Delhi",
-            caption: [
-              { strong: "Rubber Dam, X-Smart Pro+ & EndoActivator: " },
-              "Live electronic apex tracking paired with sonic irrigant agitation reaches lateral micro-canals.",
-            ],
-          },
-          {
-            src: "/images/clinic/rct-model.webp",
-            alt: "EndoVac negative pressure irrigation and Elements System B warm obturation at Goel Dental",
-            caption: [
-              { strong: "EndoVac® & Elements™ System B 3D Obturation: " },
-              "Apical negative-pressure flushing and warm 3D gutta-percha compaction deliver hermetic root sealing.",
-            ],
-          },
-        ],
       },
       pricing: {
         eyebrow: "NAKED-EYE RCT VS. 25× MICROSCOPIC RCT & 2026 FEES",
@@ -569,7 +560,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
               [
                 { strong: "Shaping & Disinfection" },
                 "Manual hand files + basic syringe rinse",
-                { strong: "Dentsply X-Smart® Pro+ + SmartLite® Pro EndoActivator + EndoVac®" },
+                { strong: "Dentsply X SMART PRO⁺ + SmartLite® Pro EndoActivator" },
               ],
               [
                 { strong: "Root Canal Seal" },
@@ -611,7 +602,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         },
       },
       specialists: {
-        eyebrow: "LEAD ENDODONTIST CARD",
+        eyebrow: "LEAD ENDODONTIST",
         heading: "Meet Your Microscopic Endodontist in Malviya Nagar",
         cards: [
           {
@@ -625,23 +616,16 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             registration: "A-15208",
             expertiseTitle: "Micro-Endodontic Expertise",
             expertise:
-              "With 16+ years of specialist pulp experience in South Delhi, Dr. Shikha Goel personally performs every microscopic root canal using our Labomed 25× ceiling-mounted microscope, Dentsply X-Smart® Pro+, and EndoVac® system—rescuing calcified, curved, and previously failed teeth with minimal enamel cutting.",
+              "With 16+ years of specialist pulp experience in South Delhi, Dr. Shikha Goel personally performs every microscopic root canal using our Labomed 25× ceiling-mounted microscope and Dentsply X SMART PRO⁺ system—rescuing calcified, curved, and previously failed teeth with minimal enamel cutting.",
             profileHref: "/about/team#dr-shikha-goel",
             profileLabel: "Know more about Dr. Shikha Goel",
           },
         ],
       },
       results: {
-        eyebrow: "EQUIPMENT SHOWCASE & PATIENT REVIEW",
+        eyebrow: "CLINICAL RESULTS",
         heading: "Real Microscopic Root Canal Results at Goel Dental",
-        showcase: {
-          src: "/images/clinic/microscope.webp",
-          alt: "Post-treatment digital X-ray of 4-canal microscopic root canal seal at Goel Dental Delhi",
-          caption: [
-            { strong: "Labomed 25× Microscope + Digital RVG Documentation: " },
-            "Post-treatment digital radiographs verify dense, complete 3D canal sealing across intricate multi-canal molars (shared with patient consent).",
-          ],
-        },
+        reviewsHeading: "Satisfied Patients at Goel Dental",
         reviews: [
           {
             quote:
@@ -651,7 +635,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       faqs: {
-        eyebrow: "6 DENTIST-REVIEWED FAQS",
+        eyebrow: "DENTIST-REVIEWED FAQS",
         heading: "Microscopic Root Canal FAQs in South Delhi",
         items: [
           {
@@ -667,7 +651,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             question: "3. Why does 25× magnification prevent root canal failure?",
             answer:
-              "Most failed root canals happen when narrow extra canals or infected tissue tags are left behind. Magnification plus sonic EndoActivator and EndoVac flushing cleans the entire canal network thoroughly.",
+              "Most failed root canals happen when narrow extra canals or infected tissue tags are left behind. Magnification plus sonic EndoActivator and X SMART PRO⁺ irrigation cleans the entire canal network thoroughly.",
           },
           {
             question: "4. How many sittings does a microscopic root canal take?",
@@ -704,6 +688,11 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             badge: "SAME-DAY CERAMIC PROTECTION",
             label: "Same-Day CAD/CAM Ceramic / Zirconia Crown",
             href: "/advanced-dentistry/same-day-cad-cam-crown",
+          },
+          {
+            badge: "KIDS ROOT CANAL TREATMENT",
+            label: "Painless RCT for Kids",
+            href: "/treatments/kids-root-canal-treatment",
           },
         ],
       },
@@ -860,11 +849,11 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
         figures: [
           {
-            src: "/images/clinic/rct-model.webp",
-            alt: "Dentsply X-Smart rotary endodontics and EndoVac disinfection for 45-minute single visit RCT",
+            src: "/images/clinic/microscope.webp",
+            alt: "Most advanced technology for root canal treatment including Dentsply Sirona X-ray, X SMART PRO Rotary, Elements Warm Obturation, Dental Microscope, and Laser",
             caption: [
-              { strong: "Rotary NiTi, EndoVac® & System-B Warm Sealing: " },
-              "Completes shaping, deep negative-pressure disinfection, and 3D warm obturation in one sterile session.",
+              { strong: "Most Advanced Technology for RCT: " },
+              "Dentsply Sirona High Resolution Xray · Dentsply X SMART PRO Rotary with Integrated Apex Locator · Elements Warm Obturation · Dental Microscope · Laser: Ensuring complete and thorough Root Canal.",
             ],
           },
         ],
@@ -894,7 +883,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
               [
                 { strong: "Treatment Cost in South Delhi" },
                 { strong: "₹4,500 – ₹8,500 (No extra surcharge)" },
-                "₹3,500 – ₹6,500",
+                "₹4,500 – ₹6,500",
               ],
             ],
           },
@@ -948,8 +937,9 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       results: {
-        eyebrow: "TECHNOLOGY SHOWCASE & PATIENT REVIEW",
+        eyebrow: "CLINICAL RESULTS",
         heading: "Advanced Equipment & Patient Feedback in Malviya Nagar",
+        reviewsHeading: "Real Patients Real Reviews",
         showcase: {
           src: "/images/clinic/tour-digital-zone.webp",
           alt: "In-house digital RVG and 3D CBCT diagnostics for same-day root canal at Goel Dental South Delhi",

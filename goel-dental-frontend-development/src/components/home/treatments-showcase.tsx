@@ -44,28 +44,52 @@ const TAB_LIST: SpecialtyTab[] = [
 const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
   Popular: [
     {
-      title: "Teeth Cleaning & EMS GBT",
-      price: "₹1,800 – ₹8,000",
+      title: "Teeth Cleaning & Scaling",
+      price: "₹1,800 – ₹2,500",
       detail:
-        "Ultrasonic scaling and warm-water Swiss EMS GBT Airflow to clear plaque, tartar, and tobacco/coffee stains gently.",
-      href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
+        "Piezo ultrasonic scaling and enamel polishing to clear plaque, tartar, and coffee/tea stains gently in one sitting.",
+      href: "/treatments/teeth-cleaning-scaling",
       icon: HeartHandshake,
     },
     {
-      title: "Teeth Whitening",
-      price: "₹6,000 – ₹18,000",
+      title: "Tooth-Colored Fillings",
+      price: "₹1,200 onward",
       detail:
-        "Dentist-supervised Pola Office, Philips Dash, and Zoom! WhiteSpeed LED whitening in 45–60 mins.",
-      href: "/treatments/teeth-whitening",
-      icon: Sparkles,
+        "Mercury-free 3M™ & Dentsply nano-hybrid composite and fluoride GIC fillings shade-matched invisibly in one visit.",
+      href: "/treatments/tooth-colored-fillings",
+      icon: Check,
     },
     {
-      title: "Microscopic Root Canal",
-      price: "₹8,500",
+      title: "Simple Tooth Extraction",
+      price: "₹1,500 onward",
       detail:
-        "Single-sitting & 25× microscope-assisted root canals with flexible rotary NiTi files and 3D warm seal.",
-      href: "/advanced-dentistry/microscopic-root-canal",
+        "Gentle, stitch-free non-surgical removal of loose or badly decayed teeth in 15–20 minutes under local anesthesia.",
+      href: "/treatments/non-surgical-tooth-extraction",
+      icon: Layers,
+    },
+    {
+      title: "Root Canal Treatment",
+      price: "₹4,500 onward",
+      detail:
+        "Specialist 1–2 visit endodontic RCT by Dr. Shikha Goel (MDS) with rotary NiTi files, apex locators, and 3D warm seal.",
+      href: "/treatments/root-canal-treatment",
       icon: Microscope,
+    },
+    {
+      title: "Wisdom Tooth Extraction",
+      price: "₹2,500 onward",
+      detail:
+        "Minimally invasive impacted third-molar surgery with in-house Digital OPG X-ray and optional PRF faster healing.",
+      href: "/treatments/wisdom-tooth-extraction",
+      icon: Layers,
+    },
+    {
+      title: "Teeth Cleaning & EMS GBT",
+      price: "₹8,000 / session",
+      detail:
+        "Warm-water Swiss EMS Guided Biofilm Therapy Airflow to remove stains and biofilm with zero cold sensitivity.",
+      href: "/advanced-dentistry/ems-gbt-airflow-teeth-cleaning",
+      icon: Sparkles,
     },
     {
       title: "Dental Implants",
@@ -82,14 +106,6 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
         "Metal, PFM, lab Zirconia/3M, and chairside CEREC Emax crowns delivered in 1 visit with up to a 10-year warranty.",
       href: "/treatments/dental-crowns",
       icon: Stethoscope,
-    },
-    {
-      title: "Porcelain & CAD/CAM Veneers",
-      price: "₹8,000 – ₹14,000",
-      detail:
-        "Ultra-thin Emax Porcelain (₹12k–₹14k, 10-yr warranty) & CAD/CAM Composite (₹8k, 5-yr warranty) veneers with 3D Digital Smile Preview.",
-      href: "/treatments/dental-veneers",
-      icon: Sparkles,
     },
   ],
   "Restorative & Implants": [
@@ -218,6 +234,14 @@ const TREATMENTS_BY_TAB: Record<SpecialtyTab, TreatmentCardData[]> = {
         "In-house Erkoform 3D Motion soft, dual-laminate, and hard splints to stop teeth grinding and protect crowns.",
       href: "/treatments/night-guard",
       icon: ShieldCheck,
+    },
+    {
+      title: "Custom Teeth Retainers",
+      price: "₹3,500 per arch",
+      detail:
+        "Crystal-clear removable retainers fabricated in-house on our German Erkoform 3D Motion system to prevent post-braces shifting.",
+      href: "/treatments/teeth-retainers",
+      icon: Smile,
     },
   ],
   "Kids & Surgical": [

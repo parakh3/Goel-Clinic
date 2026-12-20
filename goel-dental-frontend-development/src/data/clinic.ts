@@ -454,6 +454,24 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
   },
 ];
 
+export function ensureMinThreeCases<
+  T extends { id: string; beforeImage: string }
+>(primary: T[], min = 3): (T | BeforeAfterCase)[] {
+  if (primary.length >= min) return primary;
+  const result: (T | BeforeAfterCase)[] = [...primary];
+  const seenImages = new Set(primary.map((c) => c.beforeImage));
+  const seenIds = new Set(primary.map((c) => c.id));
+  for (const fallback of BEFORE_AFTER_CASES) {
+    if (result.length >= min) break;
+    if (!seenImages.has(fallback.beforeImage) && !seenIds.has(fallback.id)) {
+      result.push(fallback);
+      seenImages.add(fallback.beforeImage);
+      seenIds.add(fallback.id);
+    }
+  }
+  return result;
+}
+
 export const CLINIC_TOUR_PHOTOS = [
   { src: "/images/clinic/tour-entrance.webp", title: "Ground-Level Clinic Entrance", caption: "Easy street-level access on Main Shivalik Road, Malviya Nagar" },
   { src: "/images/clinic/tour-reception.webp", title: "Reception & Waiting Lounge", caption: "Calm, unhurried welcome area with transparent fee guidance" },

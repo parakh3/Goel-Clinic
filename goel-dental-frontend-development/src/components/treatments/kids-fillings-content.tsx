@@ -336,19 +336,6 @@ export function KidsFillingsContent() {
               </table>
             </div>
 
-            <figure className="whitening-diagnostic-visual" style={{ marginTop: 22 }}>
-              <Image
-                src="/images/clinic/tour-operatories.webp"
-                alt="Tooth-colored composite fluoride GIC and colorful glitter fillings for children at Goel Dental"
-                width={320}
-                height={190}
-              />
-              <figcaption>
-                Compare Fluoride GIC, natural tooth-colored Composite, and playful Glitter Compomer shades inside our
-                Malviya Nagar clinic.
-              </figcaption>
-            </figure>
-
             <div className="whitening-combo braces-payment-banner">
               <div>
                 <span className="eyebrow eyebrow-light">CALM, UNHURRIED PEDIATRIC CARE</span>
@@ -435,15 +422,19 @@ export function KidsFillingsContent() {
               </div>
             </div>
 
-            <blockquote className="whitening-review" style={{ marginTop: 0 }}>
-              <div aria-label="5 out of 5 stars">★★★★★</div>
-              <p>
-                &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
-                couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
-                extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
-              </p>
-              <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
-            </blockquote>
+            <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <h3 className="gd-results-reviews-heading">Happy Parents &amp; Gentle Visits</h3>
+              <blockquote className="whitening-review" style={{ marginTop: 0 }}>
+                <div aria-label="5 out of 5 stars">★★★★★</div>
+                <p>
+                  &ldquo;My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I
+                  couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
+                  extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
+                </p>
+                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+              </blockquote>
+            </div>
           </div>
         </section>
 
@@ -507,7 +498,7 @@ export function KidsFillingsContent() {
               <ShieldCheck size={14} /> GOEL DENTAL · MALVIYA NAGAR, SOUTH DELHI
             </span>
             <h2>Give your child a happy, cavity-free dental experience at Goel Dental.</h2>
-            <p>Visit Goel Dental at 14/185, Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
+            <p>Visit Goel Dental at 14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar, South Delhi</p>
             <p>Clinic Hours: Saturday – Thursday, 9:30 AM – 8:00 PM (Closed on Fridays)</p>
             <TreatmentCtaGroup
               location="final_cta"

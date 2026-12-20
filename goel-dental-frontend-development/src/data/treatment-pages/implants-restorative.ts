@@ -1403,7 +1403,7 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
       {
         badge: "Low cost Missing Teeth Replacement",
         label: "Dentures",
-        href: "/treatments/denture",
+        href: "/treatments/dentures",
       },
     ],
   },

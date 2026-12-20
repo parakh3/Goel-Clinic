@@ -9,7 +9,7 @@ import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
 
 export const metadata: Metadata = {
-  title: "Advanced Dentistry in South Delhi | Microscopic, CEREC & Robotic Care",
+  title: "Advanced Dentistry in South Delhi | Dental Microscope, CEREC & Laser Care",
   description:
     "Explore 16 advanced dental treatments across four specialties at Goel Dental: microscopic & tooth-saving care, same-day CEREC, 3D digital smile planning, and complex implant surgery.",
   alternates: { canonical: "/advanced-dentistry" },
@@ -27,11 +27,11 @@ export default function AdvancedDentistryPage() {
           ]}
           eyebrow={
             <>
-              <Microscope size={14} /> DIGITAL, MICROSCOPIC &amp; ROBOTIC DENTISTRY
+              <Microscope size={14} /> DIGITAL, MICROSCOPIC &amp; LASER DENTISTRY
             </>
           }
           title="World-class dental technology for safer, faster care."
-          lead="From 25× dental operating microscopes and Swiss EMS Guided Biofilm Therapy to same-day CEREC CAD/CAM milling and Claronav EVO robotic implant surgery—all inside our Malviya Nagar clinic."
+          lead="From 25× dental operating microscopes and Swiss EMS Guided Biofilm Therapy to same-day CEREC CAD/CAM milling, Erkoform 3D Motion appliances, and soft-tissue dental lasers—all inside our Malviya Nagar clinic."
           actions={
             <>
               <Link href="/about/technology" className="button button-primary">

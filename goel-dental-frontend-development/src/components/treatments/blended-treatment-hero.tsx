@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Sparkles } from "lucide-react";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { HeroTrustStrips } from "@/components/ui/hero-trust-strips";
+import { QuickCallbackForm } from "@/components/forms/quick-callback-form";
 
 interface BlendedTreatmentHeroProps {
   breadcrumbs: BreadcrumbItem[];
@@ -61,6 +62,10 @@ export function BlendedTreatmentHero({
             {extraMeta}
             {actions && <div className="whitening-actions">{actions}</div>}
           </div>
+
+          <QuickCallbackForm
+            defaultTopic={breadcrumbs[breadcrumbs.length - 1]?.label || "Dental Consultation"}
+          />
         </div>
       </div>
 

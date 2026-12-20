@@ -290,24 +290,32 @@ export function DentalVeneersContent() {
                   src: "/images/clinic/tour-digital-zone.webp",
                   alt: "3D digital smile simulation preview before dental veneers in South Delhi",
                   caption: "01 · 3D Digital Smile Preview",
+                  description:
+                    "Preview tooth length, shape, and natural smile proportions on-screen using digital photography and 3D smile design before touching a single tooth.",
                 },
                 {
                   step: "Step 02",
                   src: "/images/clinic/tour-consultation.webp",
                   alt: "Ultra-conservative 0.3 to 0.5 mm enamel smoothing and 3D optical scan",
                   caption: "02 · Minimal-Prep & 3D Scan",
+                  description:
+                    "Gentle enamel contouring (0.3–0.5 mm) keeps healthy tooth structure intact, followed by a mess-free 3-minute 3D optical impression scan.",
                 },
                 {
                   step: "Step 03",
                   src: "/images/clinic/tour-operatories.webp",
                   alt: "In-house CEREC CAD CAM machine milling same-day Emax veneers in Malviya Nagar Delhi",
                   caption: "03 · Chairside CEREC Milling",
+                  description:
+                    "Your custom E.max porcelain veneers are precision-milled inside our in-house CAD/CAM suite for tight margins, translucency, and same-day speed.",
                 },
                 {
                   step: "Step 04",
                   src: "/images/clinic/ba-veneers-after.webp",
                   alt: "Hand-glazed and bonded permanent porcelain veneers on Main Shivalik Road",
                   caption: "04 · Shade Glazing & Bonding",
+                  description:
+                    "Each veneer is hand-characterised, glazed to match adjacent enamel light reflection, tried in for your approval, and permanently bonded.",
                 },
               ]}
             />
@@ -564,6 +572,7 @@ export function DentalVeneersContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Hear from our Smiling Patients</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>

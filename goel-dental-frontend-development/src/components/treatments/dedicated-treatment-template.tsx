@@ -13,6 +13,10 @@ import {
 } from "@/components/ui/warranty-card-visual";
 import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { Restoration3DPreview } from "@/components/treatments/restoration-3d-preview";
+import {
+  TreatmentEstimator,
+  type TreatmentEstimatorPreset,
+} from "@/components/treatments/treatment-estimator";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   InlineOfferLink,
@@ -128,6 +132,7 @@ export interface DedicatedTreatmentSpec {
     eyebrow: string;
     heading: string;
     intro: RichContent;
+    estimatorPreset?: TreatmentEstimatorPreset;
     tables: {
       title?: RichContent;
       subtitle?: RichContent;
@@ -772,6 +777,19 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                 )}
               </div>
             ))}
+
+            {(() => {
+              const autoPreset: TreatmentEstimatorPreset | undefined =
+                spec.pricing.estimatorPreset ??
+                (spec.slug === "dental-crowns" || spec.slug === "dental-bridges"
+                  ? "crowns-bridges"
+                  : spec.slug === "root-canal-treatment"
+                    ? "rct-crown"
+                    : spec.slug === "ems-gbt-airflow-teeth-cleaning"
+                      ? "gbt-whitening"
+                      : undefined);
+              return autoPreset ? <TreatmentEstimator preset={autoPreset} /> : null;
+            })()}
 
             {spec.pricing.figure && (
               <figure

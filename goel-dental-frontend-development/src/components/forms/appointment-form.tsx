@@ -326,8 +326,7 @@ export function AppointmentForm({
   if (refCode) {
     const readableDate = formatReadableDate(selectedDate);
     const waText = encodeURIComponent(
-      `Hi Goel Dental, I booked an appointment (${refCode}) for ${readableDate} at ${selectedTime}${
-        concern ? ` (${concern})` : ""
+      `Hi Goel Dental, I booked an appointment (${refCode}) for ${readableDate} at ${selectedTime}${concern ? ` (${concern})` : ""
       }. Name: ${name}, Phone: ${countryCode} ${mobile}.`
     );
 
@@ -425,10 +424,10 @@ export function AppointmentForm({
         </div>
       </div>
 
-      {/* 2. Date Selection with Monthly Calendar (Fridays Auto-Disabled, 6 Months Window) */}
+      {/* 2. Date Selection with Monthly Calendar (6 Months Window) */}
       <div className="gd-field">
         <div className="gd-scheduler-row-head">
-          <span className="gd-label">2. SELECT DATE (Fridays Auto-Disabled)</span>
+          <span className="gd-label">2. SELECT DATE</span>
           <small className="gd-fri-note">Friday: Closed (Prior appointment / emergency)</small>
         </div>
 
@@ -436,28 +435,28 @@ export function AppointmentForm({
         <div className="gd-quick-dates" role="group" aria-label="Quick upcoming dates">
           {quickDates.length === 0
             ? Array.from({ length: 5 }, (_, idx) => (
-                <span key={idx} className="gd-date-pill gd-date-skeleton" aria-hidden="true">
-                  &nbsp;
-                </span>
-              ))
+              <span key={idx} className="gd-date-pill gd-date-skeleton" aria-hidden="true">
+                &nbsp;
+              </span>
+            ))
             : quickDates.map((d) => {
-                const active = selectedDate === d.key;
-                return (
-                  <button
-                    type="button"
-                    key={d.key}
-                    disabled={d.isFriday}
-                    className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
-                    onClick={() => {
-                      setSelectedDate(d.key);
-                      const parsed = parseDateKey(d.key);
-                      setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
-                    }}
-                  >
-                    <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
-                  </button>
-                );
-              })}
+              const active = selectedDate === d.key;
+              return (
+                <button
+                  type="button"
+                  key={d.key}
+                  disabled={d.isFriday}
+                  className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
+                  onClick={() => {
+                    setSelectedDate(d.key);
+                    const parsed = parseDateKey(d.key);
+                    setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
+                  }}
+                >
+                  <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
+                </button>
+              );
+            })}
         </div>
 
         {/* Interactive Monthly Calendar */}
@@ -508,9 +507,8 @@ export function AppointmentForm({
                         ? `${formatReadableDate(cell.key)} — Clinic closed on Fridays`
                         : formatReadableDate(cell.key)
                     }
-                    className={`gd-cal-day${selectedDate === cell.key ? " active" : ""}${
-                      cell.isFriday ? " friday" : ""
-                    }${cell.isPast ? " past" : ""}`}
+                    className={`gd-cal-day${selectedDate === cell.key ? " active" : ""}${cell.isFriday ? " friday" : ""
+                      }${cell.isPast ? " past" : ""}`}
                     onClick={() => setSelectedDate(cell.key)}
                   >
                     {cell.day}

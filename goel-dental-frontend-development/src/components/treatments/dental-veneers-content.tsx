@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { TreatmentEstimator } from "@/components/treatments/treatment-estimator";
 import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TreatmentCtaGroup } from "@/components/treatments/treatment-cta-group";
@@ -335,6 +336,8 @@ export function DentalVeneersContent() {
               You do not always need 8 or 10 veneers—many patients achieve a dramatic, natural transformation with just{" "}
               <strong>2 or 4 front teeth</strong>:
             </p>
+
+            <TreatmentEstimator preset="veneers" />
 
             <div className="whitening-table-wrap">
               <table className="whitening-table">

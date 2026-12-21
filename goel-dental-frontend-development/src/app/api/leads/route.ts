@@ -20,6 +20,9 @@ const ALLOWED_LEAD_TYPES = new Set<LeadType>([
   "offer_unlock",
   "quick_call",
   "contact",
+  "estimator_unlock",
+  "custom_quote",
+  "voucher_unlock",
 ]);
 
 export async function POST(request: Request) {
@@ -126,7 +129,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const prefix = type === "quick_call" ? "GDC" : type === "contact" ? "GDE" : "GD";
+    const prefix =
+      type === "quick_call"
+        ? "GDC"
+        : type === "contact"
+          ? "GDE"
+          : type === "custom_quote"
+            ? "GDQ"
+            : type === "voucher_unlock"
+              ? "GDV"
+              : type === "estimator_unlock"
+                ? "GDF"
+                : "GD";
     const referenceCode = generateServerRefCode(prefix);
     const saved = await saveLead({
       referenceCode,

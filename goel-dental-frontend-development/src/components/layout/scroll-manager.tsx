@@ -23,12 +23,20 @@ export function ScrollManager() {
   useEffect(() => {
     const hash = window.location.hash;
     if (hash) {
-      const id = hash.slice(1);
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
+      const id = decodeURIComponent(hash.slice(1));
+      const scrollToTarget = () => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          return true;
+        }
+        return false;
+      };
+      if (scrollToTarget()) return;
+      const rafRetry = requestAnimationFrame(() => {
+        scrollToTarget();
+      });
+      return () => cancelAnimationFrame(rafRetry);
     }
 
     instantScrollTop();

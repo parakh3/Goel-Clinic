@@ -262,8 +262,8 @@ export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
     eyebrow: "IN-HOUSE LAB SHOWCASE & PATIENT FEEDBACK",
     heading: "Precision German Lab Appliances Made Under One Roof",
     showcase: {
-      src: "/images/clinic/tour-digital-zone.webp",
-      alt: "Multi-layered custom sports mouthguards made in 24 hours at Goel Dental Malviya Nagar",
+      src: "/images/technology/german-erkodent-erkoform-3d-motion.webp",
+      alt: "German Erkodent Erkoform 3D Motion thermoforming unit for 24-hour custom night guards retainers and sports guards in South Delhi",
       caption: [
         { strong: "Erkoform® 3D Motion Lab: " },
         "An automated vacuum thermoforming system that uses touchless infrared heating and controlled vertical pressure to mold medical-grade foils with uniform thickness. At Goel Dental, it fabricates custom night guards, orthodontic retainers, bleaching trays, and shock-absorbing sports mouthguards in-house within 24 hours.",

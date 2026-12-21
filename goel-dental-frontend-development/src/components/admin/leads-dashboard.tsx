@@ -18,6 +18,9 @@ const TYPE_LABELS: Record<LeadType, string> = {
   video_consult: "Video Consult",
   fee_guide: "Fee Guide",
   offer_unlock: "Offer Unlock",
+  estimator_unlock: "Estimator Unlock",
+  custom_quote: "Custom Quote",
+  voucher_unlock: "Voucher Unlock",
 };
 
 export function LeadsDashboard({

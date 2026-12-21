@@ -8,7 +8,10 @@ export type LeadType =
   | "contact"
   | "video_consult"
   | "fee_guide"
-  | "offer_unlock";
+  | "offer_unlock"
+  | "estimator_unlock"
+  | "custom_quote"
+  | "voucher_unlock";
 export type LeadStatus = "new" | "contacted" | "confirmed" | "archived";
 
 export interface LeadRecord {

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Loader2, Lock, MessageCircle, Unlock } from "lucide-react";
 import { CLINIC_INFO, FEE_CATEGORIES } from "@/data/clinic";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
-import { validatePhoneNumber } from "@/lib/validation";
+import { normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 
 export function GatedFeeSchedule() {
   const [unlocked, setUnlocked] = useState(false);
@@ -131,11 +131,17 @@ export function GatedFeeSchedule() {
                 <span>+91</span>
                 <input
                   required
-                  inputMode="tel"
+                  type="tel"
+                  inputMode="numeric"
+                  pattern="[6-9][0-9]{9}"
+                  autoComplete="tel-national"
                   value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  placeholder="93102 07552"
-                  maxLength={13}
+                  onChange={(e) => {
+                    setMobile(normalizePhoneInput("+91", e.target.value));
+                    if (errorMsg) setErrorMsg("");
+                  }}
+                  placeholder="10-digit mobile number"
+                  maxLength={10}
                 />
               </div>
             </label>

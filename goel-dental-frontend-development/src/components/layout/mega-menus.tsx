@@ -10,12 +10,16 @@ import {
   Award,
   BookOpen,
   Building2,
+  Calculator,
+  Calendar,
   ClipboardList,
   Cpu,
   FileQuestion,
   HeartHandshake,
   Layers,
+  Mail,
   Microscope,
+  PhoneCall,
   Search,
   ShieldAlert,
   ShieldCheck,
@@ -45,6 +49,10 @@ function getAboutIcon(href: string): LucideIcon {
 
 function getResourcesIcon(href: string): LucideIcon {
   if (href.includes("/faqs")) return FileQuestion;
+  if (href.includes("#quick-call")) return PhoneCall;
+  if (href.includes("#contact-form")) return Mail;
+  if (href.includes("#appointment")) return Calendar;
+  if (href.includes("#fee-estimator")) return Calculator;
   if (href.includes("/forms")) return ClipboardList;
   if (href.includes("/emergency")) return ShieldAlert;
   if (href.includes("/fees")) return BookOpen;

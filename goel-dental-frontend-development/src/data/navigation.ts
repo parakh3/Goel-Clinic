@@ -295,14 +295,24 @@ export const RESOURCES_NAV_ITEMS: NavLinkItem[] = [
     keywords: "questions answers faq cost recovery pricing safety",
   },
   {
-    label: "All Forms & Quick Callback",
-    href: "/resources/forms",
-    keywords: "contact callback appointment video consult form",
+    label: "Quick Callback Form",
+    href: "/resources/forms#quick-call",
+    keywords: "quick call callback 30 mins phone form",
   },
   {
-    label: "Book Appointment",
-    href: "/contact#appointment",
-    keywords: "schedule visit slot booking",
+    label: "Contact Us Form",
+    href: "/resources/forms#contact-form",
+    keywords: "contact enquiry message email form",
+  },
+  {
+    label: "Book Appointment Form",
+    href: "/resources/forms#appointment",
+    keywords: "schedule visit slot booking appointment form",
+  },
+  {
+    label: "2026 Fee Estimator",
+    href: "/#fee-estimator",
+    keywords: "calculator cost estimate quote price",
   },
   {
     label: "2026 Fee Guide",

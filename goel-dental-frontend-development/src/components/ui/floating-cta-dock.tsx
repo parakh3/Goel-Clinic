@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
-import { GatedOfferModal } from "./gated-offer-modal";
 import { VideoConsultModal } from "@/components/forms/video-consult-modal";
 import { useBookingModal } from "@/components/forms/booking-provider";
 
@@ -51,7 +50,6 @@ const QUICK_PROMPTS = [
 export function FloatingCtaDock() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [videoConsultOpen, setVideoConsultOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState(0);
   const { openBookingModal } = useBookingModal();
@@ -156,11 +154,10 @@ export function FloatingCtaDock() {
           </span>
           <span>WhatsApp</span>
         </a>
-        <button
-          type="button"
+        <Link
+          href="/fees"
           className="gd-dock-btn gd-dock-price"
           onClick={() => {
-            setQuoteModalOpen(true);
             setMoreOpen(false);
             setAssistantOpen(false);
             trackEvent("get_price_list_click", { location: "desktop_dock" });
@@ -170,7 +167,7 @@ export function FloatingCtaDock() {
             <IndianRupee size={15} />
           </span>
           <span>Price List</span>
-        </button>
+        </Link>
         <button
           type="button"
           className="gd-dock-btn gd-dock-book"
@@ -299,11 +296,10 @@ export function FloatingCtaDock() {
           </span>
           <span>WhatsApp</span>
         </a>
-        <button
-          type="button"
+        <Link
+          href="/fees"
           className="price"
           onClick={() => {
-            setQuoteModalOpen(true);
             setMoreOpen(false);
             setAssistantOpen(false);
             trackEvent("get_price_list_click", { location: "mobile_bar" });
@@ -313,7 +309,7 @@ export function FloatingCtaDock() {
             <IndianRupee size={15} />
           </span>
           <span>Price</span>
-        </button>
+        </Link>
         <button
           type="button"
           className="book"
@@ -345,7 +341,6 @@ export function FloatingCtaDock() {
         </button>
       </nav>
 
-      {quoteModalOpen && <GatedOfferModal mode="quote" onClose={() => setQuoteModalOpen(false)} />}
       {videoConsultOpen && <VideoConsultModal onClose={() => setVideoConsultOpen(false)} />}
     </>
   );

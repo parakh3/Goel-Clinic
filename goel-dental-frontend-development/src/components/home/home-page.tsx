@@ -28,6 +28,7 @@ import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { ClinicStatusBadge } from "@/components/ui/clinic-status-badge";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { SmileCostEstimator } from "@/components/ui/smile-cost-estimator";
+import { TechnologyCarousel } from "@/components/home/technology-carousel";
 import { ReviewsGrid } from "@/components/ui/reviews-grid";
 import { VideoTestimonialsGrid } from "@/components/ui/video-testimonials-grid";
 import { InternationalBanner } from "@/components/home/international-banner";
@@ -377,19 +378,7 @@ export function HomePage() {
         <section className="technology-section section-pad">
           <div className="container technology-grid">
             <RevealOnScroll>
-              <div className="technology-image">
-                <Image
-                  src="/images/clinic/tour-digital-zone.webp"
-                  alt="In-house Dentsply Sirona CEREC milling unit digital OPG X-ray and 3D intraoral scanner at Goel Dental Malviya Nagar South Delhi"
-                  fill
-                  sizes="(max-width: 960px) 100vw, 48vw"
-                />
-                <div className="technology-image-overlay">
-                  <span>
-                    <BadgeCheck size={16} /> ALL-IN-ONE IN-HOUSE DIGITAL SUITE
-                  </span>
-                </div>
-              </div>
+              <TechnologyCarousel />
             </RevealOnScroll>
             <RevealOnScroll delay={100}>
               <div className="technology-copy">

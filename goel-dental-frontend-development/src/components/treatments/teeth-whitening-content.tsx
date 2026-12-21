@@ -15,6 +15,7 @@ import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { GatedOfferModal } from "@/components/ui/gated-offer-modal";
 import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { TreatmentEstimator } from "@/components/treatments/treatment-estimator";
 import { BlendedTreatmentHero } from "@/components/treatments/blended-treatment-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BEFORE_AFTER_CASES, CLINIC_INFO } from "@/data/clinic";
@@ -323,6 +324,8 @@ export function TeethWhiteningContent() {
             <p className="whitening-section-intro">
               (Note: Standalone fees below cover the chairside whitening procedure; pre-whitening cleaning/polishing and take-home desensitizing gels are not included unless booked under a combo offer).
             </p>
+
+            <TreatmentEstimator preset="gbt-whitening" />
             <div className="whitening-table-wrap">
               <table className="whitening-table">
                 <thead>

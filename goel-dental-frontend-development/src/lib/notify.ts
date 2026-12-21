@@ -15,10 +15,21 @@ function formatLeadTypeLabel(type: LeadRecord["type"]): string {
       return "2026 Fee Guide Unlock";
     case "offer_unlock":
       return "Combo Offer Unlock";
+    case "estimator_unlock":
+      return "Fee Estimator Unlock";
+    case "custom_quote":
+      return "Custom Quote Request";
+    case "voucher_unlock":
+      return "Privilege Voucher Unlock";
   }
 }
 
-async function sendResendEmail(lead: LeadRecord): Promise<void> {
+export interface EmailAttachment {
+  filename: string;
+  contentBase64: string;
+}
+
+async function sendResendEmail(lead: LeadRecord, attachment?: EmailAttachment): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CLINIC_NOTIFY_EMAIL || "parakhagarwal945@gmail.com";
   const fromEmail = process.env.CLINIC_FROM_EMAIL || "Goel Dental Website <onboarding@resend.dev>";
@@ -74,6 +85,16 @@ async function sendResendEmail(lead: LeadRecord): Promise<void> {
       to: [toEmail],
       subject: `[Goel Dental ${lead.referenceCode}] ${typeLabel} — ${lead.name}`,
       html,
+      ...(attachment
+        ? {
+            attachments: [
+              {
+                filename: attachment.filename,
+                content: attachment.contentBase64,
+              },
+            ],
+          }
+        : {}),
     }),
     signal: AbortSignal.timeout(4000),
   });
@@ -96,7 +117,10 @@ async function sendWebhook(lead: LeadRecord): Promise<void> {
   });
 }
 
-export async function notifyClinicOfLead(lead: LeadRecord): Promise<void> {
-  await Promise.allSettled([sendResendEmail(lead), sendWebhook(lead)]);
+export async function notifyClinicOfLead(
+  lead: LeadRecord,
+  attachment?: EmailAttachment
+): Promise<void> {
+  await Promise.allSettled([sendResendEmail(lead, attachment), sendWebhook(lead)]);
 }
 

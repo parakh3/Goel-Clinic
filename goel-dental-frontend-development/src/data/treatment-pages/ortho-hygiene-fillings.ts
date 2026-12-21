@@ -560,8 +560,8 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
     eyebrow: "IN-HOUSE FABRICATION SHOWCASE",
     heading: "Crystal-Clear Comfort Trusted by South Delhi Patients",
     showcase: {
-      src: "/images/clinic/tour-digital-zone.webp",
-      alt: "Ultra-clear custom-trimmed Erkodent removable teeth retainer made on Erkoform 3D Motion",
+      src: "/images/technology/german-erkodent-erkoform-3d-motion.webp",
+      alt: "German Erkodent Erkoform 3D Motion thermoforming unit fabricating ultra-clear custom teeth retainers in South Delhi",
       caption: [
         { strong: "In-House Retainer Showcase: " },
         "Ultra-clear, custom-trimmed Erkodent removable retainer fabricated on Goel Dental's Erkoform 3D Motion system—virtually invisible during conversations and office meetings.",

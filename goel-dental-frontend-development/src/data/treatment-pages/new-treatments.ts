@@ -231,6 +231,7 @@ export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "PB",
         name: "Dr. Prince Bedi",
+        image: "/images/clinic/dr-prince-bedi.webp",
         imageAlt: "Dr. Prince Bedi MDS Orthodontist at Goel Dental Malviya Nagar",
         badge: "CONSULTANT ORTHODONTIST",
         title: "Dr. Prince Bedi — Consultant Orthodontist",

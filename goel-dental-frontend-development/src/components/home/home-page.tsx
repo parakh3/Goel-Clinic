@@ -7,12 +7,9 @@ import {
   BadgeCheck,
   Check,
   Clock,
-  HeartHandshake,
   Mail,
   MapPin,
-  Microscope,
   Phone,
-  ShieldCheck,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -303,74 +300,40 @@ export function HomePage() {
                 </div>
               </RevealOnScroll>
               <RevealOnScroll delay={100}>
-                <div className="benefit-list">
-                  {[
-                    {
-                      icon: Microscope,
-                      title: "25× Microscopic & Digital CAD/CAM Precision",
-                      text: "Dental operating microscopes, 3D CBCT imaging, and chairside CEREC CAD/CAM protect healthy enamel, nerves, and bone.",
-                    },
-                    {
-                      icon: HeartHandshake,
-                      title: "Honest Written Treatment Plans",
-                      text: "Every option—from conservative bonding to E.max veneers—is explained clearly with written fees upfront.",
-                    },
-                    {
-                      icon: ShieldCheck,
-                      title: "QCI-Certified Hygiene & Comfort",
-                      text: "Class-B vacuum autoclaves, gentle child-friendly care, and Nitrous Oxide relaxation for nervous patients.",
-                    },
-                  ].map(({ icon: Icon, title, text }, i) => (
-                    <div className="benefit-item" key={title}>
-                      <span className="benefit-number">0{i + 1}</span>
-                      <span className="benefit-icon">
-                        <Icon size={20} />
-                      </span>
-                      <div>
-                        <h3>{title}</h3>
-                        <p>{text}</p>
-                      </div>
-                      <Check size={17} className="benefit-check" />
-                    </div>
-                  ))}
+                <div className="difference-faq-wrap difference-faq-inline">
+                  <div className="difference-faq-head">
+                    <span className="eyebrow eyebrow-light">QUICK ANSWERS BEFORE YOUR VISIT</span>
+                    <h3>Common Questions Patients Ask Goel Dental</h3>
+                  </div>
+                  <div className="difference-faq-dark">
+                    <FaqAccordion
+                      items={[
+                        {
+                          question: "Are fees shared in writing before starting any treatment?",
+                          answer:
+                            "Yes—after your specialist examination and any digital X-ray/scan, we present a clear written treatment plan with exact fee options before beginning.",
+                        },
+                        {
+                          question: "Is Goel Dental open on Sundays, and how fast do you confirm bookings?",
+                          answer:
+                            "Yes, we are open Saturday through Thursday (9:30 AM – 8:00 PM), including Sundays (closed on Fridays). Our front desk confirms requests within 30 minutes during clinic hours.",
+                        },
+                        {
+                          question: "How do you keep root canals and extractions comfortable for anxious patients?",
+                          answer:
+                            "Every procedure starts with topical numbing gel and targeted local anesthesia, plus optional Nitrous Oxide (laughing gas) conscious sedation for nervous adults and children.",
+                        },
+                        {
+                          question: "How are dental instruments sterilized between patients?",
+                          answer:
+                            "All instruments follow a QCI-certified 7-step sterilization protocol using Class-B vacuum autoclaves, individually sealed pouches, and chairside opening in front of each patient.",
+                        },
+                      ]}
+                    />
+                  </div>
                 </div>
               </RevealOnScroll>
             </div>
-
-            <RevealOnScroll delay={140}>
-              <div className="difference-faq-wrap">
-                <div className="difference-faq-head">
-                  <span className="eyebrow eyebrow-light">QUICK ANSWERS BEFORE YOUR VISIT</span>
-                  <h3>Common Questions Patients Ask Goel Dental</h3>
-                </div>
-                <div className="difference-faq-dark">
-                  <FaqAccordion
-                    items={[
-                      {
-                        question: "Are fees shared in writing before starting any treatment?",
-                        answer:
-                          "Yes—after your specialist examination and any digital X-ray/scan, we present a clear written treatment plan with exact fee options before beginning.",
-                      },
-                      {
-                        question: "Is Goel Dental open on Sundays, and how fast do you confirm bookings?",
-                        answer:
-                          "Yes, we are open Saturday through Thursday (9:30 AM – 8:00 PM), including Sundays (closed on Fridays). Our front desk confirms requests within 30 minutes during clinic hours.",
-                      },
-                      {
-                        question: "How do you keep root canals and extractions comfortable for anxious patients?",
-                        answer:
-                          "Every procedure starts with topical numbing gel and targeted local anesthesia, plus optional Nitrous Oxide (laughing gas) conscious sedation for nervous adults and children.",
-                      },
-                      {
-                        question: "How are dental instruments sterilized between patients?",
-                        answer:
-                          "All instruments follow a QCI-certified 7-step sterilization protocol using Class-B vacuum autoclaves, individually sealed pouches, and chairside opening in front of each patient.",
-                      },
-                    ]}
-                  />
-                </div>
-              </div>
-            </RevealOnScroll>
           </div>
         </section>
 

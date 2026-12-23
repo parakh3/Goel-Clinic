@@ -423,13 +423,12 @@ export function KidsOrthodonticsContent() {
 
             <div className="braces-team-pair">
               <article className="whitening-specialist-grid braces-team-card">
-                <div
-                  className="team-photo-placeholder braces-team-placeholder"
-                  aria-label="Dr. Prince Bedi MDS Orthodontist and Goel Dental pediatric care team in Malviya Nagar South Delhi"
-                >
-                  <span className="team-initials">PB</span>
-                  <span className="team-placeholder-label">Dr. Prince Bedi</span>
-                </div>
+                <Image
+                  src="/images/clinic/dr-prince-bedi.webp"
+                  alt="Dr. Prince Bedi MDS Orthodontist and Goel Dental pediatric care team in Malviya Nagar South Delhi"
+                  width={320}
+                  height={400}
+                />
                 <div>
                   <span className="eyebrow">CONSULTANT ORTHODONTIST &amp; DENTOFACIAL ORTHOPEDIST</span>
                   <h3>Dr. Prince Bedi — Consultant Orthodontist &amp; Dentofacial Orthopedist</h3>

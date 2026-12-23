@@ -30,11 +30,16 @@ export interface EmailAttachment {
 }
 
 async function sendResendEmail(lead: LeadRecord, attachment?: EmailAttachment): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CLINIC_NOTIFY_EMAIL || "parakhagarwal945@gmail.com";
-  const fromEmail = process.env.CLINIC_FROM_EMAIL || "Goel Dental Website <onboarding@resend.dev>";
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const rawTo = (process.env.CLINIC_NOTIFY_EMAIL || "info@goeldentalcare.com").trim();
+  const toEmails = rawTo
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+  const fromEmail =
+    process.env.CLINIC_FROM_EMAIL?.trim() || "Goel Dental Website <onboarding@resend.dev>";
 
-  if (!apiKey) return;
+  if (!apiKey || toEmails.length === 0) return;
 
   const typeLabel = formatLeadTypeLabel(lead.type);
   const rows: Array<[string, string]> = [
@@ -74,7 +79,7 @@ async function sendResendEmail(lead: LeadRecord, attachment?: EmailAttachment): 
     </div>
   `;
 
-  await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -82,7 +87,8 @@ async function sendResendEmail(lead: LeadRecord, attachment?: EmailAttachment): 
     },
     body: JSON.stringify({
       from: fromEmail,
-      to: [toEmail],
+      to: toEmails,
+      ...(lead.email ? { reply_to: lead.email } : {}),
       subject: `[Goel Dental ${lead.referenceCode}] ${typeLabel} — ${lead.name}`,
       html,
       ...(attachment
@@ -98,6 +104,11 @@ async function sendResendEmail(lead: LeadRecord, attachment?: EmailAttachment): 
     }),
     signal: AbortSignal.timeout(4000),
   });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error(`[notify] Resend email failed (${res.status}):`, errText.slice(0, 300));
+  }
 }
 
 async function sendWebhook(lead: LeadRecord): Promise<void> {

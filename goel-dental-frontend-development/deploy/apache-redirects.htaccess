@@ -1,0 +1,100 @@
+# Goel Dental — Apache / LiteSpeed 301 Redirects (Hostinger / GoDaddy Reference)
+# -----------------------------------------------------------------------------
+# Use this file ONLY if Apache/LiteSpeed serves your domain directly (e.g.
+# shared hosting / reverse proxy front-end / static export).
+# If Hostinger runs your Next.js Node.js app directly, next.config.ts handles
+# all 59 legacy .html redirects automatically — you do NOT need to upload this.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Optional: Force HTTPS + canonical www (uncomment and match your preferred host)
+  # RewriteCond %{HTTPS} !=on [OR]
+  # RewriteCond %{HTTP_HOST} ^goeldentalcare\.com$ [NC]
+  # RewriteRule ^ https://www.goeldentalcare.com%{REQUEST_URI} [R=301,L]
+
+  # 1-2: Root Canal / Endodontics
+  RewriteRule ^root-canal-treatment\.html$ /treatments/root-canal-treatment [R=301,L]
+  RewriteRule ^what-is-endodontics\.html$ /treatments/root-canal-treatment [R=301,L]
+
+  # 3-8: Crowns & Bridges
+  RewriteRule ^dental-bridge-tooth-crown\.html$ /treatments/dental-crowns [R=301,L]
+  RewriteRule ^3m-pfm-crown\.html$ /treatments/dental-crowns [R=301,L]
+  RewriteRule ^3m-lava-monolith-crowns\.html$ /treatments/dental-crowns [R=301,L]
+  RewriteRule ^3m-lava-premium-crowns\.html$ /treatments/dental-crowns [R=301,L]
+  RewriteRule ^3m-lava-essential-crowns\.html$ /treatments/dental-crowns [R=301,L]
+  RewriteRule ^3m-lava-classic-crowns\.html$ /treatments/dental-crowns [R=301,L]
+
+  # 9-12: Veneers
+  RewriteRule ^dental-veneers\.html$ /treatments/dental-veneers [R=301,L]
+  RewriteRule ^porcelain-veneers-delhi\.html$ /treatments/dental-veneers [R=301,L]
+  RewriteRule ^porcelain-dental-veneers\.html$ /treatments/dental-veneers [R=301,L]
+  RewriteRule ^componeers\.html$ /treatments/dental-veneers [R=301,L]
+
+  # 13-14 & 59: Dental Bonding & Contouring
+  RewriteRule ^dental-bonding-delhi\.html$ /treatments/dental-bonding [R=301,L]
+  RewriteRule ^chipped-or-broken-tooth-repair\.html$ /treatments/dental-bonding [R=301,L]
+  RewriteRule ^teeth-reshaping-contouring\.html$ /treatments/dental-bonding [R=301,L]
+
+  # 15: Whitening
+  RewriteRule ^teeth-whitening\.html$ /treatments/teeth-whitening [R=301,L]
+
+  # 16-20: Orthodontics & Aligners
+  RewriteRule ^orthodontics\.html$ /treatments/dental-braces [R=301,L]
+  RewriteRule ^metallic-braces\.html$ /treatments/dental-braces [R=301,L]
+  RewriteRule ^ceramic-braces\.html$ /treatments/dental-braces [R=301,L]
+  RewriteRule ^lingual-braces\.html$ /treatments/dental-braces [R=301,L]
+  RewriteRule ^clear-aligners-in-malviya-nagar\.html$ /treatments/invisalign-clear-aligners [R=301,L]
+
+  # 21-22: Cleaning & Fillings
+  RewriteRule ^teeth-cleaning-scaling-and-polishing\.html$ /treatments/teeth-cleaning-scaling [R=301,L]
+  RewriteRule ^tooth-coloured-fillings\.html$ /treatments/tooth-colored-fillings [R=301,L]
+
+  # 23-24: Extractions
+  RewriteRule ^tooth-extraction\.html$ /treatments/non-surgical-tooth-extraction [R=301,L]
+  RewriteRule ^wisdom-tooth-extraction\.html$ /treatments/wisdom-tooth-extraction [R=301,L]
+
+  # 25-31: Implants, Dentures & Post-and-Core
+  RewriteRule ^dental-implants\.html$ /treatments/dental-implants [R=301,L]
+  RewriteRule ^what-are-absolute-advantages-of-dental-implants\.html$ /treatments/dental-implants [R=301,L]
+  RewriteRule ^can-i-be-an-implant-candidate\.html$ /treatments/dental-implants [R=301,L]
+  RewriteRule ^single-tooth-replacement\.html$ /treatments/dental-implants [R=301,L]
+  RewriteRule ^multiple-teeth-replacement-with-implants\.html$ /treatments/dental-implants [R=301,L]
+  RewriteRule ^implant-supported-denture\.html$ /treatments/dentures [R=301,L]
+  RewriteRule ^post-and-core\.html$ /treatments/post-and-core [R=301,L]
+
+  # 32-35: Kids Dentistry
+  RewriteRule ^kids-tooth-fillings\.html$ /treatments/kids-fillings [R=301,L]
+  RewriteRule ^fluoride-application-and-sealants-for-children\.html$ /treatments/kids-fillings [R=301,L]
+  RewriteRule ^kids-root-canal-treatment\.html$ /treatments/kids-root-canal-treatment [R=301,L]
+  RewriteRule ^kids-orthodontics\.html$ /treatments/kids-orthodontics [R=301,L]
+
+  # 36-37: Gum Care
+  RewriteRule ^gummy-smile-correction\.html$ /treatments/gum-depigmentation [R=301,L]
+  RewriteRule ^crown-lengthening\.html$ /treatments/gum-depigmentation [R=301,L]
+
+  # 38-41 & 58: Advanced Dentistry
+  RewriteRule ^ems-gbt-teeth-cleaning\.html$ /advanced-dentistry/ems-gbt-airflow-teeth-cleaning [R=301,L]
+  RewriteRule ^microscopic-root-canal-treatment\.html$ /advanced-dentistry/microscopic-root-canal [R=301,L]
+  RewriteRule ^single-sitting-root-canal-treatment\.html$ /advanced-dentistry/single-sitting-root-canal [R=301,L]
+  RewriteRule ^bone-grafting-and-sinus-lift-for-implants\.html$ /advanced-dentistry/sinus-lift-surgery [R=301,L]
+  RewriteRule ^conscious-sedation\.html$ /advanced-dentistry/conscious-sedation [R=301,L]
+
+  # 42-57: Clinic Pages
+  RewriteRule ^about-us\.html$ /about [R=301,L]
+  RewriteRule ^dr-shikha-goel\.html$ /about/team [R=301,L]
+  RewriteRule ^dr-parag-gupta\.html$ /about/team [R=301,L]
+  RewriteRule ^dr-akansha-uniyal\.html$ /about/team [R=301,L]
+  RewriteRule ^dr-ambika-sharma\.html$ /about/team [R=301,L]
+  RewriteRule ^dr-sanchaita-kohli\.html$ /about/team [R=301,L]
+  RewriteRule ^dr-nisheet-sharma\.html$ /about/team [R=301,L]
+  RewriteRule ^dental-technology\.html$ /about/technology [R=301,L]
+  RewriteRule ^dental-treatment-fees\.html$ /fees [R=301,L]
+  RewriteRule ^treatment-cases\.html$ /gallery [R=301,L]
+  RewriteRule ^infection-control\.html$ /about/sterilization [R=301,L]
+  RewriteRule ^patients-charter\.html$ /about/credibility [R=301,L]
+  RewriteRule ^dental-treatments\.html$ /treatments [R=301,L]
+  RewriteRule ^contact-us\.html$ /contact [R=301,L]
+  RewriteRule ^get-location\.html$ /contact [R=301,L]
+  RewriteRule ^online-dental-consultation\.html$ /contact [R=301,L]
+</IfModule>

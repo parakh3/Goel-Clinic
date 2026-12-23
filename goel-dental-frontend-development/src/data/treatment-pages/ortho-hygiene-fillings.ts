@@ -1120,9 +1120,7 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
   related: {
     eyebrow: "SENSITIVE TEETH, BRACES, VENEERS OR IMPLANTS?",
     heading: "Looking for an Ultra-Gentle Cleaning Option?",
-    intro: {
-      strike: "You may also like to know about our advanced, warm-water airflow cleaning method:",
-    },
+    intro: "You may also like to know about our advanced, warm-water airflow cleaning method:",
     links: [
       {
         badge: "Warm-Water Swiss Biofilm Care",

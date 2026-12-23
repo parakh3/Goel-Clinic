@@ -1,19 +1,25 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 import {
+  Activity,
   ArrowUpRight,
   Check,
   CheckCircle2,
-  ChevronDown,
+  Clock,
+  Crown,
+  Droplets,
+  Info,
   Loader2,
-  Lock,
   Minus,
   Plus,
   ShieldCheck,
+  Smile,
   Sparkles,
-  Unlock,
+  Wrench,
   X,
 } from "lucide-react";
 import {
@@ -22,11 +28,14 @@ import {
   CURRENCY_META,
   formatMoney,
   formatMoneyRange,
+  getVeneerPricing,
   IMPLANT_BRANDS,
   IMPLANT_CROWNS,
   INITIAL_ESTIMATOR_STATE,
   LAB_CROWN_OPTIONS,
   MAX_ESTIMATOR_SELECTIONS,
+  VENEER_OPTIONS,
+  VENEER_TIER_ORDER,
   type EstimatorCurrency,
   type EstimatorItemId,
   type EstimatorState,
@@ -104,71 +113,114 @@ function Stepper({
 
 interface ItemMeta {
   id: EstimatorItemId;
-  num: string;
+  category: string;
   title: string;
   subtitle: string;
+  accent: string;
+  bg: string;
+  border: string;
+  icon: LucideIcon;
 }
 
+// Styled cleanly after our Advanced Dentistry cluster cards (zero prices, zero lock icons)
 const ESTIMATOR_CATALOG: ItemMeta[] = [
   {
     id: "cleaning",
-    num: "01",
+    category: "Preventive Care",
     title: "Teeth Cleaning",
-    subtitle: "Ultrasonic Scaling or Swiss EMS GBT Airflow",
+    subtitle: "Ultrasonic Scaling or Swiss EMS GBT",
+    accent: "#127c42",
+    bg: "#eef9f2",
+    border: "#bde2cb",
+    icon: Droplets,
   },
   {
     id: "whitening",
-    num: "02",
+    category: "Cosmetic",
     title: "Teeth Whitening",
-    subtitle: "Pola Office · Philips Dash · Zoom! WhiteSpeed LED",
+    subtitle: "Pola Office · Philips Dash · Zoom! LED",
+    accent: "#9b5e00",
+    bg: "#fef7e6",
+    border: "#ecd396",
+    icon: Sparkles,
   },
   {
     id: "braces",
-    num: "03",
-    title: "Clear Aligners / Dental Braces",
+    category: "Orthodontics",
+    title: "Aligners & Braces",
     subtitle: "Metal · Ceramic · Novoalign · Invisalign®",
+    accent: "#5d3587",
+    bg: "#f5effc",
+    border: "#d7c5ec",
+    icon: Smile,
   },
   {
     id: "rct",
-    num: "04",
-    title: "Root Canal Treatment (RCT)",
-    subtitle: "Standard Rotary or 25× Microscopic · up to 20 teeth",
+    category: "Endodontics",
+    title: "Root Canal (RCT)",
+    subtitle: "Rotary or 25× Microscopic · up to 20 teeth",
+    accent: "#a83c17",
+    bg: "#fff3eb",
+    border: "#f0c7b0",
+    icon: Activity,
   },
   {
     id: "crown",
-    num: "05",
-    title: "Dental Crown / Tooth Cap",
-    subtitle: "PFM · Lab Zirconia / 3M™ · Same-Day CEREC",
+    category: "Restorative",
+    title: "Dental Crowns",
+    subtitle: "PFM · Lab Zirconia / 3M™ · CEREC",
+    accent: "#155091",
+    bg: "#edf4fc",
+    border: "#bfd8f1",
+    icon: Crown,
   },
   {
     id: "veneers",
-    num: "06",
-    title: "Porcelain / CAD/CAM Veneers & Bonding",
-    subtitle: "Composite or E.max Porcelain · multi-tooth smile makeover",
+    category: "Smile Design",
+    title: "Veneers & Bonding",
+    subtitle: "Bonding · Composite · CEREC & Lab Emax",
+    accent: "#9d174d",
+    bg: "#fdf0f5",
+    border: "#f2c6d8",
+    icon: Sparkles,
   },
   {
     id: "filling",
-    num: "07",
-    title: "Tooth-Colored Filling",
-    subtitle: "Adults · Kids · Microscopic composite fillings",
+    category: "Tooth Repair",
+    title: "Tooth Fillings",
+    subtitle: "Adults · Kids · Microscopic composite",
+    accent: "#0f766e",
+    bg: "#ebf8f6",
+    border: "#b3e0da",
+    icon: Wrench,
   },
   {
     id: "implant",
-    num: "08",
-    title: "Dental Implant + Implant Crown",
-    subtitle: "Israel · Korean · Swiss · German + Crown choice",
+    category: "Implantology",
+    title: "Dental Implants",
+    subtitle: "Israel · Korean · Swiss · German + Crown",
+    accent: "#0b2b4a",
+    bg: "#eef2f7",
+    border: "#c2cfde",
+    icon: ShieldCheck,
   },
 ];
 
+// Clean inclusion copy without rupee numbers on the left configurator side
+const CLEAN_BRACES_INCLUSIONS = {
+  fixed: BRACES_INCLUSIONS.fixed.map((s) => s.replace(/\s*\(worth [^)]+\)/i, "")),
+  aligners: BRACES_INCLUSIONS.aligners.map((s) => s.replace(/\s*\(worth [^)]+\)/i, "")),
+};
+
 export function SmileCostEstimator() {
   const [selected, setSelected] = useState<EstimatorItemId[]>([]);
-  const [expandedId, setExpandedId] = useState<EstimatorItemId | null>(null);
+  const [activeConfigId, setActiveConfigId] = useState<EstimatorItemId | null>(null);
   const [state, setState] = useState<EstimatorState>(INITIAL_ESTIMATOR_STATE);
   const [currency, setCurrency] = useState<EstimatorCurrency>("INR");
   const [limitNotice, setLimitNotice] = useState("");
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
 
-  // Unlock popup modal state
+  // Unlock form popup modal (triggered cleanly when user requests their estimate)
   const storedUnlocked = useSyncExternalStore(
     subscribeUnlock,
     getUnlockSnapshot,
@@ -177,7 +229,6 @@ export function SmileCostEstimator() {
   const [localUnlocked, setLocalUnlocked] = useState(false);
   const unlocked = storedUnlocked || localUnlocked;
   const [gateModalOpen, setGateModalOpen] = useState(false);
-  const [pendingItemId, setPendingItemId] = useState<EstimatorItemId | null>(null);
   const [gateName, setGateName] = useState("");
   const [gateCountry, setGateCountry] = useState("+91");
   const [gatePhone, setGatePhone] = useState("");
@@ -187,6 +238,7 @@ export function SmileCostEstimator() {
   const loadedAtRef = useRef<number>(0);
 
   const { openBookingModal } = useBookingModal();
+  const configRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -202,55 +254,46 @@ export function SmileCostEstimator() {
     return () => window.removeEventListener("keydown", onKey);
   }, [gateModalOpen]);
 
-  const openUnlockModal = (itemId: EstimatorItemId | null = null) => {
-    setPendingItemId(itemId);
-    setGateError("");
-    setGateModalOpen(true);
-    trackEvent("estimator_gate_open", { trigger_item: itemId ?? "summary_button" });
+  const handleCardClick = (id: EstimatorItemId) => {
+    setLimitNotice("");
+    if (selected.includes(id)) {
+      if (activeConfigId === id) {
+        setActiveConfigId(null);
+      } else {
+        setActiveConfigId(id);
+        requestAnimationFrame(() =>
+          configRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+        );
+      }
+      return;
+    }
+
+    if (selected.length >= MAX_ESTIMATOR_SELECTIONS) {
+      setLimitNotice(
+        `You can combine up to ${MAX_ESTIMATOR_SELECTIONS} treatments per estimate. Use "Need a Custom Quote?" below for full-mouth plans.`
+      );
+      return;
+    }
+
+    setSelected((prev) => [...prev, id]);
+    setActiveConfigId(id);
+    trackEvent("estimator_toggle", { item: id });
+    requestAnimationFrame(() =>
+      configRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+    );
   };
 
-  const toggleItem = (id: EstimatorItemId) => {
-    if (!unlocked) {
-      openUnlockModal(id);
-      return;
-    }
+  const removeItem = (id: EstimatorItemId) => {
     setLimitNotice("");
-    setSelected((prev) => {
-      if (prev.includes(id)) {
-        if (expandedId === id) setExpandedId(null);
-        return prev.filter((item) => item !== id);
-      }
-      if (prev.length >= MAX_ESTIMATOR_SELECTIONS) {
-        setLimitNotice(
-          `You can combine up to ${MAX_ESTIMATOR_SELECTIONS} treatments per estimate. Use "Need a Custom Quote?" below for full-mouth plans.`
-        );
-        return prev;
-      }
-      setExpandedId(id);
-      trackEvent("estimator_toggle", { item: id });
-      return [...prev, id];
-    });
+    setSelected((prev) => prev.filter((x) => x !== id));
+    if (activeConfigId === id) setActiveConfigId(null);
   };
 
-  const handleRowExpand = (id: EstimatorItemId) => {
-    if (!unlocked) {
-      openUnlockModal(id);
-      return;
-    }
-    setLimitNotice("");
-    if (!selected.includes(id)) {
-      if (selected.length >= MAX_ESTIMATOR_SELECTIONS) {
-        setLimitNotice(
-          `You can combine up to ${MAX_ESTIMATOR_SELECTIONS} treatments per estimate. Use "Need a Custom Quote?" below for full-mouth plans.`
-        );
-        return;
-      }
-      setSelected((prev) => [...prev, id]);
-      setExpandedId(id);
-      trackEvent("estimator_toggle", { item: id });
-      return;
-    }
-    setExpandedId((prev) => (prev === id ? null : id));
+  const editItem = (id: EstimatorItemId) => {
+    setActiveConfigId(id);
+    requestAnimationFrame(() =>
+      configRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+    );
   };
 
   const addCleaningQuick = (tier: "ultrasonic" | "ems-gbt") => {
@@ -265,7 +308,7 @@ export function SmileCostEstimator() {
       }
       return [...prev, "cleaning"];
     });
-    setExpandedId("cleaning");
+    setActiveConfigId("cleaning");
   };
 
   const summary = useMemo(() => computeEstimatorSummary(selected, state), [selected, state]);
@@ -278,16 +321,10 @@ export function SmileCostEstimator() {
   const totalSavings = summary.totalDiscount + consultSaving;
   const countryCfg = COUNTRY_CODES.find((c) => c.code === gateCountry) ?? COUNTRY_CODES[0];
 
-  const removeItem = (id: EstimatorItemId) => {
-    setLimitNotice("");
-    setSelected((prev) => prev.filter((x) => x !== id));
-    if (expandedId === id) setExpandedId(null);
-  };
-
-  const editItem = (id: EstimatorItemId) => {
-    setExpandedId(id);
-    const el = document.getElementById(`gd-est-card-${id}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  const openUnlockModal = () => {
+    setGateError("");
+    setGateModalOpen(true);
+    trackEvent("estimator_gate_open", { selected_count: selected.length });
   };
 
   const handleUnlock = async (e: React.FormEvent) => {
@@ -326,7 +363,10 @@ export function SmileCostEstimator() {
       }
 
       const attr = getAttributionParams();
-      const targetMeta = ESTIMATOR_CATALOG.find((c) => c.id === pendingItemId);
+      const planLabel =
+        summary.lines.length > 0
+          ? summary.lines.map((l) => l.label).join(" + ")
+          : "General Consultation";
 
       await fetch("/api/leads", {
         method: "POST",
@@ -337,8 +377,11 @@ export function SmileCostEstimator() {
           countryCode: gateCountry,
           mobile: phoneCheck.digits,
           email: trimmedEmail,
-          treatment: targetMeta ? `Fee Estimator — ${targetMeta.title}` : "2026 Fee Estimator Unlock",
-          message: `Unlocked 2026 Fee Estimator${targetMeta ? ` (clicked ${targetMeta.title})` : ""}`,
+          treatment: `2026 Fee Estimator (${selected.length} items)`,
+          message: `${planLabel} | Est: ${formatMoneyRange(summary.finalMin, summary.finalMax, "INR")}`.slice(
+            0,
+            390
+          ),
           loadedAt: loadedAtRef.current,
           website_url: "",
           ...attr,
@@ -351,82 +394,17 @@ export function SmileCostEstimator() {
         window.sessionStorage.setItem(UNLOCK_STORAGE_KEY, "1");
         window.dispatchEvent(new Event(UNLOCK_EVENT));
       } catch {
-        // Ignore storage access errors
+        // Ignore storage errors
       }
-
-      // Seamlessly select and expand whichever treatment the user clicked
-      if (pendingItemId) {
-        setSelected((prev) =>
-          prev.includes(pendingItemId) || prev.length >= MAX_ESTIMATOR_SELECTIONS
-            ? prev
-            : [...prev, pendingItemId]
-        );
-        setExpandedId(pendingItemId);
-        setPendingItemId(null);
-      }
-
-      trackEvent("estimator_unlock", { trigger_item: pendingItemId ?? "summary_button" });
+      trackEvent("estimator_unlock", { items: selected.length, total_min: summary.finalMin });
+      requestAnimationFrame(() =>
+        summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+      );
     } catch {
       setGateError("Could not verify details right now. Please try again.");
     } finally {
       setGateBusy(false);
     }
-  };
-
-  const getHeaderPrice = (id: EstimatorItemId): string => {
-    if (id === "cleaning") {
-      if (state.cleaning.tier === "ultrasonic") return formatMoneyRange(1800, 2500, currency);
-      if (state.cleaning.gbtPeopleMode === "3+") return `${formatMoney(6500, currency)} / person`;
-      if (state.cleaning.gbtPeopleMode === "2") return formatMoney(14000, currency);
-      return formatMoney(8000, currency);
-    }
-    if (id === "whitening") {
-      return formatMoney(
-        state.whitening.tier === "pola" ? 6000 : state.whitening.tier === "dash" ? 8000 : 18000,
-        currency
-      );
-    }
-    if (id === "braces") {
-      if (state.braces.tier === "metal") return formatMoneyRange(35000, 40000, currency);
-      if (state.braces.tier === "ceramic") return formatMoneyRange(45000, 50000, currency);
-      if (state.braces.tier === "novoalign") return formatMoneyRange(80000, 130000, currency);
-      return `Up to ${formatMoney(250000, currency)}`;
-    }
-    if (id === "rct") {
-      if (state.rct.tier === "rotary") {
-        const zp =
-          state.rct.toothZone === "front" ? 4500 : state.rct.toothZone === "premolar" ? 5500 : 6500;
-        return formatMoney(zp * state.rct.qty, currency);
-      }
-      const [lo, hi] = state.rct.microCase === "routine" ? [8000, 10000] : [10000, 12000];
-      return formatMoneyRange(lo * state.rct.qty, hi * state.rct.qty, currency);
-    }
-    if (id === "crown") {
-      const cr = state.crown;
-      const unit =
-        cr.tier === "pfm"
-          ? 6500
-          : cr.tier === "lab-zirconia"
-            ? LAB_CROWN_OPTIONS[cr.labOption].price
-            : 14000;
-      return formatMoney(unit * cr.qty, currency);
-    }
-    if (id === "veneers") {
-      const [lo, hi] = state.veneers.tier === "composite" ? [8000, 8000] : [14000, 18000];
-      return formatMoneyRange(lo * state.veneers.qty, hi * state.veneers.qty, currency);
-    }
-    if (id === "filling") {
-      const map = {
-        adult: [1200, 2500],
-        kids: [1500, 2000],
-        microscopic: [2500, 4000],
-      };
-      const [lo, hi] = map[state.filling.tier];
-      return formatMoneyRange(lo * state.filling.qty, hi * state.filling.qty, currency);
-    }
-    // implant
-    const unit = IMPLANT_BRANDS[state.implant.brand].price + IMPLANT_CROWNS[state.implant.crown].price;
-    return formatMoney(unit * state.implant.qty, currency);
   };
 
   const getSelectedTag = (id: EstimatorItemId): string | null => {
@@ -455,500 +433,646 @@ export function SmileCostEstimator() {
             : "Invisalign®";
     }
     if (id === "rct") {
-      return state.rct.tier === "rotary"
-        ? `Rotary · ${state.rct.qty} ${state.rct.qty > 1 ? "teeth" : "tooth"}`
-        : `Microscopic · ${state.rct.qty} ${state.rct.qty > 1 ? "teeth" : "tooth"}`;
+      return `${state.rct.tier === "rotary" ? "Rotary" : "Microscopic"} · ${state.rct.qty} ${state.rct.qty > 1 ? "teeth" : "tooth"}`;
     }
     if (id === "crown") {
-      return `${state.crown.tier === "pfm" ? "PFM" : state.crown.tier === "cerec" ? "CEREC" : "Lab/3M"} · ${state.crown.qty} ${state.crown.qty > 1 ? "crowns" : "crown"}`;
+      return `${state.crown.tier === "pfm" ? "PFM" : state.crown.tier === "cerec" ? "CEREC" : "Lab / 3M"} · ${state.crown.qty} ${state.crown.qty > 1 ? "crowns" : "crown"}`;
     }
     if (id === "veneers") {
-      return `${state.veneers.tier === "composite" ? "Composite" : "E.max"} · ${state.veneers.qty} ${state.veneers.qty > 1 ? "teeth" : "tooth"}`;
+      const opt = VENEER_OPTIONS[state.veneers.tier];
+      return `${opt.shortName} · ${state.veneers.qty} ${state.veneers.qty > 1 ? "teeth" : "tooth"}`;
     }
     if (id === "filling") {
-      return `${state.filling.tier} · ${state.filling.qty} ${state.filling.qty > 1 ? "teeth" : "tooth"}`;
+      const lbl =
+        state.filling.tier === "adult"
+          ? "Adults"
+          : state.filling.tier === "kids"
+            ? "Kids"
+            : "Microscopic";
+      return `${lbl} · ${state.filling.qty} ${state.filling.qty > 1 ? "teeth" : "tooth"}`;
     }
     return `${IMPLANT_BRANDS[state.implant.brand].origin} · ${state.implant.qty} implant${state.implant.qty > 1 ? "s" : ""}`;
   };
 
-  const renderPanelBody = (id: EstimatorItemId) => {
-    if (id === "cleaning") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-seg gd-est-seg-2">
+  // Left-side configurator intentionally displays ZERO prices (all calculations live in Summary)
+  const renderConfigurator = (id: EstimatorItemId) => {
+    const meta = ESTIMATOR_CATALOG.find((c) => c.id === id)!;
+    const Icon = meta.icon;
+
+    return (
+      <div
+        ref={configRef}
+        className="gd-est-config-box"
+        style={{ borderColor: meta.border }}
+        aria-label={`Customize ${meta.title}`}
+      >
+        <div
+          className="gd-est-config-head"
+          style={{ background: meta.bg, color: meta.accent, borderBottomColor: meta.border }}
+        >
+          <span className="gd-est-config-title">
+            <Icon size={15} aria-hidden="true" />
+            <span>Customize: {meta.title}</span>
+          </span>
+          <div className="gd-est-config-actions">
             <button
               type="button"
-              className={state.cleaning.tier === "ultrasonic" ? "active" : undefined}
-              onClick={() =>
-                setState((p) => ({ ...p, cleaning: { ...p.cleaning, tier: "ultrasonic" } }))
-              }
+              className="gd-est-cfg-remove"
+              onClick={() => removeItem(id)}
             >
-              Ultrasonic Scaling ({formatMoneyRange(1800, 2500, currency)})
+              Remove
             </button>
             <button
               type="button"
-              className={state.cleaning.tier === "ems-gbt" ? "active" : undefined}
-              onClick={() =>
-                setState((p) => ({ ...p, cleaning: { ...p.cleaning, tier: "ems-gbt" } }))
-              }
+              className="gd-est-cfg-done"
+              onClick={() => setActiveConfigId(null)}
             >
-              Swiss EMS GBT ({formatMoney(8000, currency)})
+              Done
             </button>
           </div>
+        </div>
 
-          {state.cleaning.tier === "ems-gbt" && (
-            <div className="gd-est-subrow">
-              <span className="gd-est-sublabel">Number of people:</span>
-              <div className="gd-est-mini-seg">
-                {(["1", "2", "3+"] as const).map((m) => (
+        <div className="gd-est-config-body">
+          {id === "cleaning" && (
+            <>
+              <div className="gd-est-seg gd-est-seg-2">
+                <button
+                  type="button"
+                  className={state.cleaning.tier === "ultrasonic" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, cleaning: { ...p.cleaning, tier: "ultrasonic" } }))
+                  }
+                >
+                  Ultrasonic Scaling &amp; Polishing
+                </button>
+                <button
+                  type="button"
+                  className={state.cleaning.tier === "ems-gbt" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, cleaning: { ...p.cleaning, tier: "ems-gbt" } }))
+                  }
+                >
+                  Swiss EMS GBT Airflow
+                </button>
+              </div>
+              {state.cleaning.tier === "ems-gbt" && (
+                <div className="gd-est-subrow">
+                  <span className="gd-est-sublabel">Number of people:</span>
+                  <div className="gd-est-mini-seg">
+                    {(["1", "2", "3+"] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className={state.cleaning.gbtPeopleMode === m ? "active" : undefined}
+                        onClick={() =>
+                          setState((p) => ({
+                            ...p,
+                            cleaning: { ...p.cleaning, gbtPeopleMode: m },
+                          }))
+                        }
+                      >
+                        {m === "1" ? "1 Person" : m === "2" ? "2 People" : "3 & +"}
+                      </button>
+                    ))}
+                  </div>
+                  {state.cleaning.gbtPeopleMode === "3+" && (
+                    <Stepper
+                      label="number of people"
+                      value={state.cleaning.gbtPeopleCount}
+                      min={3}
+                      max={10}
+                      onChange={(n) =>
+                        setState((p) => ({
+                          ...p,
+                          cleaning: { ...p.cleaning, gbtPeopleCount: n },
+                        }))
+                      }
+                    />
+                  )}
+                  <p className="gd-est-hint">
+                    {state.cleaning.gbtPeopleMode === "1"
+                      ? "Individual warm-water Guided Biofilm Therapy session."
+                      : state.cleaning.gbtPeopleMode === "2"
+                        ? "Duo group privilege applied automatically in your summary."
+                        : "Group privilege rate per person applied automatically in your summary."}
+                  </p>
+                </div>
+              )}
+            </>
+          )}
+
+          {id === "whitening" && (
+            <>
+              <div className="gd-est-seg gd-est-seg-3">
+                {(
+                  [
+                    ["pola", "Pola Office"],
+                    ["dash", "Philips Dash"],
+                    ["zoom", "Philips Zoom! LED"],
+                  ] as const
+                ).map(([tier, label]) => (
                   <button
-                    key={m}
+                    key={tier}
                     type="button"
-                    className={state.cleaning.gbtPeopleMode === m ? "active" : undefined}
-                    onClick={() =>
-                      setState((p) => ({
-                        ...p,
-                        cleaning: { ...p.cleaning, gbtPeopleMode: m },
-                      }))
-                    }
+                    className={state.whitening.tier === tier ? "active" : undefined}
+                    onClick={() => setState((p) => ({ ...p, whitening: { tier } }))}
                   >
-                    {m === "1" ? "1 Person" : m === "2" ? "2 People" : "3 & +"}
+                    {label}
                   </button>
                 ))}
               </div>
-              {state.cleaning.gbtPeopleMode === "3+" && (
-                <Stepper
-                  label="number of people"
-                  value={state.cleaning.gbtPeopleCount}
-                  min={3}
-                  max={10}
-                  onChange={(n) =>
-                    setState((p) => ({
-                      ...p,
-                      cleaning: { ...p.cleaning, gbtPeopleCount: n },
-                    }))
-                  }
-                />
+              {!selected.includes("cleaning") && (
+                <div className="gd-est-upsell">
+                  <span>Pair with Teeth Cleaning for automatic combo savings:</span>
+                  <div className="gd-est-upsell-btns">
+                    <button type="button" onClick={() => addCleaningQuick("ultrasonic")}>
+                      + Add Ultrasonic Scaling
+                    </button>
+                    <button type="button" onClick={() => addCleaningQuick("ems-gbt")}>
+                      + Add Swiss EMS GBT
+                    </button>
+                  </div>
+                </div>
               )}
-              <p className="gd-est-hint">
-                {state.cleaning.gbtPeopleMode === "1"
-                  ? `Individual session: ${formatMoney(8000, currency)}.`
-                  : state.cleaning.gbtPeopleMode === "2"
-                    ? `Duo rate: ${formatMoney(7000, currency)}/person (${formatMoney(14000, currency)} total — saving ${formatMoney(2000, currency)}!).`
-                    : `Group rate: ${formatMoney(6500, currency)}/person — saving ${formatMoney(1500, currency)} per person!`}
-              </p>
-            </div>
+            </>
           )}
-        </div>
-      );
-    }
 
-    if (id === "whitening") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-seg gd-est-seg-3">
-            {(
-              [
-                ["pola", "Pola Office", 6000],
-                ["dash", "Philips Dash", 8000],
-                ["zoom", "Zoom! LED", 18000],
-              ] as const
-            ).map(([tier, label, price]) => (
-              <button
-                key={tier}
-                type="button"
-                className={state.whitening.tier === tier ? "active" : undefined}
-                onClick={() => setState((p) => ({ ...p, whitening: { tier } }))}
-              >
-                {label} ({formatMoney(price, currency)})
-              </button>
-            ))}
-          </div>
+          {id === "braces" && (
+            <>
+              <div className="gd-est-seg gd-est-seg-2">
+                {(
+                  [
+                    ["metal", "Metal Braces"],
+                    ["ceramic", "Ceramic Braces"],
+                    ["novoalign", "Novoalign Clear Aligners"],
+                    ["invisalign", "Invisalign® Clear Aligners"],
+                  ] as const
+                ).map(([tier, label]) => (
+                  <button
+                    key={tier}
+                    type="button"
+                    className={state.braces.tier === tier ? "active" : undefined}
+                    onClick={() => setState((p) => ({ ...p, braces: { tier } }))}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="gd-est-inclusions">
+                <strong>Included in this package:</strong>
+                <ul>
+                  {(state.braces.tier === "metal" || state.braces.tier === "ceramic"
+                    ? CLEAN_BRACES_INCLUSIONS.fixed
+                    : CLEAN_BRACES_INCLUSIONS.aligners
+                  ).map((inc) => (
+                    <li key={inc}>
+                      <CheckCircle2 size={13} aria-hidden="true" /> {inc}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
 
-          {!selected.includes("cleaning") && (
-            <div className="gd-est-upsell">
-              <span>Pair with cleaning for instant combo savings:</span>
-              <div className="gd-est-upsell-btns">
-                <button type="button" onClick={() => addCleaningQuick("ultrasonic")}>
-                  + Ultrasonic Scaling (Save {formatMoney(1000, currency)})
+          {id === "rct" && (
+            <>
+              <div className="gd-est-subrow gd-est-stepper-line">
+                <span className="gd-est-sublabel">Number of teeth (up to 20):</span>
+                <Stepper
+                  label="RCT teeth"
+                  value={state.rct.qty}
+                  min={1}
+                  max={20}
+                  onChange={(qty) => setState((p) => ({ ...p, rct: { ...p.rct, qty } }))}
+                />
+              </div>
+              <div className="gd-est-seg gd-est-seg-2">
+                <button
+                  type="button"
+                  className={state.rct.tier === "rotary" ? "active" : undefined}
+                  onClick={() => setState((p) => ({ ...p, rct: { ...p.rct, tier: "rotary" } }))}
+                >
+                  Standard Rotary RCT
                 </button>
-                <button type="button" onClick={() => addCleaningQuick("ems-gbt")}>
-                  + EMS GBT (Save {formatMoney(2500, currency)})
+                <button
+                  type="button"
+                  className={state.rct.tier === "microscopic" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, rct: { ...p.rct, tier: "microscopic" } }))
+                  }
+                >
+                  25× Microscopic RCT
                 </button>
               </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    if (id === "braces") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-seg gd-est-seg-2">
-            {(
-              [
-                ["metal", `Metal Braces · ${formatMoneyRange(35000, 40000, currency)}`],
-                ["ceramic", `Ceramic Braces · ${formatMoneyRange(45000, 50000, currency)}`],
-                ["novoalign", `Novoalign · ${formatMoneyRange(80000, 130000, currency)}`],
-                ["invisalign", `Invisalign® · Up to ${formatMoney(250000, currency)}`],
-              ] as const
-            ).map(([tier, label]) => (
-              <button
-                key={tier}
-                type="button"
-                className={state.braces.tier === tier ? "active" : undefined}
-                onClick={() => setState((p) => ({ ...p, braces: { tier } }))}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="gd-est-inclusions">
-            <strong>Included in this package price:</strong>
-            <ul>
-              {(state.braces.tier === "metal" || state.braces.tier === "ceramic"
-                ? BRACES_INCLUSIONS.fixed
-                : BRACES_INCLUSIONS.aligners
-              ).map((inc) => (
-                <li key={inc}>
-                  <CheckCircle2 size={13} aria-hidden="true" /> {inc}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      );
-    }
-
-    if (id === "rct") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-subrow gd-est-stepper-line">
-            <span className="gd-est-sublabel">Number of teeth (up to 20):</span>
-            <Stepper
-              label="RCT teeth"
-              value={state.rct.qty}
-              min={1}
-              max={20}
-              onChange={(qty) => setState((p) => ({ ...p, rct: { ...p.rct, qty } }))}
-            />
-          </div>
-          <div className="gd-est-seg gd-est-seg-2">
-            <button
-              type="button"
-              className={state.rct.tier === "rotary" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, rct: { ...p.rct, tier: "rotary" } }))}
-            >
-              Standard Rotary
-            </button>
-            <button
-              type="button"
-              className={state.rct.tier === "microscopic" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, rct: { ...p.rct, tier: "microscopic" } }))}
-            >
-              25× Microscopic
-            </button>
-          </div>
-
-          {state.rct.tier === "rotary" ? (
-            <div className="gd-est-seg gd-est-seg-3">
-              {(
-                [
-                  ["front", "Front Teeth", 4500],
-                  ["premolar", "Premolars", 5500],
-                  ["molar", "Molars", 6500],
-                ] as const
-              ).map(([zone, label, price]) => (
-                <button
-                  key={zone}
-                  type="button"
-                  className={state.rct.toothZone === zone ? "active" : undefined}
-                  onClick={() => setState((p) => ({ ...p, rct: { ...p.rct, toothZone: zone } }))}
-                >
-                  {label} ({formatMoney(price, currency)})
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="gd-est-seg gd-est-seg-2">
-              <button
-                type="button"
-                className={state.rct.microCase === "routine" ? "active" : undefined}
-                onClick={() =>
-                  setState((p) => ({ ...p, rct: { ...p.rct, microCase: "routine" } }))
-                }
-              >
-                Routine / Missed Canals ({formatMoneyRange(8000, 10000, currency)})
-              </button>
-              <button
-                type="button"
-                className={state.rct.microCase === "retreat" ? "active" : undefined}
-                onClick={() =>
-                  setState((p) => ({ ...p, rct: { ...p.rct, microCase: "retreat" } }))
-                }
-              >
-                Broken File / Re-RCT ({formatMoneyRange(10000, 12000, currency)})
-              </button>
-            </div>
-          )}
-
-          <p className="gd-est-hint">
-            No hidden cost — includes in-process digital X-rays (RVG) till final filling. Crown charges
-            extra as per choice of crown.
-          </p>
-        </div>
-      );
-    }
-
-    if (id === "crown") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-subrow gd-est-stepper-line">
-            <span className="gd-est-sublabel">Number of crowns (up to 20):</span>
-            <Stepper
-              label="crowns"
-              value={state.crown.qty}
-              min={1}
-              max={20}
-              onChange={(qty) => setState((p) => ({ ...p, crown: { ...p.crown, qty } }))}
-            />
-          </div>
-          <div className="gd-est-seg gd-est-seg-3">
-            <button
-              type="button"
-              className={state.crown.tier === "pfm" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, crown: { ...p.crown, tier: "pfm" } }))}
-            >
-              PFM ({formatMoney(6500, currency)})
-            </button>
-            <button
-              type="button"
-              className={state.crown.tier === "lab-zirconia" ? "active" : undefined}
-              onClick={() =>
-                setState((p) => ({ ...p, crown: { ...p.crown, tier: "lab-zirconia" } }))
-              }
-            >
-              Lab Zirconia / 3M™
-            </button>
-            <button
-              type="button"
-              className={state.crown.tier === "cerec" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, crown: { ...p.crown, tier: "cerec" } }))}
-            >
-              Same-Day CEREC ({formatMoney(14000, currency)})
-            </button>
-          </div>
-
-          {state.crown.tier === "lab-zirconia" && (
-            <select
-              className="gd-est-select"
-              aria-label="Select Lab Zirconia or 3M crown option"
-              value={state.crown.labOption}
-              onChange={(e) =>
-                setState((p) => ({
-                  ...p,
-                  crown: {
-                    ...p.crown,
-                    labOption: e.target.value as EstimatorState["crown"]["labOption"],
-                  },
-                }))
-              }
-            >
-              {(Object.keys(LAB_CROWN_OPTIONS) as Array<keyof typeof LAB_CROWN_OPTIONS>).map(
-                (key) => (
-                  <option key={key} value={key}>
-                    {LAB_CROWN_OPTIONS[key].label} — {formatMoney(LAB_CROWN_OPTIONS[key].price, currency)}
-                  </option>
-                )
+              {state.rct.tier === "rotary" ? (
+                <div className="gd-est-seg gd-est-seg-3">
+                  {(
+                    [
+                      ["front", "Front Teeth"],
+                      ["premolar", "Premolars"],
+                      ["molar", "Molars"],
+                    ] as const
+                  ).map(([zone, label]) => (
+                    <button
+                      key={zone}
+                      type="button"
+                      className={state.rct.toothZone === zone ? "active" : undefined}
+                      onClick={() =>
+                        setState((p) => ({ ...p, rct: { ...p.rct, toothZone: zone } }))
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="gd-est-seg gd-est-seg-2">
+                  <button
+                    type="button"
+                    className={state.rct.microCase === "routine" ? "active" : undefined}
+                    onClick={() =>
+                      setState((p) => ({ ...p, rct: { ...p.rct, microCase: "routine" } }))
+                    }
+                  >
+                    Routine / Missed Canals
+                  </button>
+                  <button
+                    type="button"
+                    className={state.rct.microCase === "retreat" ? "active" : undefined}
+                    onClick={() =>
+                      setState((p) => ({ ...p, rct: { ...p.rct, microCase: "retreat" } }))
+                    }
+                  >
+                    Broken File / Re-Root Canal
+                  </button>
+                </div>
               )}
-            </select>
+              <p className="gd-est-hint">
+                Includes in-process digital X-rays (RVG) till final filling. Crown charges extra as
+                per choice of crown.
+              </p>
+            </>
           )}
 
-          {state.crown.tier === "cerec" && (
-            <div className="gd-est-seg gd-est-seg-2">
-              <button
-                type="button"
-                className={state.crown.cerecOption === "ceramic-10" ? "active" : undefined}
-                onClick={() =>
-                  setState((p) => ({
-                    ...p,
-                    crown: { ...p.crown, cerecOption: "ceramic-10" },
-                  }))
-                }
-              >
-                Ceramic Crown (10 yrs) · {formatMoney(14000, currency)}
-              </button>
-              <button
-                type="button"
-                className={state.crown.cerecOption === "zirconia-10" ? "active" : undefined}
-                onClick={() =>
-                  setState((p) => ({
-                    ...p,
-                    crown: { ...p.crown, cerecOption: "zirconia-10" },
-                  }))
-                }
-              >
-                Zirconia Crown (10 yrs) · {formatMoney(14000, currency)}
-              </button>
-            </div>
+          {id === "crown" && (
+            <>
+              <div className="gd-est-subrow gd-est-stepper-line">
+                <span className="gd-est-sublabel">Number of crowns (up to 20):</span>
+                <Stepper
+                  label="crowns"
+                  value={state.crown.qty}
+                  min={1}
+                  max={20}
+                  onChange={(qty) => setState((p) => ({ ...p, crown: { ...p.crown, qty } }))}
+                />
+              </div>
+              <div className="gd-est-seg gd-est-seg-3">
+                <button
+                  type="button"
+                  className={state.crown.tier === "pfm" ? "active" : undefined}
+                  onClick={() => setState((p) => ({ ...p, crown: { ...p.crown, tier: "pfm" } }))}
+                >
+                  PFM Crown
+                </button>
+                <button
+                  type="button"
+                  className={state.crown.tier === "lab-zirconia" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, crown: { ...p.crown, tier: "lab-zirconia" } }))
+                  }
+                >
+                  Lab Zirconia / 3M™
+                </button>
+                <button
+                  type="button"
+                  className={state.crown.tier === "cerec" ? "active" : undefined}
+                  onClick={() => setState((p) => ({ ...p, crown: { ...p.crown, tier: "cerec" } }))}
+                >
+                  Same-Day CEREC
+                </button>
+              </div>
+              {state.crown.tier === "lab-zirconia" && (
+                <select
+                  className="gd-est-select"
+                  aria-label="Select Lab Zirconia or 3M crown option"
+                  value={state.crown.labOption}
+                  onChange={(e) =>
+                    setState((p) => ({
+                      ...p,
+                      crown: {
+                        ...p.crown,
+                        labOption: e.target.value as EstimatorState["crown"]["labOption"],
+                      },
+                    }))
+                  }
+                >
+                  {(Object.keys(LAB_CROWN_OPTIONS) as Array<keyof typeof LAB_CROWN_OPTIONS>).map(
+                    (key) => (
+                      <option key={key} value={key}>
+                        {LAB_CROWN_OPTIONS[key].label}
+                      </option>
+                    )
+                  )}
+                </select>
+              )}
+              {state.crown.tier === "cerec" && (
+                <div className="gd-est-seg gd-est-seg-2">
+                  <button
+                    type="button"
+                    className={state.crown.cerecOption === "ceramic-10" ? "active" : undefined}
+                    onClick={() =>
+                      setState((p) => ({
+                        ...p,
+                        crown: { ...p.crown, cerecOption: "ceramic-10" },
+                      }))
+                    }
+                  >
+                    Ceramic Crown (10 yrs warranty)
+                  </button>
+                  <button
+                    type="button"
+                    className={state.crown.cerecOption === "zirconia-10" ? "active" : undefined}
+                    onClick={() =>
+                      setState((p) => ({
+                        ...p,
+                        crown: { ...p.crown, cerecOption: "zirconia-10" },
+                      }))
+                    }
+                  >
+                    Zirconia Crown (10 yrs warranty)
+                  </button>
+                </div>
+              )}
+              {state.crown.tier !== "pfm" && state.crown.qty >= 4 && (
+                <p className="gd-est-hint gd-est-hint-ok">
+                  <Sparkles size={13} /> Multi-crown privilege eligible on 4+ crowns!
+                </p>
+              )}
+            </>
           )}
 
-          {state.crown.tier !== "pfm" && state.crown.qty >= 4 && (
-            <p className="gd-est-hint gd-est-hint-ok">
-              <Sparkles size={13} /> 5% multi-crown discount applied on 4+ crowns!
-            </p>
+          {id === "veneers" && (() => {
+            const vp = getVeneerPricing(state.veneers.tier, state.veneers.qty);
+            const sliderPct = ((vp.qty - 1) / 19) * 100;
+            const zonePresets = [
+              { n: 2, label: "2 Front" },
+              { n: 4, label: "4 Smile" },
+              { n: 6, label: "6 Upper" },
+              { n: 8, label: "8 Full" },
+              { n: 10, label: "10 Wide" },
+              { n: 12, label: "12 Both" },
+            ];
+            return (
+              <div className="gd-est-veneer-cfg">
+                <div className="gd-est-veneer-grid" role="radiogroup" aria-label="Select veneer or bonding option">
+                  {VENEER_TIER_ORDER.map((tierKey) => {
+                    const opt = VENEER_OPTIONS[tierKey];
+                    const active = state.veneers.tier === tierKey;
+                    return (
+                      <button
+                        key={tierKey}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        className={`gd-est-veneer-card${active ? " is-active" : ""}`}
+                        onClick={() =>
+                          setState((p) => ({ ...p, veneers: { ...p.veneers, tier: tierKey } }))
+                        }
+                      >
+                        <div className="gd-est-veneer-card-top">
+                          <strong>{opt.name}</strong>
+                          {opt.mostChosen && (
+                            <span className="gd-est-veneer-popular">Most Chosen</span>
+                          )}
+                        </div>
+                        <span className="gd-est-veneer-tagline">{opt.tagline}</span>
+                        <div className="gd-est-veneer-pills">
+                          <span>
+                            <Clock size={11} aria-hidden="true" /> {opt.turnaround}
+                          </span>
+                          <span>
+                            <ShieldCheck size={11} aria-hidden="true" /> {opt.warranty}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="gd-est-veneer-slider-block">
+                  <div className="gd-est-subrow gd-est-stepper-line">
+                    <span className="gd-est-sublabel">
+                      Number of teeth:{" "}
+                      <span className="gd-est-teeth-pill">
+                        {vp.qty} {vp.qty === 1 ? "Tooth" : "Teeth"}
+                      </span>
+                    </span>
+                    <Stepper
+                      label="veneers"
+                      value={vp.qty}
+                      min={1}
+                      max={20}
+                      onChange={(qty) =>
+                        setState((p) => ({ ...p, veneers: { ...p.veneers, qty } }))
+                      }
+                    />
+                  </div>
+
+                  <div className="gd-ven-presets" role="group" aria-label="Quick smile presets">
+                    {zonePresets.map((preset) => (
+                      <button
+                        key={preset.n}
+                        type="button"
+                        className={vp.qty === preset.n ? "active" : undefined}
+                        onClick={() =>
+                          setState((p) => ({ ...p, veneers: { ...p.veneers, qty: preset.n } }))
+                        }
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="gd-ven-range-wrap">
+                    <input
+                      type="range"
+                      min={1}
+                      max={20}
+                      step={1}
+                      value={vp.qty}
+                      aria-label="Number of teeth slider"
+                      className="gd-ven-range"
+                      style={{
+                        background: `linear-gradient(90deg, #ed741f 0%, #ed741f ${sliderPct}%, #d5dee8 ${sliderPct}%, #d5dee8 100%)`,
+                      }}
+                      onChange={(e) =>
+                        setState((p) => ({
+                          ...p,
+                          veneers: { ...p.veneers, qty: Number(e.target.value) },
+                        }))
+                      }
+                    />
+                    <div className="gd-ven-range-ticks" aria-hidden="true">
+                      {Array.from({ length: 20 }, (_, i) => (
+                        <span key={i + 1} className={vp.qty === i + 1 ? "is-curr" : undefined}>
+                          {i + 1}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {!vp.option.discountEligible ? (
+                  <p className="gd-ven-tier-hint is-info">
+                    <Info size={14} aria-hidden="true" />
+                    <span>
+                      10% &amp; 15% + FREE Custom Night Guard privileges apply exclusively to Emax
+                      Porcelain Veneers (CEREC or Lab-Pressed).
+                    </span>
+                  </p>
+                ) : vp.qty >= 6 ? (
+                  <p className="gd-ven-tier-hint is-success">
+                    <Sparkles size={14} aria-hidden="true" />
+                    <span>
+                      Maximum Privilege Unlocked: <strong>15% OFF + FREE Custom Night Guard</strong>{" "}
+                      — reveal estimate on the right!
+                    </span>
+                  </p>
+                ) : vp.qty >= 4 ? (
+                  <p className="gd-ven-tier-hint is-success">
+                    <Sparkles size={14} aria-hidden="true" />
+                    <span>
+                      <strong>10% Multi-Veneer Privilege Unlocked!</strong> Select 6+ teeth to
+                      upgrade to 15% OFF + a FREE Custom Night Guard.
+                    </span>
+                  </p>
+                ) : (
+                  <p className="gd-ven-tier-hint is-amber">
+                    <Sparkles size={14} aria-hidden="true" />
+                    <span>
+                      Select <strong>4+ teeth</strong> on Emax veneers for 10% OFF, or{" "}
+                      <strong>6+ teeth</strong> for 15% OFF + a FREE Custom Night Guard!
+                    </span>
+                  </p>
+                )}
+              </div>
+            );
+          })()}
+
+          {id === "filling" && (
+            <>
+              <div className="gd-est-subrow gd-est-stepper-line">
+                <span className="gd-est-sublabel">Number of teeth (up to 16):</span>
+                <Stepper
+                  label="fillings"
+                  value={state.filling.qty}
+                  min={1}
+                  max={16}
+                  onChange={(qty) => setState((p) => ({ ...p, filling: { ...p.filling, qty } }))}
+                />
+              </div>
+              <div className="gd-est-seg gd-est-seg-3">
+                <button
+                  type="button"
+                  className={state.filling.tier === "adult" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, filling: { ...p.filling, tier: "adult" } }))
+                  }
+                >
+                  Adults
+                </button>
+                <button
+                  type="button"
+                  className={state.filling.tier === "kids" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, filling: { ...p.filling, tier: "kids" } }))
+                  }
+                >
+                  Kids
+                </button>
+                <button
+                  type="button"
+                  className={state.filling.tier === "microscopic" ? "active" : undefined}
+                  onClick={() =>
+                    setState((p) => ({ ...p, filling: { ...p.filling, tier: "microscopic" } }))
+                  }
+                >
+                  Microscopic
+                </button>
+              </div>
+            </>
+          )}
+
+          {id === "implant" && (
+            <>
+              <div className="gd-est-subrow gd-est-stepper-line">
+                <span className="gd-est-sublabel">Number of implants (1–10):</span>
+                <Stepper
+                  label="implants"
+                  value={state.implant.qty}
+                  min={1}
+                  max={10}
+                  onChange={(qty) => setState((p) => ({ ...p, implant: { ...p.implant, qty } }))}
+                />
+              </div>
+              <div className="gd-est-two-selects">
+                <label>
+                  <span className="gd-est-sublabel">Select Implant</span>
+                  <select
+                    className="gd-est-select"
+                    value={state.implant.brand}
+                    onChange={(e) =>
+                      setState((p) => ({
+                        ...p,
+                        implant: {
+                          ...p.implant,
+                          brand: e.target.value as EstimatorState["implant"]["brand"],
+                        },
+                      }))
+                    }
+                  >
+                    {(Object.keys(IMPLANT_BRANDS) as Array<keyof typeof IMPLANT_BRANDS>).map(
+                      (k) => (
+                        <option key={k} value={k}>
+                          {IMPLANT_BRANDS[k].label}
+                        </option>
+                      )
+                    )}
+                  </select>
+                </label>
+                <label>
+                  <span className="gd-est-sublabel">Select Implant Crown</span>
+                  <select
+                    className="gd-est-select"
+                    value={state.implant.crown}
+                    onChange={(e) =>
+                      setState((p) => ({
+                        ...p,
+                        implant: {
+                          ...p.implant,
+                          crown: e.target.value as EstimatorState["implant"]["crown"],
+                        },
+                      }))
+                    }
+                  >
+                    {(Object.keys(IMPLANT_CROWNS) as Array<keyof typeof IMPLANT_CROWNS>).map(
+                      (k) => (
+                        <option key={k} value={k}>
+                          {IMPLANT_CROWNS[k].label}
+                        </option>
+                      )
+                    )}
+                  </select>
+                </label>
+              </div>
+              <p className="gd-est-hint">
+                Final estimate may vary if additional procedures are required (sinus lift, bone
+                grafting, CT-guided implant, etc.). Contact{" "}
+                <a href="tel:+919310207552">9310207552</a> for guidance.
+              </p>
+            </>
           )}
         </div>
-      );
-    }
-
-    if (id === "veneers") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-subrow gd-est-stepper-line">
-            <span className="gd-est-sublabel">Number of teeth (up to 20):</span>
-            <Stepper
-              label="veneers"
-              value={state.veneers.qty}
-              min={1}
-              max={20}
-              onChange={(qty) => setState((p) => ({ ...p, veneers: { ...p.veneers, qty } }))}
-            />
-          </div>
-          <div className="gd-est-seg gd-est-seg-2">
-            <button
-              type="button"
-              className={state.veneers.tier === "composite" ? "active" : undefined}
-              onClick={() =>
-                setState((p) => ({ ...p, veneers: { ...p.veneers, tier: "composite" } }))
-              }
-            >
-              CAD/CAM Composite ({formatMoney(8000, currency)})
-            </button>
-            <button
-              type="button"
-              className={state.veneers.tier === "emax" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, veneers: { ...p.veneers, tier: "emax" } }))}
-            >
-              E.max Porcelain ({formatMoneyRange(14000, 18000, currency)})
-            </button>
-          </div>
-          {state.veneers.qty >= 4 && (
-            <p className="gd-est-hint gd-est-hint-ok">
-              <Sparkles size={13} /> 10%+ Multi-Veneer Smile Makeover Privilege auto-applied!
-            </p>
-          )}
-        </div>
-      );
-    }
-
-    if (id === "filling") {
-      return (
-        <div className="gd-est-subpanel">
-          <div className="gd-est-subrow gd-est-stepper-line">
-            <span className="gd-est-sublabel">Number of teeth (up to 16):</span>
-            <Stepper
-              label="fillings"
-              value={state.filling.qty}
-              min={1}
-              max={16}
-              onChange={(qty) => setState((p) => ({ ...p, filling: { ...p.filling, qty } }))}
-            />
-          </div>
-          <div className="gd-est-seg gd-est-seg-3">
-            <button
-              type="button"
-              className={state.filling.tier === "adult" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, filling: { ...p.filling, tier: "adult" } }))}
-            >
-              Adults ({formatMoneyRange(1200, 2500, currency)})
-            </button>
-            <button
-              type="button"
-              className={state.filling.tier === "kids" ? "active" : undefined}
-              onClick={() => setState((p) => ({ ...p, filling: { ...p.filling, tier: "kids" } }))}
-            >
-              Kids ({formatMoneyRange(1500, 2000, currency)})
-            </button>
-            <button
-              type="button"
-              className={state.filling.tier === "microscopic" ? "active" : undefined}
-              onClick={() =>
-                setState((p) => ({ ...p, filling: { ...p.filling, tier: "microscopic" } }))
-              }
-            >
-              Microscopic ({formatMoneyRange(2500, 4000, currency)})
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="gd-est-subpanel">
-        <div className="gd-est-subrow gd-est-stepper-line">
-          <span className="gd-est-sublabel">Number of implants (1–10):</span>
-          <Stepper
-            label="implants"
-            value={state.implant.qty}
-            min={1}
-            max={10}
-            onChange={(qty) => setState((p) => ({ ...p, implant: { ...p.implant, qty } }))}
-          />
-        </div>
-        <div className="gd-est-two-selects">
-          <label>
-            <span className="gd-est-sublabel">Select Implant</span>
-            <select
-              className="gd-est-select"
-              value={state.implant.brand}
-              onChange={(e) =>
-                setState((p) => ({
-                  ...p,
-                  implant: {
-                    ...p.implant,
-                    brand: e.target.value as EstimatorState["implant"]["brand"],
-                  },
-                }))
-              }
-            >
-              {(Object.keys(IMPLANT_BRANDS) as Array<keyof typeof IMPLANT_BRANDS>).map((k) => (
-                <option key={k} value={k}>
-                  {IMPLANT_BRANDS[k].label} — {formatMoney(IMPLANT_BRANDS[k].price, currency)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="gd-est-sublabel">Select Implant Crown</span>
-            <select
-              className="gd-est-select"
-              value={state.implant.crown}
-              onChange={(e) =>
-                setState((p) => ({
-                  ...p,
-                  implant: {
-                    ...p.implant,
-                    crown: e.target.value as EstimatorState["implant"]["crown"],
-                  },
-                }))
-              }
-            >
-              {(Object.keys(IMPLANT_CROWNS) as Array<keyof typeof IMPLANT_CROWNS>).map((k) => (
-                <option key={k} value={k}>
-                  {IMPLANT_CROWNS[k].label} — {formatMoney(IMPLANT_CROWNS[k].price, currency)}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <p className="gd-est-hint">
-          Price indicated may vary depending on additional procedure if required (sinus lift, bone
-          grafting, CT-guided implant, etc.). Contact <a href="tel:+919310207552">9310207552</a> for
-          proper guidance.
-        </p>
       </div>
     );
   };
@@ -959,9 +1083,8 @@ export function SmileCostEstimator() {
         <div>
           <h3>Build your custom visit estimate</h3>
           <p>
-            {unlocked
-              ? `Select up to ${MAX_ESTIMATOR_SELECTIONS} treatments — tap any card to customize options and view live 2026 fees.`
-              : "Tap any treatment below to fill a quick form and unlock exact 2026 prices & combo privileges."}
+            Choose up to {MAX_ESTIMATOR_SELECTIONS} treatments below to customize your plan and see
+            your tailored 2026 fee summary on the right.
           </p>
         </div>
 
@@ -990,118 +1113,106 @@ export function SmileCostEstimator() {
         </div>
       )}
 
-      {unlocked && selected.length > 0 && (
+      {selected.length > 0 && (
         <div className="gd-est-mobile-bar" role="region" aria-label="Live estimate bar">
           <div className="gd-est-mobile-bar-info">
             <span className="gd-est-mobile-bar-meta">
               {selected.length}/{MAX_ESTIMATOR_SELECTIONS} selected
-              {totalSavings > 0 && (
+              {unlocked && totalSavings > 0 && (
                 <em className="gd-est-mobile-save">Save {formatMoney(totalSavings, currency)}</em>
               )}
             </span>
-            <strong>{formatMoneyRange(summary.finalMin, summary.finalMax, currency)}</strong>
+            <strong>
+              {unlocked
+                ? formatMoneyRange(summary.finalMin, summary.finalMax, currency)
+                : "Ready to calculate"}
+            </strong>
           </div>
           <div className="gd-est-mobile-bar-actions">
             <button
               type="button"
               className="gd-est-mb-ghost"
-              onClick={() => summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Details ↓
-            </button>
-            <button
-              type="button"
-              className="gd-est-mb-cta"
               onClick={() =>
-                openBookingModal({
-                  note: `Estimator: ${summary.lines.map((i) => i.label).join(", ")}`.slice(0, 150),
-                  source: "cost_estimator_mobile_bar",
-                })
+                summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
               }
             >
-              Book <ArrowUpRight size={13} />
+              Summary ↓
             </button>
+            {unlocked ? (
+              <button
+                type="button"
+                className="gd-est-mb-cta"
+                onClick={() =>
+                  openBookingModal({
+                    note: `Estimator: ${summary.lines.map((i) => i.label).join(", ")}`.slice(0, 150),
+                    source: "cost_estimator_mobile_bar",
+                  })
+                }
+              >
+                Book <ArrowUpRight size={13} />
+              </button>
+            ) : (
+              <button type="button" className="gd-est-mb-cta" onClick={openUnlockModal}>
+                See Price
+              </button>
+            )}
           </div>
         </div>
       )}
 
       <div className="gd-estimator-grid">
         <div className="gd-est-groups">
-          {/* Single clean collapsible accordion list (no Group A / B clutter, zero prices when locked) */}
-          <div className="gd-est-cards" role="region" aria-label="Treatment options">
+          {/* 8 Advanced-Menu-Style Colored Header Cards (zero lock icons, zero left-side prices) */}
+          <div className="gd-est-tile-grid" role="region" aria-label="Select treatments">
             {ESTIMATOR_CATALOG.map((item) => {
+              const Icon = item.icon;
               const isSelected = selected.includes(item.id);
-              const isExpanded = unlocked && expandedId === item.id;
-              const tag = unlocked ? getSelectedTag(item.id) : null;
+              const isActive = activeConfigId === item.id;
+              const tag = getSelectedTag(item.id);
 
               return (
-                <div
+                <button
                   key={item.id}
-                  id={`gd-est-card-${item.id}`}
-                  className={`gd-est-card${isSelected ? " is-selected" : ""}${isExpanded ? " is-expanded" : ""}`}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleCardClick(item.id)}
+                  className={`gd-est-tile${isSelected ? " is-selected" : ""}${isActive ? " is-active" : ""}`}
+                  style={{
+                    borderColor: isSelected ? item.accent : item.border,
+                  }}
                 >
-                  <div className="gd-est-card-row">
-                    <button
-                      type="button"
-                      className="gd-est-check-btn"
-                      aria-label={
-                        !unlocked
-                          ? `Unlock form to select ${item.title}`
-                          : isSelected
-                            ? `Deselect ${item.title}`
-                            : `Select ${item.title}`
-                      }
-                      aria-pressed={isSelected}
-                      onClick={() => toggleItem(item.id)}
+                  <div
+                    className="gd-est-tile-head"
+                    style={{
+                      background: item.bg,
+                      color: item.accent,
+                      borderBottomColor: item.border,
+                    }}
+                  >
+                    <span className="gd-est-tile-cat">
+                      <Icon size={13} aria-hidden="true" />
+                      <span>{item.category}</span>
+                    </span>
+                    <span
+                      className={`gd-est-tile-mark${isSelected ? " is-checked" : ""}`}
+                      style={isSelected ? { background: item.accent, borderColor: item.accent } : undefined}
                     >
-                      <span className="gd-est-check">
-                        {unlocked ? (
-                          isSelected ? (
-                            <Check size={13} />
-                          ) : null
-                        ) : (
-                          <Lock size={11} />
-                        )}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className="gd-est-row-main"
-                      aria-expanded={isExpanded}
-                      onClick={() => handleRowExpand(item.id)}
-                    >
-                      <span className="gd-est-card-title">
-                        <strong>
-                          <span className="gd-est-num">{item.num}</span> {item.title}
-                        </strong>
-                        <small>{tag ? tag : item.subtitle}</small>
-                      </span>
-
-                      <span className="gd-est-row-right">
-                        {unlocked ? (
-                          <span className="gd-est-card-price">{getHeaderPrice(item.id)}</span>
-                        ) : (
-                          <span className="gd-est-lock-pill">
-                            <Lock size={11} aria-hidden="true" /> Unlock
-                          </span>
-                        )}
-                        <ChevronDown
-                          size={16}
-                          className={`gd-est-chevron${isExpanded ? " rotated" : ""}`}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </button>
+                      {isSelected ? <Check size={11} /> : <Plus size={11} />}
+                    </span>
                   </div>
-
-                  {isExpanded && renderPanelBody(item.id)}
-                </div>
+                  <div className="gd-est-tile-body">
+                    <strong>{item.title}</strong>
+                    <small>{tag ?? item.subtitle}</small>
+                  </div>
+                </button>
               );
             })}
           </div>
 
-          {/* 9th Card: Custom Quote Banner */}
+          {/* Single active configurator box right below grid (zero prices, zero shifting grid) */}
+          {activeConfigId && renderConfigurator(activeConfigId)}
+
+          {/* 9th Option: Custom Quote Banner */}
           <button
             type="button"
             className="gd-est-custom-banner"
@@ -1113,7 +1224,10 @@ export function SmileCostEstimator() {
             <div>
               <span className="gd-est-group-pill">CUSTOM QUOTE</span>
               <strong>Need a Custom Quote?</strong>
-              <p>Surgery, All-on-4 Implants, Bridges, Dentures, Kids Care &amp; Full-Mouth Rehabilitation.</p>
+              <p>
+                Surgery, All-on-4 Implants, Bridges, Dentures, Kids Care &amp; Full-Mouth
+                Rehabilitation.
+              </p>
             </div>
             <span className="gd-est-custom-arrow">
               Request Quote <ArrowUpRight size={17} />
@@ -1121,19 +1235,21 @@ export function SmileCostEstimator() {
           </button>
         </div>
 
-        {/* Interactive Sticky Summary Panel — compact, above-the-fold, zero dock overlap */}
-        <aside ref={summaryRef} className="gd-estimator-summary gd-est-summary-v2" aria-label="Estimate summary">
+        {/* Section-wise Summary Panel */}
+        <aside
+          ref={summaryRef}
+          className="gd-estimator-summary gd-est-summary-v2"
+          aria-label="Estimate summary"
+        >
           <div className="gd-est-sum-top">
-            <span className="eyebrow eyebrow-light">
-              {unlocked ? <Unlock size={12} /> : <Lock size={12} />} ESTIMATED CLINIC SUMMARY
-            </span>
-            {unlocked && selected.length > 0 && (
+            <span className="eyebrow eyebrow-light">ESTIMATED CLINIC SUMMARY</span>
+            {selected.length > 0 && (
               <button
                 type="button"
                 className="gd-est-clear-btn"
                 onClick={() => {
                   setSelected([]);
-                  setExpandedId(null);
+                  setActiveConfigId(null);
                   setLimitNotice("");
                 }}
               >
@@ -1142,53 +1258,79 @@ export function SmileCostEstimator() {
             )}
           </div>
 
+          <div className="gd-est-meter-wrap">
+            <div className="gd-est-meter" aria-hidden="true">
+              {Array.from({ length: MAX_ESTIMATOR_SELECTIONS }, (_, i) => (
+                <span key={i} className={i < selected.length ? "filled" : undefined} />
+              ))}
+            </div>
+            <span className="gd-est-meter-label">
+              {selected.length}/{MAX_ESTIMATOR_SELECTIONS} selected
+            </span>
+          </div>
+
           {!unlocked ? (
-            <div className="gd-est-locked-panel">
-              <h4>Unlock 2026 Fee Calculator</h4>
-              <p>
-                Fill in your quick details once to select treatments, view exact 2026 fees, and unlock
-                automatic combo savings.
-              </p>
-              <ul className="gd-est-locked-perks">
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" /> Live price breakdown for 8 core treatments
-                </li>
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" /> Automatic combo &amp; multi-tooth savings
-                </li>
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" /> Consultation waiver eligibility check
-                </li>
-              </ul>
+            <>
+              <div className="gd-est-total-card gd-est-ready-card">
+                <strong>
+                  {selected.length === 0
+                    ? "Your Custom Estimate"
+                    : `${selected.length} Treatment${selected.length > 1 ? "s" : ""} Ready`}
+                </strong>
+                <p className="gd-est-ready-sub">
+                  Enter your details once to view your section-wise 2026 calculation, savings, and
+                  final estimate.
+                </p>
+              </div>
+
               <button
                 type="button"
                 className="button button-accent gd-est-unlock-btn"
-                onClick={() => openUnlockModal(null)}
+                onClick={openUnlockModal}
               >
-                <Unlock size={15} /> Unlock Prices &amp; Start
+                Reveal My Exact Estimate <ArrowUpRight size={15} />
               </button>
+
+              {selected.length > 0 && (
+                <ul className="gd-est-line-list gd-est-line-list-v2">
+                  {summary.lines.map((line) => (
+                    <li key={line.id} className="gd-est-line-card">
+                      <button
+                        type="button"
+                        className="gd-est-line-edit"
+                        onClick={() => editItem(line.id)}
+                      >
+                        <strong>{line.label}</strong>
+                        <small>
+                          {line.detail.includes("₹")
+                            ? "Selected — tap to edit options"
+                            : line.detail}
+                        </small>
+                      </button>
+                      <button
+                        type="button"
+                        className="gd-est-line-del"
+                        aria-label={`Remove ${line.label}`}
+                        onClick={() => removeItem(line.id)}
+                      >
+                        <X size={13} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <small className="gd-est-gate-note">
                 <ShieldCheck size={12} aria-hidden="true" /> Verified email &amp; mobile · Zero spam
               </small>
-            </div>
+            </>
           ) : (
             <>
-              {/* 4-Slot Interactive Progress Meter */}
-              <div className="gd-est-meter-wrap">
-                <div className="gd-est-meter" aria-hidden="true">
-                  {Array.from({ length: MAX_ESTIMATOR_SELECTIONS }, (_, i) => (
-                    <span key={i} className={i < selected.length ? "filled" : undefined} />
-                  ))}
-                </div>
-                <span className="gd-est-meter-label">
-                  {selected.length}/{MAX_ESTIMATOR_SELECTIONS} selected
-                </span>
-              </div>
-
-              {/* Elevated Total + Total Savings Card pinned near top */}
               <div className="gd-est-total-card">
                 <div className="gd-est-total-head">
-                  <span>{summary.lines.length === 0 ? "Starting Consultation" : "Estimated Total"}</span>
+                  <span>
+                    {summary.lines.length === 0 ? "Starting Consultation" : "Estimated Total"}
+                  </span>
                   {totalSavings > 0 && (
                     <span className="gd-est-save-chip">
                       <Sparkles size={11} /> Save {formatMoney(totalSavings, currency)}
@@ -1206,14 +1348,16 @@ export function SmileCostEstimator() {
                 )}
               </div>
 
-              {/* Compact Side-by-Side CTAs always visible above the floating dock */}
               <div className="gd-est-actions-v2">
                 <button
                   type="button"
                   className="button button-accent gd-est-cta-main"
                   onClick={() =>
                     openBookingModal({
-                      note: `Estimator: ${summary.lines.map((i) => i.label).join(", ")}`.slice(0, 150),
+                      note: `Estimator: ${summary.lines.map((i) => i.label).join(", ")}`.slice(
+                        0,
+                        150
+                      ),
                       source: "cost_estimator",
                     })
                   }
@@ -1225,7 +1369,6 @@ export function SmileCostEstimator() {
                 </Link>
               </div>
 
-              {/* Active Combo / Discount Badges */}
               {summary.discounts.length > 0 && (
                 <div className="gd-est-discounts">
                   {summary.discounts.map((d) => (
@@ -1236,13 +1379,12 @@ export function SmileCostEstimator() {
                 </div>
               )}
 
-              {/* Compact Interactive Breakdown (click to edit, × to remove) */}
               <ul className="gd-est-line-list gd-est-line-list-v2">
                 {summary.lines.length === 0 ? (
-                  <li className="gd-est-consult-li">
+                  <li className="gd-est-consult-li gd-est-line-card">
                     <div>
                       <strong>General Consultation</strong>
-                      <small>Tap any treatment on the left to build your plan</small>
+                      <small>Select a treatment card to calculate your plan</small>
                     </div>
                     <span>{formatMoney(500, currency)}</span>
                   </li>
@@ -1258,6 +1400,11 @@ export function SmileCostEstimator() {
                         >
                           <strong>{line.label}</strong>
                           <small>{line.detail}</small>
+                          {line.bonusNote && (
+                            <small className="gd-est-line-bonus">
+                              <Sparkles size={11} aria-hidden="true" /> {line.bonusNote}
+                            </small>
+                          )}
                         </button>
                         <div className="gd-est-line-right">
                           <span>
@@ -1302,20 +1449,22 @@ export function SmileCostEstimator() {
         </aside>
       </div>
 
-      {/* Friendly Unlock Gate Popup Modal */}
-      {gateModalOpen && (
-        <div
-          className="gd-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="gd-est-gate-modal-title"
-          onClick={() => setGateModalOpen(false)}
-        >
+      {/* Quick Form Modal to Reveal Section-Wise Prices (portaled to body to avoid stacking traps) */}
+      {gateModalOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="gd-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gd-est-gate-modal-title"
+            onClick={() => setGateModalOpen(false)}
+          >
           <div className="gd-modal gd-est-gate-modal" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="gd-modal-close"
-              aria-label="Close unlock form"
+              aria-label="Close form"
               onClick={() => setGateModalOpen(false)}
             >
               <X size={18} />
@@ -1323,12 +1472,12 @@ export function SmileCostEstimator() {
 
             <div className="gd-est-gate-modal-head">
               <span className="gd-est-gate-icon" aria-hidden="true">
-                <Lock size={19} />
+                <Sparkles size={19} />
               </span>
-              <h3 id="gd-est-gate-modal-title">Please Fill the Form to View Prices</h3>
+              <h3 id="gd-est-gate-modal-title">Get Your Exact 2026 Fee Estimate</h3>
               <p>
-                Enter your name, mobile number, and email once to unlock all 2026 treatment prices,
-                select options, and see your personalized estimate.
+                Enter your name, mobile number, and email to reveal your section-wise fee breakdown,
+                combo savings, and final total instantly.
               </p>
             </div>
 
@@ -1406,22 +1555,24 @@ export function SmileCostEstimator() {
               >
                 {gateBusy ? (
                   <>
-                    <Loader2 size={16} className="gd-spin" /> Verifying...
+                    <Loader2 size={16} className="gd-spin" /> Calculating...
                   </>
                 ) : (
                   <>
-                    <Unlock size={16} /> Unlock Prices &amp; Start Estimating
+                    Reveal My Exact Estimate <ArrowUpRight size={16} />
                   </>
                 )}
               </button>
 
               <span className="gd-quickcall-trust">
-                <ShieldCheck size={12} aria-hidden="true" /> Verified email &amp; 10-digit mobile · Zero spam
+                <ShieldCheck size={12} aria-hidden="true" /> Verified email &amp; 10-digit mobile ·
+                Zero spam
               </span>
             </form>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
       {quoteModalOpen && <CustomQuoteModal onClose={() => setQuoteModalOpen(false)} />}
     </div>

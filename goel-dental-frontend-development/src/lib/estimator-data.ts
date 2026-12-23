@@ -73,8 +73,106 @@ export interface CrownState {
   qty: number;
 }
 
+export type VeneerTier = "bonding" | "composite" | "cerec_emax" | "lab_emax";
+
+export interface VeneerOptionMeta {
+  key: VeneerTier;
+  name: string;
+  shortName: string;
+  tagline: string;
+  unitPrice: number;
+  unitLabel: "tooth" | "veneer";
+  turnaround: string;
+  warranty: string;
+  discountEligible: boolean;
+  mostChosen?: boolean;
+}
+
+export const VENEER_OPTIONS: Record<VeneerTier, VeneerOptionMeta> = {
+  bonding: {
+    key: "bonding",
+    name: "Chairside Dental Bonding",
+    shortName: "Dental Bonding",
+    tagline: "Minor chips & tiny gaps",
+    unitPrice: 2500,
+    unitLabel: "tooth",
+    turnaround: "Same Day - 1 Visit",
+    warranty: "3-Year Warranty",
+    discountEligible: false,
+  },
+  composite: {
+    key: "composite",
+    name: "CAD/CAM Composite Veneer",
+    shortName: "CAD/CAM Composite",
+    tagline: "Milled resin block",
+    unitPrice: 8000,
+    unitLabel: "veneer",
+    turnaround: "Same Day - 1 Visit",
+    warranty: "5-Year Warranty",
+    discountEligible: false,
+  },
+  cerec_emax: {
+    key: "cerec_emax",
+    name: "CEREC Same-Day Emax Ceramic Veneer",
+    shortName: "CEREC Emax",
+    tagline: "Ultra-thin lithium disilicate",
+    unitPrice: 14000,
+    unitLabel: "tooth",
+    turnaround: "Same Day - 1 Visit",
+    warranty: "10-Year Warranty",
+    discountEligible: true,
+    mostChosen: true,
+  },
+  lab_emax: {
+    key: "lab_emax",
+    name: "Emax Lab-Pressed Veneer",
+    shortName: "Lab Emax Press",
+    tagline: "Master ceramist layered",
+    unitPrice: 18000,
+    unitLabel: "tooth",
+    turnaround: "4–5 Working Days",
+    warranty: "10-Year Warranty",
+    discountEligible: true,
+  },
+};
+
+export const VENEER_TIER_ORDER: VeneerTier[] = [
+  "bonding",
+  "composite",
+  "cerec_emax",
+  "lab_emax",
+];
+
+export const FREE_NIGHT_GUARD_VALUE = 5000;
+
+export function getVeneerPricing(tier: VeneerTier, qty: number) {
+  const safeQty = Math.min(20, Math.max(1, Math.round(qty)));
+  const option = VENEER_OPTIONS[tier];
+  const subtotal = option.unitPrice * safeQty;
+  const discountPct = !option.discountEligible
+    ? 0
+    : safeQty >= 6
+      ? 15
+      : safeQty >= 4
+        ? 10
+        : 0;
+  const hasNightGuard = option.discountEligible && safeQty >= 6;
+  const discountAmount = Math.round(subtotal * (discountPct / 100));
+  const finalTotal = subtotal - discountAmount;
+
+  return {
+    option,
+    qty: safeQty,
+    subtotal,
+    discountPct,
+    discountAmount,
+    hasNightGuard,
+    finalTotal,
+  };
+}
+
 export interface VeneersState {
-  tier: "composite" | "emax";
+  tier: VeneerTier;
   qty: number;
 }
 
@@ -106,7 +204,7 @@ export const INITIAL_ESTIMATOR_STATE: EstimatorState = {
   braces: { tier: "novoalign" },
   rct: { tier: "rotary", toothZone: "molar", microCase: "routine", qty: 1 },
   crown: { tier: "lab-zirconia", labOption: "lab-10", cerecOption: "zirconia-10", qty: 1 },
-  veneers: { tier: "emax", qty: 4 },
+  veneers: { tier: "cerec_emax", qty: 4 },
   filling: { tier: "adult", qty: 1 },
   implant: { brand: "osstem", crown: "zirconia", qty: 1 },
 };
@@ -165,6 +263,7 @@ export interface EstimatorLineItem {
   min: number;
   max: number;
   perPersonNote?: string;
+  bonusNote?: string;
 }
 
 export interface DiscountItem {
@@ -344,26 +443,36 @@ export function computeEstimatorSummary(
 
     if (id === "veneers") {
       const v = state.veneers;
-      const [uMin, uMax] = v.tier === "composite" ? [8000, 8000] : [14000, 18000];
+      const vp = getVeneerPricing(v.tier, v.qty);
       lines.push({
         id,
-        label:
-          v.tier === "composite"
-            ? `CAD/CAM Composite Veneer (${v.qty}×)`
-            : `E.max Porcelain Veneer (${v.qty}×)`,
-        detail: v.tier === "composite" ? "₹8,000 / tooth" : "₹14,000 – ₹18,000 / tooth",
-        min: uMin * v.qty,
-        max: uMax * v.qty,
+        label: `${vp.option.name} (${vp.qty}×)`,
+        detail: `₹${vp.option.unitPrice.toLocaleString("en-IN")} / ${vp.option.unitLabel} · ${vp.option.turnaround} · ${vp.option.warranty}`,
+        min: vp.subtotal,
+        max: vp.subtotal,
+        bonusNote: vp.hasNightGuard
+          ? `Bonus: FREE Custom Night Guard (Worth ₹${FREE_NIGHT_GUARD_VALUE.toLocaleString("en-IN")})`
+          : undefined,
       });
 
-      if (v.qty >= 4) {
-        const offMin = Math.round(uMin * v.qty * 0.1);
+      if (vp.discountPct >= 15) {
+        discounts.push({
+          id: "multi-veneer-15",
+          badge: "15% OFF + FREE Custom Night Guard (Worth ₹5,000)!",
+          amount: vp.discountAmount,
+        });
+        teaserHints.push(
+          "15% OFF + FREE Custom Night Guard unlocked (6+ Emax veneers)!"
+        );
+      } else if (vp.discountPct >= 10) {
         discounts.push({
           id: "multi-veneer-10",
-          badge: "10%+ Multi-Veneer Smile Makeover Privilege Applied!",
-          amount: offMin,
+          badge: "10% OFF Multi-Veneer Smile Privilege Applied!",
+          amount: vp.discountAmount,
         });
-        teaserHints.push("10%+ Multi-Veneer Smile Makeover savings active (4+ teeth)!");
+        teaserHints.push(
+          "10% Multi-Veneer Smile Makeover savings active (4–5 Emax teeth)!"
+        );
       }
     }
 

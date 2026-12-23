@@ -18,6 +18,7 @@ import { downloadPrivilegeVoucher, formatMoney, formatMoneyRange } from "@/lib/e
 import { COUNTRY_CODES, normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
 import { useBookingModal } from "@/components/forms/booking-provider";
+import { VeneerCostEstimator } from "@/components/treatments/veneer-cost-estimator";
 
 export type TreatmentEstimatorPreset =
   | "veneers"
@@ -66,12 +67,19 @@ function MiniStepper({
 }
 
 export function TreatmentEstimator({ preset }: TreatmentEstimatorProps) {
+  if (preset === "veneers") {
+    return <VeneerCostEstimator />;
+  }
+  return <StandardTreatmentEstimator preset={preset} />;
+}
+
+function StandardTreatmentEstimator({
+  preset,
+}: {
+  preset: Exclude<TreatmentEstimatorPreset, "veneers">;
+}) {
   const { openBookingModal } = useBookingModal();
   const summaryRef = useRef<HTMLDivElement>(null);
-
-  // Preset 1: Veneers
-  const [veneerMat, setVeneerMat] = useState<"composite" | "emax">("emax");
-  const [veneerQty, setVeneerQty] = useState(4);
 
   // Preset 2: Crowns & Bridges
   const [cbType, setCbType] = useState<"crown" | "bridge">("crown");
@@ -107,31 +115,6 @@ export function TreatmentEstimator({ preset }: TreatmentEstimatorProps) {
   };
 
   const calc = useMemo(() => {
-    if (preset === "veneers") {
-      const [uMin, uMax] = veneerMat === "composite" ? [8000, 8000] : [12000, 14000];
-      const rawMin = uMin * veneerQty;
-      const rawMax = uMax * veneerQty;
-      const hasDiscount = veneerQty >= 4;
-      const finalMin = hasDiscount ? Math.round(rawMin * 0.9) : rawMin;
-      const finalMax = hasDiscount ? Math.round(rawMax * 0.9) : rawMax;
-      return {
-        title: "Instant Veneers Makeover Estimator",
-        subtitle: "Compare CAD/CAM Composite vs E.max Porcelain with 10% savings at 4+ teeth.",
-        breakdown: `${veneerQty} × ${formatMoneyRange(uMin, uMax, "INR")} per tooth`,
-        savingsNote: hasDiscount ? `10% off saves ${formatMoneyRange(rawMin - finalMin, rawMax - finalMax, "INR")}` : null,
-        rawMin,
-        rawMax,
-        finalMin,
-        finalMax,
-        needsGate: hasDiscount,
-        voucherTitle: "10%+ Multi-Veneer Smile Makeover Voucher",
-        savingsLabel: `10% OFF · Save up to ${formatMoney(rawMax - finalMax, "INR")}`,
-        summaryText: `${veneerQty}× ${veneerMat === "composite" ? "CAD/CAM Composite" : "E.max Porcelain"} Veneers`,
-        badge: hasDiscount ? "10%+ Multi-Veneer Privilege Active (4+ Teeth)" : null,
-        bookingConcern: "Veneers/Crowns",
-      };
-    }
-
     if (preset === "crowns-bridges") {
       const mats = {
         pfm: { label: "PFM", min: 6500, max: 6500, warranty: "Standard Warranty" },
@@ -234,7 +217,7 @@ export function TreatmentEstimator({ preset }: TreatmentEstimatorProps) {
       badge: hasCombo ? "₹2,500 EMS GBT + Whitening Combo Applied!" : null,
       bookingConcern: "Cleaning/GBT",
     };
-  }, [preset, veneerMat, veneerQty, cbType, cbMat, cbUnits, rctTier, rctCrown, gbtMode, gbtGroupCount, gbtWhite]);
+  }, [preset, cbType, cbMat, cbUnits, rctTier, rctCrown, gbtMode, gbtGroupCount, gbtWhite]);
 
   const isLocked = calc.needsGate && !voucherCode;
 
@@ -293,37 +276,6 @@ export function TreatmentEstimator({ preset }: TreatmentEstimatorProps) {
         </span>
         <h3>{calc.title}</h3>
         <p className="gd-mini-est-sub">{calc.subtitle}</p>
-
-        {preset === "veneers" && (
-          <div className="gd-mini-est-inputs">
-            <span className="gd-est-sublabel">1. Choose Material</span>
-            <div className="gd-est-seg gd-est-seg-2">
-              <button
-                type="button"
-                className={veneerMat === "composite" ? "active" : undefined}
-                onClick={() => setVeneerMat("composite")}
-              >
-                CAD/CAM Composite (₹8,000)
-              </button>
-              <button
-                type="button"
-                className={veneerMat === "emax" ? "active" : undefined}
-                onClick={() => setVeneerMat("emax")}
-              >
-                E.max Porcelain (₹12k–₹14k)
-              </button>
-            </div>
-            <div className="gd-est-subrow gd-mini-est-stepper-row">
-              <span className="gd-est-sublabel">2. Number of Teeth (1–20)</span>
-              <MiniStepper value={veneerQty} min={1} max={20} label="veneers" onChange={setVeneerQty} />
-            </div>
-            {veneerQty >= 4 && (
-              <p className="gd-est-hint gd-est-hint-ok">
-                <Sparkles size={13} /> 10%+ Multi-Veneer savings unlocked at 4+ teeth!
-              </p>
-            )}
-          </div>
-        )}
 
         {preset === "crowns-bridges" && (
           <div className="gd-mini-est-inputs">

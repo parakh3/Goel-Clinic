@@ -284,6 +284,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             initials: "AS",
             name: "Dr. Ambika Sharma",
+            image: "/images/clinic/dr-ambika-sharma.webp",
             imageAlt: "Dr. Ambika Sharma Consultant Periodontist and Gum Specialist at Goel Dental Malviya Nagar",
             badge: "CONSULTANT PERIODONTIST & GUM SPECIALIST",
             title: "Dr. Ambika Sharma — Consultant Periodontist & Gum Specialist",

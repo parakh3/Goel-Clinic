@@ -233,6 +233,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "LG",
             name: "Dr. Loveleen Gupta",
+            image: "/images/clinic/dr-loveleen-gupta.webp",
             imageAlt: "Dr. Loveleen Gupta Full-Time Prosthodontist for Same-Day Crowns at Goel Dental",
             badge: "FULL-TIME PROSTHODONTIST (FULL-TIME ON-SITE)",
             title: "Dr. Loveleen Gupta — Full-Time Prosthodontist",
@@ -561,6 +562,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "LG",
             name: "Dr. Loveleen Gupta",
+            image: "/images/clinic/dr-loveleen-gupta.webp",
             imageAlt: "Dr. Loveleen Gupta Full-Time Prosthodontist for Same-Day Dental Bridges",
             badge: "FULL-TIME PROSTHODONTIST (FULL-TIME ON-SITE)",
             title: "Dr. Loveleen Gupta — Full-Time Prosthodontist",
@@ -911,6 +913,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "LG",
             name: "Dr. Loveleen Gupta",
+            image: "/images/clinic/dr-loveleen-gupta.webp",
             imageAlt:
               "Dr. Loveleen Gupta MDS Prosthodontist and Dr. Shikha Goel for CAD CAM implant crowns in Delhi",
             badge: "FULL-TIME PROSTHODONTIST (FULL-TIME ON-SITE)",

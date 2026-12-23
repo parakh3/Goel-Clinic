@@ -380,13 +380,12 @@ export function KidsFillingsContent() {
             </div>
 
             <article className="whitening-specialist-grid braces-team-card">
-              <div
-                className="team-photo-placeholder braces-team-placeholder"
-                aria-label="Dr. Pravesh Bhardwaj MDS Pediatric Dentist in Malviya Nagar South Delhi"
-              >
-                <span className="team-initials">PB</span>
-                <span className="team-placeholder-label">Dr. Pravesh Bhardwaj</span>
-              </div>
+              <Image
+                src="/images/clinic/dr-pravesh-bhardwaj.webp"
+                alt="Dr. Pravesh Bhardwaj MDS Pediatric Dentist in Malviya Nagar South Delhi"
+                width={320}
+                height={400}
+              />
               <div>
                 <span className="eyebrow">CONSULTANT PEDIATRIC &amp; PREVENTIVE DENTIST</span>
                 <h3>Dr. Pravesh Bhardwaj — Consultant Pediatric &amp; Preventive Dentist</h3>

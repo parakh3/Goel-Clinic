@@ -373,7 +373,7 @@ export function DentalVeneersContent() {
                     </td>
                     <td>2 Visits (3–5 working days)</td>
                     <td>₹18,000</td>
-                    <td>₹28,000</td>
+                    <td>₹36,000</td>
                     <td>₹72,000</td>
                   </tr>
                   <tr>

@@ -801,7 +801,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Saloni Gupta",
-        image: "/images/clinic/dr-sanchaita.webp",
+        image: "/images/clinic/dr-saloni-gupta.webp",
         imageAlt: "Dr. Saloni Gupta Consultant Oral and Maxillofacial Surgeon at Goel Dental Malviya Nagar",
         badge: "CONSULTANT ORAL & MAXILLOFACIAL SURGEON",
         title: "Dr. Saloni Gupta — Consultant Oral & Maxillofacial Surgeon",

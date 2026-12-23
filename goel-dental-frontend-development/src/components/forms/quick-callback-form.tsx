@@ -25,11 +25,33 @@ const TOPIC_OPTIONS = [
   "Gum Depigmentation / Dentures",
 ];
 
+const UTILITY_TOPICS = new Set([
+  "all forms",
+  "2026 fee guide",
+  "fees",
+  "resources",
+  "frequently asked questions",
+  "faqs",
+  "privacy policy",
+  "contact us",
+  "gallery",
+  "general enquiry",
+]);
+
+function resolveDefaultTopic(raw?: string): string {
+  if (!raw) return TOPIC_OPTIONS[0];
+  const cleaned = raw.trim();
+  if (!cleaned || UTILITY_TOPICS.has(cleaned.toLowerCase())) {
+    return TOPIC_OPTIONS[0];
+  }
+  return cleaned;
+}
+
 export function QuickCallbackForm({ defaultTopic, variant = "hero" }: QuickCallbackFormProps) {
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [mobile, setMobile] = useState("");
-  const [topic, setTopic] = useState(defaultTopic || TOPIC_OPTIONS[0]);
+  const [topic, setTopic] = useState(() => resolveDefaultTopic(defaultTopic));
   const [reason, setReason] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");

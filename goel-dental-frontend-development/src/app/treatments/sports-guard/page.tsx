@@ -156,6 +156,7 @@ const SPORTS_GUARD_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "LG",
         name: "Dr. Loveleen Gupta",
+        image: "/images/clinic/dr-loveleen-gupta.webp",
         imageAlt: "Dr. Loveleen Gupta Prosthodontist at Goel Dental Malviya Nagar",
         badge: "IN-HOUSE FULL-TIME · PROSTHODONTIST",
         title: "Dr. Loveleen Gupta — Prosthodontist & Occlusal Specialist",

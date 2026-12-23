@@ -245,6 +245,7 @@ export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "PB",
         name: "Dr. Pravesh Bhardwaj",
+        image: "/images/clinic/dr-pravesh-bhardwaj.webp",
         imageAlt: "Dr. Pravesh Bhardwaj MDS Pedodontist at Goel Dental Malviya Nagar",
         badge: "CONSULTANT PEDIATRIC DENTIST",
         title: "Dr. Pravesh Bhardwaj — Consultant Pediatric Dentist",
@@ -550,6 +551,7 @@ export const GUM_DEPIGMENTATION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "AS",
         name: "Dr. Ambika Sharma",
+        image: "/images/clinic/dr-ambika-sharma.webp",
         imageAlt: "Dr. Ambika Sharma MDS Periodontist at Goel Dental Malviya Nagar Delhi",
         badge: "CONSULTANT PERIODONTIST & GUM SPECIALIST",
         title: "Dr. Ambika Sharma — Consultant Periodontist & Gum Specialist",
@@ -1196,6 +1198,7 @@ export const DENTURES_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "LG",
         name: "Dr. Loveleen Gupta",
+        image: "/images/clinic/dr-loveleen-gupta.webp",
         imageAlt: "Dr. Loveleen Gupta MDS Prosthodontist and denture specialist in Malviya Nagar South Delhi",
         badge: "IN-HOUSE FULL-TIME · PROSTHODONTIST",
         title: "Dr. Loveleen Gupta — In-House Full-Time Prosthodontist & Full-Mouth Rehabilitation Specialist",

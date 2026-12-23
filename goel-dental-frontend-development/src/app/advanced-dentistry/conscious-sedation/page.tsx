@@ -156,6 +156,7 @@ const CONSCIOUS_SEDATION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "PB",
         name: "Dr. Pravesh Bhardwaj",
+        image: "/images/clinic/dr-pravesh-bhardwaj.webp",
         imageAlt: "Dr. Pravesh Bhardwaj MDS Pedodontist at Goel Dental Malviya Nagar",
         badge: "CONSULTANT PEDIATRIC DENTIST",
         title: "Dr. Pravesh Bhardwaj — MDS Pedodontics & Preventive Dentistry",

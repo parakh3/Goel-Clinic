@@ -126,7 +126,7 @@ interface ItemMeta {
 const ESTIMATOR_CATALOG: ItemMeta[] = [
   {
     id: "cleaning",
-    category: "Preventive Care",
+    category: "Preventive",
     title: "Teeth Cleaning",
     subtitle: "Ultrasonic Scaling or Swiss EMS GBT",
     accent: "#127c42",
@@ -1125,7 +1125,7 @@ export function SmileCostEstimator() {
             <strong>
               {unlocked
                 ? formatMoneyRange(summary.finalMin, summary.finalMax, currency)
-                : "Ready to calculate"}
+                : "Estimate ready"}
             </strong>
           </div>
           <div className="gd-est-mobile-bar-actions">

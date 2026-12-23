@@ -209,3 +209,17 @@ export async function updateLeadStatus(id: string, status: LeadStatus): Promise<
   await fs.writeFile(target, serialized, { encoding: "utf8", mode: 0o600 });
   return { ...targetRecord, status };
 }
+
+/**
+ * Lightweight read-only keep-alive check (zero fake leads, zero data exposed).
+ * Uses LLEN rather than PING so Upstash treats it as real database activity.
+ */
+export async function pingLeadStore(): Promise<"redis" | "file" | "error"> {
+  if (!getRedisConfig()) return "file";
+  try {
+    const count = await redisCommand<number>(["LLEN", REDIS_LIST_KEY]);
+    return typeof count === "number" ? "redis" : "error";
+  } catch {
+    return "error";
+  }
+}

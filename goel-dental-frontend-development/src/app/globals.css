@@ -301,10 +301,46 @@ img {
   object-fit: contain;
 }
 
+.brand img.brand-logo-seasonal {
+  width: 162px;
+  height: 54px;
+  object-fit: contain;
+  filter: brightness(1.03) contrast(1.04);
+}
+
+.footer-logo-seasonal-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.brand.brand-light img.footer-logo-seasonal {
+  width: 210px;
+  height: 70px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.04);
+}
+
+.brand.brand-light img:not(.footer-logo-seasonal) {
+  width: 208px;
+  height: 36px;
+}
+
 @media (max-width: 420px) {
   .brand img {
     width: 162px;
     height: 28px;
+  }
+  .brand img.brand-logo-seasonal {
+    width: 138px;
+    height: 46px;
   }
 }
 

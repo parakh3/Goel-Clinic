@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { SiteLogo } from "@/components/layout/site-logo";
 import { CLINIC_INFO } from "@/data/clinic";
 import { FOOTER_EXPLORE_LINKS, FOOTER_POPULAR_LINKS } from "@/data/navigation";
 import { BookAppointmentButton } from "@/components/forms/booking-provider";
@@ -11,12 +11,7 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-light">
-            <Image
-              src="/goel-dental-logo-white.png"
-              alt="Goel Dental — A Place Where Smile Begins"
-              width={208}
-              height={36}
-            />
+            <SiteLogo variant="footer" />
           </Link>
           <p>
             Thoughtful, advanced dental care designed around you in South Delhi. Microscope endodontics, same-day CEREC

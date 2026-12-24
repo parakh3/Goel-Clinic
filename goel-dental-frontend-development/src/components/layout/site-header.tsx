@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -17,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
+import { SiteLogo } from "@/components/layout/site-logo";
 import {
   ABOUT_NAV_ITEMS,
   ADVANCED_NAV_GROUPS,
@@ -99,13 +99,7 @@ export function SiteHeader() {
 
       <div className="container nav-wrap">
         <Link href="/" className="brand" aria-label="Goel Dental home" onClick={closeMenu}>
-          <Image
-            src="/goel-dental-logo.png"
-            alt="Goel Dental — A Place Where Smile Begins"
-            width={186}
-            height={32}
-            priority
-          />
+          <SiteLogo />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">

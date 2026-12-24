@@ -121,8 +121,8 @@ export function FloatingCtaDock() {
                 <Link href={QUICK_PROMPTS[selectedPrompt].href} onClick={() => setAssistantOpen(false)}>
                   {QUICK_PROMPTS[selectedPrompt].cta} →
                 </Link>
-                <Link href="/advanced-dentistry/3d-smile-analysis" onClick={() => setAssistantOpen(false)}>
-                  Smile Analysis →
+                <Link href="/advanced-dentistry/digital-smile-design" onClick={() => setAssistantOpen(false)}>
+                  Digital Smile Design →
                 </Link>
               </div>
             </div>
@@ -241,7 +241,7 @@ export function FloatingCtaDock() {
               </div>
             </button>
             <Link
-              href="/advanced-dentistry/3d-smile-analysis"
+              href="/advanced-dentistry/digital-smile-design"
               onClick={() => {
                 trackEvent("smile_analysis_click");
                 setMoreOpen(false);
@@ -249,7 +249,7 @@ export function FloatingCtaDock() {
             >
               <ScanFace size={16} />
               <div>
-                <strong>3D Smile Analysis</strong>
+                <strong>Digital Smile Design</strong>
                 <span>Preview your smile with RayFace 3D</span>
               </div>
             </Link>

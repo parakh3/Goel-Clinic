@@ -666,8 +666,8 @@ export const GUM_DEPIGMENTATION_SPEC: DedicatedTreatmentSpec = {
       },
       {
         badge: "PREVIEW YOUR TOOTH & GUM PROPORTIONS IN 3D",
-        label: "3D Smile Analysis",
-        href: "/advanced-dentistry/3d-smile-analysis",
+        label: "Digital Smile Design",
+        href: "/advanced-dentistry/digital-smile-design",
       },
     ],
   },

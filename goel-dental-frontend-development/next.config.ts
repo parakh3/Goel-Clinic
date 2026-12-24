@@ -149,6 +149,8 @@ const nextConfig: NextConfig = {
       { source: "/advanced-dentistry/Same-Day-Cad-Cam-Teeth-Bridge", destination: "/advanced-dentistry/same-day-cad-cam-bridge" },
       { source: "/treatments/sports-guard", destination: "/treatments/sports-mouthguard" },
       { source: "/treatments/denture", destination: "/treatments/dentures" },
+      { source: "/advanced-dentistry/3d-smile-analysis", destination: "/advanced-dentistry/digital-smile-design" },
+      { source: "/3d-smile-analysis", destination: "/advanced-dentistry/digital-smile-design" },
     ].map((rule) => ({ ...rule, statusCode: 301 as const }));
 
     return [...legacyHtmlRedirects, ...slugAliases];

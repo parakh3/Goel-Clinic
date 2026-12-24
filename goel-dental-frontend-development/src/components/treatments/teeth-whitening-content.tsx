@@ -497,10 +497,10 @@ export function TeethWhiteningContent() {
                   Emax Porcelain Veneers (10-Year Warranty) <ArrowUpRight size={16} />
                 </span>
               </Link>
-              <Link href="/advanced-dentistry/3d-smile-analysis">
+              <Link href="/advanced-dentistry/digital-smile-design">
                 <strong>Digital Shade &amp; Smile Preview</strong>
                 <span>
-                  3D Smile Analysis <ArrowUpRight size={16} />
+                  Digital Smile Design <ArrowUpRight size={16} />
                 </span>
               </Link>
             </div>

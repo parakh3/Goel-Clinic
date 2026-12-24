@@ -158,8 +158,8 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
         src: "/images/clinic/tour-digital-zone.webp",
         alt: "In-house 3D intraoral optical scanner and digital smile simulation at Goel Dental South Delhi",
         cta: {
-          label: "Understand 3D Smile Analysis",
-          href: "/advanced-dentistry/3d-smile-analysis",
+          label: "Understand Digital Smile Design",
+          href: "/advanced-dentistry/digital-smile-design",
         },
         caption: [
           { strong: "3D Pre- & Post-Treatment Smile Simulation: " },
@@ -357,9 +357,9 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
         href: "/treatments/teeth-retainers",
       },
       {
-        badge: "3D Digital Smile Analysis",
+        badge: "Digital Smile Design",
         label: "AI driven Teeth alignment",
-        href: "/advanced-dentistry/3d-smile-analysis",
+        href: "/advanced-dentistry/digital-smile-design",
       },
     ],
   },

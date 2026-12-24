@@ -296,9 +296,16 @@ img {
 }
 
 .brand img {
-  width: 144px;
-  height: 46px;
+  width: 186px;
+  height: 32px;
   object-fit: contain;
+}
+
+@media (max-width: 420px) {
+  .brand img {
+    width: 162px;
+    height: 28px;
+  }
 }
 
 .desktop-nav {
@@ -5228,6 +5235,16 @@ img {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
+}
+
+.gd-time-chip.elapsed,
+.gd-time-chip:disabled {
+  background: #f3f1ee;
+  border-color: #e4ded7;
+  color: #a5a09a;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.72;
 }
 
 .gd-phone-intl-wrap {

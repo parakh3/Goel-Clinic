@@ -14,6 +14,15 @@ import {
   Plus,
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
+import {
+  DEFAULT_SLOT_BUFFER_MINUTES,
+  getFirstAvailableSlot,
+  getIstNowParts,
+  getNextOpenDateKeyWithSlots,
+  isSlotElapsed,
+  makeDateKey,
+  TIME_SLOTS,
+} from "@/lib/appointment-slots";
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
 import { COUNTRY_CODES, normalizePhoneInput, validatePhoneNumber } from "@/lib/validation";
 import { InvisibleTurnstile } from "@/components/forms/invisible-turnstile";
@@ -25,30 +34,6 @@ const QUICK_CONCERNS = [
   "Veneers/Crowns",
   "Aligners/Braces",
   "Kids",
-];
-
-const TIME_SLOTS = [
-  "09:30 AM",
-  "10:00 AM",
-  "10:30 AM",
-  "11:00 AM",
-  "11:30 AM",
-  "12:00 PM",
-  "12:30 PM",
-  "01:00 PM",
-  "01:30 PM",
-  "02:00 PM",
-  "02:30 PM",
-  "03:00 PM",
-  "03:30 PM",
-  "04:00 PM",
-  "04:30 PM",
-  "05:00 PM",
-  "05:30 PM",
-  "06:00 PM",
-  "06:30 PM",
-  "07:00 PM",
-  "07:30 PM",
 ];
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -69,43 +54,32 @@ const FULL_MONTHS = [
   "December",
 ];
 
-function getIstTodayParts(): { year: number; month: number; day: number } {
-  const now = new Date();
-  const ist = new Date(now.getTime() + 330 * 60 * 1000);
-  return {
-    year: ist.getUTCFullYear(),
-    month: ist.getUTCMonth(),
-    day: ist.getUTCDate(),
-  };
+let cachedIstSnapshot: string | null = null;
+
+function buildIstSnapshot(): string {
+  const p = getIstNowParts();
+  return `${p.dateKey}|${p.minutesSinceMidnight}`;
 }
 
-function makeDateKey(year: number, month: number, day: number): string {
-  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-}
-
-let cachedTodayKey: string | null = null;
-
-function subscribeToday(callback: () => void) {
+function subscribeIstNow(callback: () => void) {
   const id = setInterval(() => {
-    const p = getIstTodayParts();
-    const next = makeDateKey(p.year, p.month, p.day);
-    if (next !== cachedTodayKey) {
-      cachedTodayKey = next;
+    const next = buildIstSnapshot();
+    if (next !== cachedIstSnapshot) {
+      cachedIstSnapshot = next;
       callback();
     }
   }, 60_000);
   return () => clearInterval(id);
 }
 
-function getTodaySnapshot(): string {
-  if (!cachedTodayKey) {
-    const p = getIstTodayParts();
-    cachedTodayKey = makeDateKey(p.year, p.month, p.day);
+function getIstSnapshot(): string {
+  if (!cachedIstSnapshot) {
+    cachedIstSnapshot = buildIstSnapshot();
   }
-  return cachedTodayKey;
+  return cachedIstSnapshot;
 }
 
-function getServerTodaySnapshot(): string {
+function getServerIstSnapshot(): string {
   return "";
 }
 
@@ -131,17 +105,6 @@ function addMonths(year: number, month: number, offset: number): { year: number;
   return { year: Math.floor(total / 12), month: total % 12 };
 }
 
-function getNextOpenDateKey(todayParts: { year: number; month: number; day: number }): string {
-  const start = new Date(Date.UTC(todayParts.year, todayParts.month, todayParts.day));
-  for (let i = 0; i < 14; i++) {
-    const candidate = new Date(start.getTime() + i * 86_400_000);
-    if (candidate.getUTCDay() !== 5) {
-      return makeDateKey(candidate.getUTCFullYear(), candidate.getUTCMonth(), candidate.getUTCDate());
-    }
-  }
-  return makeDateKey(todayParts.year, todayParts.month, todayParts.day);
-}
-
 interface AppointmentFormProps {
   defaultConcern?: string;
   defaultNote?: string;
@@ -153,26 +116,76 @@ export function AppointmentForm({
   defaultNote = "",
   compact = false,
 }: AppointmentFormProps) {
-  const todayKey = useSyncExternalStore(subscribeToday, getTodaySnapshot, getServerTodaySnapshot);
-  const today = useMemo(() => {
-    if (!todayKey) return null;
-    const [y, m, d] = todayKey.split("-").map(Number);
-    return { year: y, month: m - 1, day: d };
-  }, [todayKey]);
+  const istSnapshot = useSyncExternalStore(subscribeIstNow, getIstSnapshot, getServerIstSnapshot);
+  const istNow = useMemo(() => {
+    if (!istSnapshot) return null;
+    const [dKey, minsStr] = istSnapshot.split("|");
+    const [y, m, d] = dKey.split("-").map(Number);
+    return {
+      year: y,
+      month: m - 1,
+      day: d,
+      dateKey: dKey,
+      minutesSinceMidnight: Number(minsStr),
+    };
+  }, [istSnapshot]);
+  const todayKey = istNow?.dateKey ?? "";
+  const today = istNow;
   const maxMonth = useMemo(
     () => (today ? addMonths(today.year, today.month, 5) : null),
     [today]
   );
 
+  // Convert IST snapshot into a stable timestamp for slot-expiry checks (safe for React Compiler purity)
+  const istNowMs = useMemo(() => {
+    if (!istNow) return null;
+    const hours = Math.floor(istNow.minutesSinceMidnight / 60);
+    const mins = istNow.minutesSinceMidnight % 60;
+    return Date.UTC(istNow.year, istNow.month, istNow.day, hours, mins) - 330 * 60 * 1000;
+  }, [istNow]);
+
+  const defaultDateInfo = useMemo(
+    () => (istNowMs !== null ? getNextOpenDateKeyWithSlots(DEFAULT_SLOT_BUFFER_MINUTES, istNowMs) : null),
+    [istNowMs]
+  );
+
   const [concern, setConcern] = useState<string>(defaultConcern);
   const [selectedDateOverride, setSelectedDate] = useState<string | null>(null);
   const [viewMonthOverride, setViewMonth] = useState<{ year: number; month: number } | null>(null);
-  const selectedDate = selectedDateOverride ?? (today ? getNextOpenDateKey(today) : "");
+  const selectedDate = selectedDateOverride ?? defaultDateInfo?.dateKey ?? "";
   const viewMonth = useMemo(
     () => viewMonthOverride ?? (today ? { year: today.year, month: today.month } : null),
     [viewMonthOverride, today]
   );
-  const [selectedTime, setSelectedTime] = useState<string>("12:00 PM");
+  const [selectedTimeOverride, setSelectedTime] = useState<string>("12:00 PM");
+
+  const isTodaySelected = Boolean(todayKey && selectedDate === todayKey);
+  const todayHasNoSlotsLeft = useMemo(() => {
+    if (!todayKey || istNowMs === null) return false;
+    return getFirstAvailableSlot(todayKey, DEFAULT_SLOT_BUFFER_MINUTES, istNowMs) === null;
+  }, [todayKey, istNowMs]);
+
+  const slotStatuses = useMemo(
+    () =>
+      TIME_SLOTS.map((slot) => ({
+        slot,
+        elapsed: Boolean(
+          selectedDate &&
+            istNowMs !== null &&
+            isSlotElapsed(selectedDate, slot, DEFAULT_SLOT_BUFFER_MINUTES, istNowMs)
+        ),
+      })),
+    [selectedDate, istNowMs]
+  );
+
+  const hasAnyElapsedSlot = slotStatuses.some((s) => s.elapsed);
+  const firstOpenSlot = slotStatuses.find((s) => !s.elapsed)?.slot ?? null;
+  const selectedTime =
+    !selectedDate || istNowMs === null
+      ? selectedTimeOverride
+      : slotStatuses.some((s) => s.slot === selectedTimeOverride && !s.elapsed)
+        ? selectedTimeOverride
+        : firstOpenSlot ?? "";
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [mobile, setMobile] = useState("");
@@ -226,7 +239,7 @@ export function AppointmentForm({
     }
     for (let d = 1; d <= daysInMonth; d++) {
       const key = makeDateKey(viewMonth.year, viewMonth.month, d);
-      const isPast = key < todayKey;
+      const isPast = key < todayKey || (key === todayKey && todayHasNoSlotsLeft);
       const friday = isFridayKey(key);
       cells.push({
         key,
@@ -237,7 +250,7 @@ export function AppointmentForm({
       });
     }
     return cells;
-  }, [viewMonth, todayKey]);
+  }, [viewMonth, todayKey, todayHasNoSlotsLeft]);
 
   const canGoPrev =
     Boolean(viewMonth && today) &&
@@ -273,6 +286,11 @@ export function AppointmentForm({
       return;
     }
 
+    if (!selectedTime || isSlotElapsed(selectedDate, selectedTime, 0)) {
+      setErrorMsg("That time slot has already passed. Please select an upcoming time slot.");
+      return;
+    }
+
     if (Date.now() - loadedAtRef.current < 2500) {
       setErrorMsg("Please take a moment to review your selected time and details before submitting.");
       return;
@@ -288,6 +306,7 @@ export function AppointmentForm({
           countryCode,
           mobile: phoneValidation.digits,
           concern: concern || "General Consultation",
+          dateKey: selectedDate,
           selectedDate: formatReadableDate(selectedDate),
           selectedTime,
           notes: notes.slice(0, 150),
@@ -440,20 +459,31 @@ export function AppointmentForm({
               </span>
             ))
             : quickDates.map((d) => {
+              const isTodayFull = d.key === todayKey && todayHasNoSlotsLeft;
+              const disabled = d.isFriday || isTodayFull;
               const active = selectedDate === d.key;
               return (
                 <button
                   type="button"
                   key={d.key}
-                  disabled={d.isFriday}
-                  className={`gd-date-pill${active ? " active" : ""}${d.isFriday ? " off" : ""}`}
+                  disabled={disabled}
+                  title={
+                    d.isFriday
+                      ? "Clinic closed on Fridays"
+                      : isTodayFull
+                        ? "All time slots for today have ended"
+                        : undefined
+                  }
+                  className={`gd-date-pill${active ? " active" : ""}${disabled ? " off" : ""}`}
                   onClick={() => {
                     setSelectedDate(d.key);
                     const parsed = parseDateKey(d.key);
                     setViewMonth({ year: parsed.getUTCFullYear(), month: parsed.getUTCMonth() });
                   }}
                 >
-                  <span>{d.isFriday ? "Fri-OFF" : `${d.dayName} ${d.dayNum}`}</span>
+                  <span>
+                    {d.isFriday ? "Fri-OFF" : isTodayFull ? `${d.dayName} (Full)` : `${d.dayName} ${d.dayNum}`}
+                  </span>
                 </button>
               );
             })}
@@ -522,18 +552,31 @@ export function AppointmentForm({
 
       {/* 3. Horizontal Half-Hour Time Slots (09:30 AM to 07:30 PM) */}
       <div className="gd-field">
-        <span className="gd-label">3. SELECT PREFERRED TIME</span>
+        <div className="gd-scheduler-row-head">
+          <span className="gd-label">3. SELECT PREFERRED TIME</span>
+          {isTodaySelected && hasAnyElapsedSlot && (
+            <small className="gd-fri-note">Elapsed slots disabled (IST)</small>
+          )}
+          {!isTodaySelected && todayHasNoSlotsLeft && (
+            <small className="gd-fri-note">Today ended · showing next open day</small>
+          )}
+        </div>
         <div className="gd-time-strip" role="radiogroup" aria-label="Preferred appointment time slots">
-          {TIME_SLOTS.map((slot) => {
-            const active = selectedTime === slot;
+          {slotStatuses.map(({ slot, elapsed }) => {
+            const active = selectedTime === slot && !elapsed;
             return (
               <button
                 type="button"
                 role="radio"
                 aria-checked={active}
+                aria-disabled={elapsed}
+                disabled={elapsed}
+                title={elapsed ? "This time slot has already passed" : undefined}
                 key={slot}
-                className={`gd-time-chip${active ? " active" : ""}`}
-                onClick={() => setSelectedTime(slot)}
+                className={`gd-time-chip${active ? " active" : ""}${elapsed ? " elapsed" : ""}`}
+                onClick={() => {
+                  if (!elapsed) setSelectedTime(slot);
+                }}
               >
                 {slot}
               </button>

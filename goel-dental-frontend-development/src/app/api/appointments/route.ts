@@ -11,6 +11,7 @@ import {
 } from "@/lib/validation";
 import { maskIp, saveLead } from "@/lib/lead-store";
 import { notifyClinicOfLead } from "@/lib/notify";
+import { isSlotElapsed } from "@/lib/appointment-slots";
 
 const MIN_HUMAN_SUBMIT_MS = 2500;
 
@@ -90,6 +91,7 @@ export async function POST(request: Request) {
     const mobile = sanitizeText(body.mobile, 20);
     const concern = sanitizeText(body.concern, 80) || "General Consultation";
     const selectedDate = sanitizeText(body.selectedDate, 40);
+    const dateKey = sanitizeText(body.dateKey, 16);
     const selectedTime = sanitizeText(body.selectedTime, 24);
     const notes = sanitizeText(body.notes, 150);
     const pagePath = sanitizeText(body.pagePath, 120);
@@ -115,6 +117,13 @@ export async function POST(request: Request) {
     if (!selectedDate || !selectedTime) {
       return NextResponse.json(
         { ok: false, error: "Please choose your preferred appointment date and time slot." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    if (dateKey && isSlotElapsed(dateKey, selectedTime, 0)) {
+      return NextResponse.json(
+        { ok: false, error: "That time slot has already passed. Please choose an upcoming time slot." },
         { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }

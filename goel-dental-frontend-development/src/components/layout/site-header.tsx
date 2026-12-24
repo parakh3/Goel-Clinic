@@ -101,9 +101,9 @@ export function SiteHeader() {
         <Link href="/" className="brand" aria-label="Goel Dental home" onClick={closeMenu}>
           <Image
             src="/goel-dental-logo.png"
-            alt="Goel Dental — Advanced Dentistry India"
-            width={150}
-            height={48}
+            alt="Goel Dental — A Place Where Smile Begins"
+            width={186}
+            height={32}
             priority
           />
         </Link>

@@ -11,7 +11,12 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-light">
-            <Image src="/goel-dental-logo-white.png" alt="Goel Dental" width={150} height={48} />
+            <Image
+              src="/goel-dental-logo-white.png"
+              alt="Goel Dental — A Place Where Smile Begins"
+              width={208}
+              height={36}
+            />
           </Link>
           <p>
             Thoughtful, advanced dental care designed around you in South Delhi. Microscope endodontics, same-day CEREC

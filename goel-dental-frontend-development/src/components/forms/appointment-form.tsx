@@ -550,38 +550,41 @@ export function AppointmentForm({
         )}
       </div>
 
-      {/* 3. Horizontal Half-Hour Time Slots (09:30 AM to 07:30 PM) */}
+      {/* 3. Horizontal Half-Hour Time Slots (09:30 AM to 07:30 PM) — hides elapsed today slots */}
       <div className="gd-field">
         <div className="gd-scheduler-row-head">
           <span className="gd-label">3. SELECT PREFERRED TIME</span>
           {isTodaySelected && hasAnyElapsedSlot && (
-            <small className="gd-fri-note">Elapsed slots disabled (IST)</small>
+            <small className="gd-fri-note">Showing upcoming slots (IST)</small>
           )}
           {!isTodaySelected && todayHasNoSlotsLeft && (
             <small className="gd-fri-note">Today ended · showing next open day</small>
           )}
         </div>
         <div className="gd-time-strip" role="radiogroup" aria-label="Preferred appointment time slots">
-          {slotStatuses.map(({ slot, elapsed }) => {
-            const active = selectedTime === slot && !elapsed;
-            return (
-              <button
-                type="button"
-                role="radio"
-                aria-checked={active}
-                aria-disabled={elapsed}
-                disabled={elapsed}
-                title={elapsed ? "This time slot has already passed" : undefined}
-                key={slot}
-                className={`gd-time-chip${active ? " active" : ""}${elapsed ? " elapsed" : ""}`}
-                onClick={() => {
-                  if (!elapsed) setSelectedTime(slot);
-                }}
-              >
-                {slot}
-              </button>
-            );
-          })}
+          {slotStatuses.some((s) => !s.elapsed) ? (
+            slotStatuses
+              .filter((s) => !s.elapsed)
+              .map(({ slot }) => {
+                const active = selectedTime === slot;
+                return (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    key={slot}
+                    className={`gd-time-chip${active ? " active" : ""}`}
+                    onClick={() => setSelectedTime(slot)}
+                  >
+                    {slot}
+                  </button>
+                );
+              })
+          ) : (
+            <small className="gd-fri-note">
+              No remaining slots today — please choose another date.
+            </small>
+          )}
         </div>
       </div>
 

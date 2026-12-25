@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Manrope, Fraunces } from "next/font/google";
 import "./globals.css";
 import { FloatingCtaDock } from "@/components/ui/floating-cta-dock";
-import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
+import { AnalyticsScripts, GTM_ID } from "@/components/analytics/analytics-scripts";
 import { BookingProvider } from "@/components/forms/booking-provider";
 import { ScrollManager } from "@/components/layout/scroll-manager";
 
@@ -84,6 +84,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable} ${fraunces.variable}`}>
       <body>
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(GTM_ID)}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         <ScrollManager />
         <BookingProvider>
           {children}

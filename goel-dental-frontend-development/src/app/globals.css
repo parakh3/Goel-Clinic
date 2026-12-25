@@ -1825,6 +1825,131 @@ img {
   color: var(--muted);
 }
 
+/* 7-Step Sterilization Protocol vertical showcase */
+.sterilization-steps-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.sterilization-step-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 32px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 28px rgba(11, 43, 74, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sterilization-step-row:hover {
+  transform: translateY(-2px);
+  border-color: #e6cbb5;
+  box-shadow: 0 14px 36px rgba(11, 43, 74, 0.09);
+}
+
+.sterilization-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.sterilization-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sterilization-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid rgba(237, 116, 31, 0.22);
+  color: var(--primary-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sterilization-step-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.sterilization-step-content h3 {
+  font: 700 clamp(20px, 2vw, 26px) / 1.25 var(--heading);
+  color: var(--forest);
+  margin: 0;
+}
+
+.sterilization-step-content p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.sterilization-step-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--soft-alt);
+}
+
+.sterilization-step-img {
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.sterilization-step-row:hover .sterilization-step-img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+  .sterilization-step-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .sterilization-step-content p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sterilization-steps-list {
+    gap: 18px;
+  }
+
+  .sterilization-step-row {
+    padding: 16px;
+    border-radius: 16px;
+    gap: 16px;
+  }
+
+  .sterilization-step-content h3 {
+    font-size: 19px;
+  }
+
+  .sterilization-step-content p {
+    font-size: 14.5px;
+  }
+}
+
 .td-benefit-card svg {
   color: var(--primary);
 }

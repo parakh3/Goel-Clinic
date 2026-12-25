@@ -2,14 +2,33 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+const GOOGLE_TAG_DOMAINS = [
+  "https://www.googletagmanager.com",
+  "https://*.googletagmanager.com",
+  "https://tagassistant.google.com",
+  "https://www.google-analytics.com",
+  "https://*.google-analytics.com",
+  "https://analytics.google.com",
+  "https://*.analytics.google.com",
+  "https://www.googleadservices.com",
+  "https://*.googleadservices.com",
+  "https://*.googlesyndication.com",
+  "https://googleads.g.doubleclick.net",
+  "https://*.g.doubleclick.net",
+  "https://www.google.com",
+  "https://*.google.com",
+  "https://www.google.co.in",
+  "https://*.google.co.in",
+].join(" ");
+
 const CSP_DIRECTIVES = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${GOOGLE_TAG_DOMAINS} https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagassistant.google.com",
+  `img-src 'self' data: blob: https://i.ytimg.com ${GOOGLE_TAG_DOMAINS}`,
   "font-src 'self' https://fonts.gstatic.com data:",
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com https://www.googletagmanager.com https://challenges.cloudflare.com",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""} https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com`,
+  `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com ${GOOGLE_TAG_DOMAINS} https://challenges.cloudflare.com`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""} ${GOOGLE_TAG_DOMAINS} https://challenges.cloudflare.com`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

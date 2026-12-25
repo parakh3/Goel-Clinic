@@ -15,6 +15,8 @@ const GOOGLE_TAG_DOMAINS = [
   "https://*.googlesyndication.com",
   "https://googleads.g.doubleclick.net",
   "https://*.g.doubleclick.net",
+  "https://ad.doubleclick.net",
+  "https://*.doubleclick.net",
   "https://www.google.com",
   "https://*.google.com",
   "https://www.google.co.in",

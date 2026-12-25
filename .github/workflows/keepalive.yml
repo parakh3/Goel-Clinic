@@ -1,0 +1,27 @@
+name: Upstash Keep-Alive
+
+# Runs twice a week (Monday & Thursday at 10:00 AM IST / 04:30 UTC).
+# Calls /api/health (read-only LLEN — zero fake leads, zero emails sent).
+on:
+  schedule:
+    - cron: "30 4 * * 1,4"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Goel Dental health endpoint
+        env:
+          HEALTH_URL: ${{ secrets.HEALTH_CHECK_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$HEALTH_URL" ]; then
+            echo "Set HEALTH_CHECK_URL repository secret (e.g. https://www.goeldentalcare.com/api/health)"
+            exit 0
+          fi
+          if [ -n "$CRON_SECRET" ]; then
+            curl -fsS -m 15 -H "Authorization: Bearer $CRON_SECRET" "$HEALTH_URL"
+          else
+            curl -fsS -m 15 "$HEALTH_URL"
+          fi

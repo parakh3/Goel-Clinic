@@ -2001,7 +2001,7 @@ img {
 .split-step-media {
   position: relative;
   min-height: 340px;
-  background: #0d2136;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f5eee6 100%);
   overflow: hidden;
 }
 
@@ -2020,6 +2020,12 @@ img {
 
 .split-step-img {
   object-fit: cover;
+}
+
+.split-step-img.is-contain {
+  object-fit: contain;
+  padding: 20px 24px;
+  background: #ffffff;
 }
 
 .split-step-image-badge {
@@ -2176,8 +2182,12 @@ img {
   }
 
   .split-step-media {
-    min-height: 260px;
+    min-height: 220px;
     aspect-ratio: 16 / 10;
+  }
+
+  .split-step-img.is-contain {
+    padding: 14px 16px;
   }
 
   .split-step-body {
@@ -7800,6 +7810,12 @@ img {
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
+  #team .general-service-grid.team-grid .team-card-photo {
+    aspect-ratio: 4 / 5;
+  }
+  #team .general-service-grid.team-grid .team-card-photo img {
+    object-position: center 12%;
+  }
   .team-mobile-swipe-hint {
     display: block;
     text-align: center;
@@ -9332,20 +9348,31 @@ img {
   pointer-events: none;
 }
 
-.tech-carousel-caption span {
+.tech-carousel-caption > span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   max-width: 100%;
   background: rgba(11, 43, 74, 0.94);
   color: #fff;
   font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  padding: 9px 14px;
-  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.38;
+  padding: 9px 16px;
+  border-radius: 18px;
   box-shadow: 0 8px 20px rgba(11, 43, 74, 0.22);
   border: 1px solid rgba(255, 184, 121, 0.36);
+  text-align: left;
+}
+
+.tech-carousel-caption-text {
+  display: inline;
+  min-width: 0;
+}
+
+.tech-carousel-caption-text strong {
+  color: #ffd7b0;
+  font-weight: 800;
 }
 
 .tech-carousel-caption svg {
@@ -9412,20 +9439,44 @@ img {
 
 @media (max-width: 640px) {
   .tech-carousel-stage {
-    height: 300px;
+    height: 350px;
     border-radius: 14px;
   }
   .tech-carousel-img {
-    padding: 14px 14px 68px;
+    padding: 44px 48px 94px;
   }
   .tech-carousel-nav {
     width: 34px;
     height: 34px;
+    top: 42%;
   }
-  .tech-carousel-caption span {
+  .tech-carousel-counter {
+    top: 10px;
+    right: 10px;
+  }
+  .tech-carousel-prev {
+    left: 8px;
+  }
+  .tech-carousel-next {
+    right: 8px;
+  }
+  .tech-carousel-caption {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .tech-carousel-caption > span {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
     font-size: 11.5px;
-    padding: 7px 12px;
-    text-align: center;
+    line-height: 1.38;
+    padding: 9px 12px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  .tech-carousel-caption svg {
+    margin-top: 2px;
   }
 }
 

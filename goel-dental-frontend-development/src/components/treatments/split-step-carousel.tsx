@@ -12,6 +12,7 @@ export interface SplitStepSlide {
   src: string;
   alt: string;
   objectPosition?: string;
+  contain?: boolean;
 }
 
 interface SplitStepCarouselProps {
@@ -130,7 +131,7 @@ export function SplitStepCarousel({
                   alt={slide.alt}
                   fill
                   sizes="(max-width: 900px) 100vw, 50vw"
-                  className="split-step-img"
+                  className={`split-step-img${slide.contain ? " is-contain" : ""}`}
                   style={{ objectPosition: slide.objectPosition ?? "center" }}
                 />
               </div>
@@ -144,7 +145,6 @@ export function SplitStepCarousel({
 
         <div className="split-step-body">
           <div key={current.stepLabel} className="split-step-copy">
-            <span className="split-step-eyebrow">{current.stepLabel}</span>
             <h3>{current.title}</h3>
             <p>{current.description}</p>
             {current.highlight && (

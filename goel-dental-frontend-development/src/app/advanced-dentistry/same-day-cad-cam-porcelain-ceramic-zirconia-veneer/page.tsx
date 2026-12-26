@@ -67,6 +67,7 @@ const BLOCK_3_SLIDES: SplitStepSlide[] = [
     highlight: "Chairside Artistry · Custom shade-matched before final firing",
     src: "/images/technology/ivoclar-programat-cs4-ceramic-furnace.webp",
     alt: "Ivoclar ceramic furnace glazing hand-tinted CAD CAM veneers chairside at Goel Dental Delhi",
+    contain: true,
   },
   {
     stepLabel: "Step 4",
@@ -205,7 +206,7 @@ const EQUIPMENT_SLIDES: TechnologySlide[] = [
     alt: "In-house Renfert sand blasting preparation unit for bonding porcelain and zirconia veneers",
   },
   {
-    src: "/images/clinic/ba-veneers-after.webp",
+    src: "/images/technology/dentsply-sirona-cerec-cad-cam-suite.webp",
     title: "Different Veneer Blocks",
     caption: "Goel Dental maintains inventory of all shades of veneer blocks so you never have to wait.",
     alt: "IPS e.max CAD CEREC Tessera and Zirconia veneer blocks inventory at Goel Dental Malviya Nagar South Delhi",

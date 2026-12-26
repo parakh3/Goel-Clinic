@@ -292,6 +292,12 @@ export function ConcernTriage() {
       });
       autoIdxRef.current = closestIdx;
       setActiveMobileIdx(closestIdx);
+      if (window.matchMedia("(max-width: 640px)").matches) {
+        const centeredItem = CONCERN_OPTIONS[closestIdx];
+        if (centeredItem) {
+          setSelectedId(centeredItem.id);
+        }
+      }
     });
   }, []);
 
@@ -314,6 +320,7 @@ export function ConcernTriage() {
         const nextIdx = (autoIdxRef.current + 1) % CONCERN_OPTIONS.length;
         autoIdxRef.current = nextIdx;
         setActiveMobileIdx(nextIdx);
+        setSelectedId(CONCERN_OPTIONS[nextIdx].id);
         centerChipAtIndex(nextIdx, "smooth");
       }, MOBILE_AUTO_SCROLL_MS);
     };

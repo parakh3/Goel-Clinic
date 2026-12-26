@@ -180,8 +180,8 @@ export function TechnologyCarousel({
 
         <div className="tech-carousel-caption">
           <span>
-            <BadgeCheck size={15} aria-hidden="true" />{" "}
-            <span>
+            <BadgeCheck size={15} aria-hidden="true" />
+            <span className="tech-carousel-caption-text">
               {current.title ? <strong>{current.title} — </strong> : null}
               {current.caption}
             </span>

@@ -7434,26 +7434,117 @@ img {
   }
 }
 
+.gd-triage-mobile-indicator,
+.team-mobile-swipe-hint {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .gd-triage-chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 11vw;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    margin-inline: -16px;
+    padding: 6px 11vw 10px;
+  }
+  .gd-triage-chips::-webkit-scrollbar {
+    display: none;
   }
   .gd-triage-chip {
-    min-height: 52px;
-    padding: 9px 11px;
-    gap: 8px;
-    font-size: 12px;
-    border-radius: 12px;
+    flex: 0 0 78vw;
+    width: 78vw;
+    min-height: 54px;
+    padding: 11px 16px;
+    gap: 10px;
+    font-size: 13.5px;
+    border-radius: 14px;
+    justify-content: center;
+    text-align: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .gd-triage-chip-label {
+    flex: 0 1 auto;
   }
   .gd-triage-chip-icon {
-    flex: 0 0 26px;
-    width: 26px;
-    height: 26px;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
   }
   .gd-triage-chip-icon svg {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
+  }
+  .gd-triage-mobile-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 2px 0 10px;
+  }
+  .gd-triage-mobile-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gd-triage-mobile-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #dfc8b6;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .gd-triage-mobile-dot.active {
+    width: 18px;
+    background: var(--primary);
+  }
+  .gd-triage-mobile-hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Homepage 6 Doctor Profile Cards — Mobile Horizontal Scroll Only */
+  #team .general-service-grid.team-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    margin-inline: -16px;
+    padding: 6px 16px 14px;
+    align-items: stretch;
+  }
+  #team .general-service-grid.team-grid::-webkit-scrollbar {
+    display: none;
+  }
+  #team .general-service-grid.team-grid .team-card {
+    flex: 0 0 82vw;
+    max-width: 340px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .team-mobile-swipe-hint {
+    display: block;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
   }
 }
 

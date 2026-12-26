@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -240,11 +240,101 @@ const CONCERN_OPTIONS: ConcernOption[] = [
   },
 ];
 
+const MOBILE_AUTO_SCROLL_MS = 5000;
+
 export function ConcernTriage() {
   const [selectedId, setSelectedId] = useState<string>(CONCERN_OPTIONS[0].id);
   const [offerOpen, setOfferOpen] = useState(false);
+  const [activeMobileIdx, setActiveMobileIdx] = useState(0);
   const { openBookingModal } = useBookingModal();
+  const chipsRef = useRef<HTMLDivElement | null>(null);
+  const chipElsRef = useRef<Array<HTMLButtonElement | null>>([]);
+  const userInteractedRef = useRef(false);
+  const timerRef = useRef<number | null>(null);
+  const autoIdxRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
   const current = CONCERN_OPTIONS.find((item) => item.id === selectedId) ?? CONCERN_OPTIONS[0];
+
+  const stopAutoScroll = useCallback(() => {
+    userInteractedRef.current = true;
+    if (timerRef.current !== null) {
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const centerChipAtIndex = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
+    const container = chipsRef.current;
+    const chip = chipElsRef.current[index];
+    if (!container || !chip) return;
+    const targetLeft = chip.offsetLeft - (container.clientWidth - chip.offsetWidth) / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior });
+  }, []);
+
+  // Track which pill is centered on mobile for the subtle indicator dots
+  const handleChipsScroll = useCallback(() => {
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      const container = chipsRef.current;
+      if (!container) return;
+      const centerX = container.scrollLeft + container.clientWidth / 2;
+      let closestIdx = 0;
+      let closestDist = Number.POSITIVE_INFINITY;
+      chipElsRef.current.forEach((chip, idx) => {
+        if (!chip) return;
+        const chipCenter = chip.offsetLeft + chip.offsetWidth / 2;
+        const dist = Math.abs(chipCenter - centerX);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+      autoIdxRef.current = closestIdx;
+      setActiveMobileIdx(closestIdx);
+    });
+  }, []);
+
+  // Mobile-only 5s auto-scroll until the user manually scrolls or clicks
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mobileQuery = window.matchMedia("(max-width: 640px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const startIfEligible = () => {
+      if (timerRef.current !== null) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      if (!mobileQuery.matches || reducedMotionQuery.matches || userInteractedRef.current) {
+        return;
+      }
+      timerRef.current = window.setInterval(() => {
+        if (userInteractedRef.current || document.visibilityState !== "visible") return;
+        const nextIdx = (autoIdxRef.current + 1) % CONCERN_OPTIONS.length;
+        autoIdxRef.current = nextIdx;
+        setActiveMobileIdx(nextIdx);
+        centerChipAtIndex(nextIdx, "smooth");
+      }, MOBILE_AUTO_SCROLL_MS);
+    };
+
+    startIfEligible();
+    mobileQuery.addEventListener("change", startIfEligible);
+    reducedMotionQuery.addEventListener("change", startIfEligible);
+
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      mobileQuery.removeEventListener("change", startIfEligible);
+      reducedMotionQuery.removeEventListener("change", startIfEligible);
+    };
+  }, [centerChipAtIndex]);
 
   const handleDirectBooking = () => {
     openBookingModal({
@@ -257,18 +347,36 @@ export function ConcernTriage() {
   return (
     <>
       <div className="gd-triage">
-        <div className="gd-triage-chips" role="group" aria-label="Select your dental concern">
-          {CONCERN_OPTIONS.map((item) => {
+        <div
+          ref={chipsRef}
+          className="gd-triage-chips"
+          role="group"
+          aria-label="Select your dental concern"
+          onTouchStart={stopAutoScroll}
+          onPointerDown={stopAutoScroll}
+          onWheel={stopAutoScroll}
+          onScroll={handleChipsScroll}
+        >
+          {CONCERN_OPTIONS.map((item, idx) => {
             const active = item.id === selectedId;
             const ChipIcon = CONCERN_ICONS[item.id] ?? Sparkles;
             return (
               <button
                 type="button"
                 key={item.id}
+                ref={(el) => {
+                  chipElsRef.current[idx] = el;
+                }}
                 aria-pressed={active}
                 className={`gd-triage-chip${active ? " active" : ""}${item.isUrgent ? " is-urgent" : ""}`}
                 onClick={() => {
+                  stopAutoScroll();
                   setSelectedId(item.id);
+                  autoIdxRef.current = idx;
+                  setActiveMobileIdx(idx);
+                  if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches) {
+                    centerChipAtIndex(idx, "smooth");
+                  }
                   trackEvent("triage_select", { concern: item.id });
                 }}
               >
@@ -279,6 +387,20 @@ export function ConcernTriage() {
               </button>
             );
           })}
+        </div>
+
+        <div className="gd-triage-mobile-indicator" aria-hidden="true">
+          <div className="gd-triage-mobile-dots">
+            {CONCERN_OPTIONS.map((item, idx) => (
+              <span
+                key={item.id}
+                className={`gd-triage-mobile-dot${idx === activeMobileIdx ? " active" : ""}`}
+              />
+            ))}
+          </div>
+          <span className="gd-triage-mobile-hint">
+            {activeMobileIdx + 1} / {CONCERN_OPTIONS.length} · Swipe
+          </span>
         </div>
 
         <div className="gd-triage-panel">

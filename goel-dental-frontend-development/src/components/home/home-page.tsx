@@ -498,6 +498,9 @@ export function HomePage() {
                 </article>
               ))}
             </div>
+            <p className="team-mobile-swipe-hint" aria-hidden="true">
+              Swipe to explore all 6 specialists →
+            </p>
           </div>
         </section>
 

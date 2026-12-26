@@ -172,6 +172,7 @@ const nextConfig: NextConfig = {
       { source: "/treatments/denture", destination: "/treatments/dentures" },
       { source: "/advanced-dentistry/3d-smile-analysis", destination: "/advanced-dentistry/digital-smile-design" },
       { source: "/3d-smile-analysis", destination: "/advanced-dentistry/digital-smile-design" },
+      { source: "/advanced-dentistry/same-day-cad-cam-veneer", destination: "/advanced-dentistry/same-day-cad-cam-porcelain-ceramic-zirconia-veneer" },
     ].map((rule) => ({ ...rule, statusCode: 301 as const }));
 
     return [...legacyHtmlRedirects, ...slugAliases];

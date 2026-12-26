@@ -323,7 +323,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             badge: "FRONT TOOTH SMILE MAKEOVER",
             label: "Same Day CAD CAM Porcelain / Ceramic / Zirconia Veneer",
-            href: "/advanced-dentistry/same-day-cad-cam-veneer",
+            href: "/advanced-dentistry/same-day-cad-cam-porcelain-ceramic-zirconia-veneer",
           },
           {
             badge: "COMPARE ALL CROWN TIERS",
@@ -642,7 +642,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             badge: "FRONT TOOTH SMILE MAKEOVERS",
             label: "Same Day CAD CAM Porcelain / Ceramic / Zirconia Veneer",
-            href: "/advanced-dentistry/same-day-cad-cam-veneer",
+            href: "/advanced-dentistry/same-day-cad-cam-porcelain-ceramic-zirconia-veneer",
           },
           {
             badge: "SURGICAL TOOTH REPLACEMENT",

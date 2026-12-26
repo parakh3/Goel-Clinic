@@ -15,7 +15,9 @@ const DEDICATED_ADVANCED_PAGES: Record<string, DedicatedAdvancedPageEntry> = {
 };
 
 export function generateStaticParams() {
-  return ADVANCED_TREATMENTS.map((item) => ({ slug: item.slug }));
+  return ADVANCED_TREATMENTS.filter(
+    (item) => item.slug !== "same-day-cad-cam-porcelain-ceramic-zirconia-veneer"
+  ).map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({

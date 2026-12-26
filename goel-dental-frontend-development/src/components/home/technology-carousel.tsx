@@ -6,6 +6,7 @@ import { BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface TechnologySlide {
   src: string;
+  title?: string;
   caption: string;
   alt: string;
 }
@@ -60,11 +61,21 @@ export const TECHNOLOGY_SLIDES: TechnologySlide[] = [
 
 const AUTO_ADVANCE_MS = 4500;
 
-export function TechnologyCarousel() {
+export interface TechnologyCarouselProps {
+  slides?: TechnologySlide[];
+  ariaLabel?: string;
+  className?: string;
+}
+
+export function TechnologyCarousel({
+  slides = TECHNOLOGY_SLIDES,
+  ariaLabel = "Goel Dental in-house clinical technology",
+  className,
+}: TechnologyCarouselProps = {}) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const total = TECHNOLOGY_SLIDES.length;
+  const total = slides.length;
 
   const goPrev = useCallback(() => {
     setActive((idx) => (idx - 1 + total) % total);
@@ -108,14 +119,14 @@ export function TechnologyCarousel() {
     }
   };
 
-  const current = TECHNOLOGY_SLIDES[active];
+  const current = slides[active] ?? slides[0];
 
   return (
     <div
-      className="tech-carousel"
+      className={`tech-carousel${className ? ` ${className}` : ""}`}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Goel Dental in-house clinical technology"
+      aria-label={ariaLabel}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setPaused(true)}
@@ -126,11 +137,11 @@ export function TechnologyCarousel() {
       onTouchEnd={handleTouchEnd}
     >
       <div className="tech-carousel-stage">
-        {TECHNOLOGY_SLIDES.map((slide, idx) => {
+        {slides.map((slide, idx) => {
           const isCurrent = idx === active;
           return (
             <div
-              key={slide.src}
+              key={`${slide.src}-${idx}`}
               className={`tech-carousel-slide${isCurrent ? " is-active" : ""}`}
               aria-hidden={!isCurrent}
             >
@@ -169,19 +180,23 @@ export function TechnologyCarousel() {
 
         <div className="tech-carousel-caption">
           <span>
-            <BadgeCheck size={15} aria-hidden="true" /> {current.caption}
+            <BadgeCheck size={15} aria-hidden="true" />{" "}
+            <span>
+              {current.title ? <strong>{current.title} — </strong> : null}
+              {current.caption}
+            </span>
           </span>
         </div>
       </div>
 
       <div className="tech-carousel-dots" role="tablist" aria-label="Select technology slide">
-        {TECHNOLOGY_SLIDES.map((slide, idx) => (
+        {slides.map((slide, idx) => (
           <button
-            key={slide.src}
+            key={`${slide.src}-dot-${idx}`}
             type="button"
             role="tab"
             aria-selected={idx === active}
-            aria-label={`View ${slide.caption}`}
+            aria-label={`View ${slide.title ?? slide.caption}`}
             className={idx === active ? "is-active" : undefined}
             onClick={() => setActive(idx)}
           />

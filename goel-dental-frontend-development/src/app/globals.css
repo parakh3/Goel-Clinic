@@ -1950,6 +1950,269 @@ img {
   }
 }
 
+/* Split Step Carousel (Image Left, Synchronized Copy Right) */
+.split-step-carousel {
+  margin-top: 22px;
+  outline: none;
+}
+
+.split-step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.split-step-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #e4d1c0;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.split-step-tab:hover {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+
+.split-step-tab.is-active {
+  background: linear-gradient(135deg, #0d3257 0%, #09233d 100%);
+  color: #fff;
+  border-color: #0b2b4a;
+  box-shadow: 0 8px 18px rgba(11, 43, 74, 0.2);
+}
+
+.split-step-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(11, 43, 74, 0.07);
+}
+
+.split-step-media {
+  position: relative;
+  min-height: 340px;
+  background: #0d2136;
+  overflow: hidden;
+}
+
+.split-step-slide-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.split-step-slide-img.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.split-step-img {
+  object-fit: cover;
+}
+
+.split-step-image-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(207, 93, 18, 0.35);
+}
+
+.split-step-image-counter {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 30, 53, 0.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.split-step-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 34px;
+}
+
+.split-step-copy {
+  animation: splitStepFadeIn 0.32s ease;
+}
+
+@keyframes splitStepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.split-step-eyebrow {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--primary-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.split-step-body h3 {
+  font: 700 clamp(21px, 2.1vw, 27px) / 1.25 var(--heading);
+  color: var(--forest);
+  margin: 0 0 12px;
+}
+
+.split-step-body p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.split-step-highlight {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--soft-alt);
+  border-radius: 0 10px 10px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.split-step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.split-step-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #e2cbb8;
+  background: var(--white);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.split-step-arrow:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.split-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.split-step-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #dfc8b6;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.split-step-dots button.is-active {
+  width: 24px;
+  background: var(--primary);
+}
+
+/* Reused Equipment Carousel container sizing on dedicated CAD/CAM veneer page */
+.cadcam-tech-showcase {
+  max-width: 900px;
+  margin-inline: auto;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .split-step-card {
+    grid-template-columns: 1fr;
+  }
+
+  .split-step-media {
+    min-height: 260px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .split-step-body {
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .split-step-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .split-step-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .split-step-tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .split-step-body {
+    padding: 20px 18px;
+    gap: 18px;
+  }
+
+  .split-step-body p {
+    font-size: 14.5px;
+  }
+}
+
 .td-benefit-card svg {
   color: var(--primary);
 }

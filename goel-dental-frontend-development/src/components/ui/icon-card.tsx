@@ -8,6 +8,7 @@ interface IconCardProps {
   title: string;
   subtitle?: string;
   price?: string;
+  ctaLabel?: string;
   index?: number;
 }
 
@@ -17,6 +18,7 @@ export function IconCard({
   title,
   subtitle,
   price,
+  ctaLabel = "Learn more",
   index,
 }: IconCardProps) {
   return (
@@ -33,7 +35,7 @@ export function IconCard({
       {price && <strong className="gd-icon-card-price">{price}</strong>}
       {subtitle && <p>{subtitle}</p>}
       <span className="gd-icon-card-cta">
-        Learn more <ArrowUpRight size={14} />
+        {ctaLabel} <ArrowUpRight size={14} />
       </span>
     </Link>
   );

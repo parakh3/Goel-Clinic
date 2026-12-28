@@ -534,7 +534,7 @@ export default function SameDayCadCamVeneerPage() {
             <div className="braces-team-pair">
               <article className="whitening-specialist-grid braces-team-card">
                 <Image
-                  src="/images/clinic/dr-shikha-portrait.webp"
+                  src="/images/clinic/dr-shikha-goel.webp"
                   alt="Dr. Shikha Goel MDS (Reg. A-15208) Clinical Director and Cosmetic CAD CAM veneer specialist in South Delhi"
                   width={320}
                   height={400}

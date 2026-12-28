@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/home/home-page";
 
 export const metadata: Metadata = {
-  title: "Goel Dental | Expert Dental Care & Advanced Dentistry in Malviya Nagar, South Delhi",
+  title: { absolute: "Dentist in Malviya Nagar, South Delhi | Goel Dental" },
   description:
-    "Goel Dental Care in Malviya Nagar, South Delhi. Dental microscope root canals, CEREC same-day crowns, dental lasers, Erkoform lab appliances, Invisalign & Philips Zoom! whitening. 4.8★ (719+ Reviews).",
+    "Trusted dentist in Malviya Nagar, South Delhi near Saket, Hauz Khas & Green Park. Same-day appointments, painless root canals, dental implants, CEREC crowns, EMS GBT & Invisalign. 4.8★ (719+ Google Reviews).",
   alternates: { canonical: "/" },
 };
 

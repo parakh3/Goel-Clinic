@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { ContactForm } from "@/components/forms/contact-form";
+import { JsonLd } from "@/components/seo/json-ld";
 import { CLINIC_INFO } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -15,6 +16,25 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Goel Dental — Malviya Nagar, South Delhi",
+    url: "https://www.goeldentalcare.com/contact",
+    mainEntity: {
+      "@id": "https://www.goeldentalcare.com/#dentist",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.goeldentalcare.com/" },
+      { "@type": "ListItem", position: 2, name: "Contact Us", item: "https://www.goeldentalcare.com/contact" },
+    ],
+  };
+
   return (
     <>
       <SiteHeader />
@@ -112,6 +132,8 @@ export default function ContactPage() {
         </section>
       </main>
       <SiteFooter />
+      <JsonLd data={contactSchema} />
+      <JsonLd data={breadcrumbSchema} />
     </>
   );
 }

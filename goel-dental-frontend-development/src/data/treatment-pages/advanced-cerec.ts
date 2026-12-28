@@ -218,7 +218,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt: "Dr. Shikha Goel and Dr. Loveleen Gupta MDS Prosthodontist for same day crowns in South Delhi",
             badge: "CLINICAL DIRECTOR & RESTORATIVE SPECIALIST (FULL-TIME ON-SITE)",
             title: "Dr. Shikha Goel — Clinical Director & Restorative Specialist",
@@ -547,7 +547,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt: "Dr. Loveleen Gupta MDS Prosthodontist and Dr. Shikha Goel for same day dental bridges in Delhi",
             badge: "CLINICAL DIRECTOR & RESTORATIVE SPECIALIST (FULL-TIME ON-SITE)",
             title: "Dr. Shikha Goel — Clinical Director & Restorative Specialist",
@@ -897,7 +897,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt:
               "Dr. Shikha Goel MDS Clinical Director and Implant Prosthetics specialist in Malviya Nagar South Delhi",
             badge: "CLINICAL DIRECTOR & RESTORATIVE IMPLANTOLOGIST (FULL-TIME ON-SITE)",

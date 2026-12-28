@@ -2679,6 +2679,231 @@ img {
 
 .about-safety-pill svg {
   color: var(--primary);
+  flex-shrink: 0;
+}
+
+.about-safety-pills-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.about-safety-pills-stack .about-safety-pill {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.about-training-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 0 18px;
+}
+
+.about-training-list span {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+/* Dr. Shikha Goel Verified Certificates Grid + Lightbox */
+.about-certs-wrap {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.about-certs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.about-certs-head span {
+  font: 700 13px var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.about-certs-head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.about-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-cert-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #fffdfb;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-cert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 24px rgba(11, 43, 74, 0.1);
+}
+
+.about-cert-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f6f0ea;
+  overflow: hidden;
+}
+
+.about-cert-img {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.about-cert-zoom {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(11, 43, 74, 0.78);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.about-cert-caption {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px 10px;
+}
+
+.about-cert-caption strong {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.about-cert-caption span {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.about-cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(7, 20, 34, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.about-cert-modal {
+  position: relative;
+  width: min(820px, 100%);
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.about-cert-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.about-cert-modal-stage {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 560px);
+  background: #f7f2ec;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about-cert-modal-img {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.about-cert-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.about-cert-modal-meta {
+  display: grid;
+  text-align: center;
+  gap: 2px;
+}
+
+.about-cert-modal-meta strong {
+  font-size: 14.5px;
+  color: var(--forest);
+}
+
+.about-cert-modal-meta span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .about-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .about-training-list {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .about-cert-modal {
+    padding: 12px;
+  }
+
+  .about-cert-modal-stage {
+    height: 58vh;
+  }
 }
 
 @media (max-width: 900px) {
@@ -5985,6 +6210,21 @@ img {
   display: flex;
   align-items: center;
   gap: 7px;
+}
+
+.gd-location-areas {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--soft-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gd-location-areas strong {
+  color: var(--forest);
 }
 
 .gd-directions-btn {

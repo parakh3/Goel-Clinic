@@ -221,7 +221,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Senior Endodontist in Malviya Nagar South Delhi",
         badge: "DIRECTOR & SENIOR ENDODONTIST",
         title: "Dr. Shikha Goel — Director & Senior Endodontist",
@@ -525,7 +525,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Director and Senior Dental Surgeon in Malviya Nagar South Delhi",
         badge: "DIRECTOR & SENIOR DENTAL SURGEON",
         title: "Dr. Shikha Goel — Director & Senior Dental Surgeon",

@@ -27,6 +27,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PatientConcernsExplorer } from "@/components/about/patient-concerns-explorer";
 import { EvolutionComparisonSlider } from "@/components/about/evolution-comparison-slider";
 import { AboutVideoWall } from "@/components/about/about-video-wall";
+import { CertificatesShowcase } from "@/components/about/certificates-showcase";
 import { CLINIC_INFO } from "@/data/clinic";
 
 export const metadata: Metadata = {
@@ -206,6 +207,7 @@ export default function AboutPage() {
       "@type": "Person",
       name: "Dr. Shikha Goel",
       jobTitle: "Founder & Clinical Director",
+      image: "https://www.goeldentalcare.com/images/clinic/dr-shikha-goel.webp",
     },
     address: {
       "@type": "PostalAddress",
@@ -246,7 +248,7 @@ export default function AboutPage() {
                 Book Consultation <ArrowUpRight size={16} />
               </BookAppointmentButton>
               <a
-                href={CLINIC_INFO.social.youtube}
+                href="https://www.youtube.com/watch?v=dO0_j1Ntmh4"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button button-outline"
@@ -265,23 +267,6 @@ export default function AboutPage() {
             ),
           }}
         />
-
-        <div className="about-trust-strip" aria-label="Clinic credentials summary">
-          <div className="container about-trust-strip-inner">
-            <span>
-              <BadgeCheck size={15} /> 4.8★ Google (719+ Reviews)
-            </span>
-            <span>
-              <ShieldCheck size={15} /> QCI Certified
-            </span>
-            <span>
-              <Clock3 size={15} /> 16+ Years in South Delhi
-            </span>
-            <span>
-              <Microscope size={15} /> Same-Day CAD/CAM Lab
-            </span>
-          </div>
-        </div>
 
         {/* Section 2: Patient Concerns -> How We Solved Them (6 Interactive Pills) */}
         <section className="section-pad about-concerns-section">
@@ -364,16 +349,17 @@ export default function AboutPage() {
               <div className="about-leader-portrait-col">
                 <div className="about-leader-portrait">
                   <Image
-                    src="/images/clinic/dr-shikha-portrait.webp"
+                    src="/images/clinic/dr-shikha-goel.webp"
                     alt="Dr. Shikha Goel MDS Founder and Clinical Director at Goel Dental South Delhi"
                     fill
                     sizes="(max-width: 900px) 100vw, 340px"
                   />
                 </div>
-                <div className="about-training-badges">
-                  {TRAINING_BADGES.map((label) => (
-                    <span key={label}>
-                      <Sparkles size={13} aria-hidden="true" /> {label}
+
+                <div className="about-safety-pills about-safety-pills-stack">
+                  {SAFETY_STANDARDS.map(({ icon: Icon, label }) => (
+                    <span key={label} className="about-safety-pill">
+                      <Icon size={16} aria-hidden="true" /> {label}
                     </span>
                   ))}
                 </div>
@@ -393,10 +379,10 @@ export default function AboutPage() {
                   Periodontists, Pedodontists, and Oral Surgeons.
                 </p>
 
-                <div className="about-safety-pills">
-                  {SAFETY_STANDARDS.map(({ icon: Icon, label }) => (
-                    <span key={label} className="about-safety-pill">
-                      <Icon size={16} aria-hidden="true" /> {label}
+                <div className="about-training-badges about-training-list">
+                  {TRAINING_BADGES.map((label) => (
+                    <span key={label}>
+                      <Sparkles size={14} aria-hidden="true" /> {label}
                     </span>
                   ))}
                 </div>
@@ -404,6 +390,8 @@ export default function AboutPage() {
                 <Link href="/about/team#dr-shikha-goel" className="text-link">
                   View Full Credentials &amp; Team <ArrowUpRight size={16} />
                 </Link>
+
+                <CertificatesShowcase />
               </div>
             </div>
           </div>
@@ -463,14 +451,8 @@ export default function AboutPage() {
             <h2>
               Experience unhurried, <em>honest dental care.</em>
             </h2>
-            <p>
-              Lower Ground-floor clinic on Shivalik Road, Malviya Nagar—10 minutes from Gate 1 of
-              Malviya Nagar Metro, with dedicated parking and wheelchair access.
-            </p>
-            <p>
-              Open Saturday through Thursday, 9:30 AM – 8:00 PM (closed Fridays; emergency slots by
-              prior call).
-            </p>
+            <p>{CLINIC_INFO.malviyaNagar.address}</p>
+            <p>Clinic Hours: {CLINIC_INFO.hoursPrimary} (Closed Fridays; emergency slots by prior call)</p>
             <div>
               <BookAppointmentButton className="button button-primary" source="about_final_cta">
                 Book Consultation <ArrowUpRight size={16} />

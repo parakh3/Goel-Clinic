@@ -398,7 +398,7 @@ export function TeethWhiteningContent() {
         <section className="section-pad whitening-specialist">
           <div className="container whitening-specialist-grid">
             <Image
-              src="/images/clinic/dr-shikha-portrait.webp"
+              src="/images/clinic/dr-shikha-goel.webp"
               alt="Dr. Shikha Goel MDS cosmetic dentist and teeth whitening specialist in Malviya Nagar South Delhi"
               width={320}
               height={400}

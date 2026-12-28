@@ -216,7 +216,7 @@ export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Director at Goel Dental Malviya Nagar South Delhi",
         badge: "CLINICAL DIRECTOR & RESTORATIVE DENTIST",
         title: "Dr. Shikha Goel — Clinical Director & Restorative Dentist",
@@ -567,7 +567,7 @@ export const GUM_DEPIGMENTATION_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel Clinical Director and Cosmetic Dentist at Goel Dental Malviya Nagar",
         badge: "CLINICAL DIRECTOR & COSMETIC DENTIST (FULL-TIME ON-SITE)",
         title: "Dr. Shikha Goel — Clinical Director & Cosmetic Dentist",
@@ -870,7 +870,7 @@ export const POST_AND_CORE_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Endodontist at Goel Dental Malviya Nagar South Delhi",
         badge: "CLINICAL DIRECTOR & ENDODONTIST (FULL-TIME ON-SITE)",
         title: "Dr. Shikha Goel — Clinical Director & Endodontist",

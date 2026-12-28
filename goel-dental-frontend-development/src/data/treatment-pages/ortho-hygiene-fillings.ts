@@ -229,7 +229,7 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel Director and Certified Invisalign Provider at Goel Dental Malviya Nagar",
         badge: "DIRECTOR & CERTIFIED INVISALIGN® PROVIDER",
         title: "Dr. Shikha Goel — Director & Certified Invisalign® Provider",
@@ -542,7 +542,7 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel Director and Restorative Dental Surgeon at Goel Dental Malviya Nagar",
         badge: "DIRECTOR & RESTORATIVE DENTAL SURGEON",
         title: "Dr. Shikha Goel — Director & Restorative Dental Surgeon",
@@ -1035,7 +1035,7 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Director and Cosmetic Preventive Dentist at Goel Dental Malviya Nagar",
         badge: "DIRECTOR · ENDODONTIST & COSMETIC DENTIST",
         title: "Dr. Shikha Goel — Director, Endodontist & Cosmetic Dentist",
@@ -1309,7 +1309,7 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Director Endodontist and Conservative Dentist at Goel Dental Malviya Nagar",
         badge: "DIRECTOR · ENDODONTIST & COSMETIC DENTIST",
         title: "Dr. Shikha Goel — Director, Endodontist & Cosmetic Dentist",

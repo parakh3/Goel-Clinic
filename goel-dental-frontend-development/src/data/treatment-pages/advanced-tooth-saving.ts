@@ -268,7 +268,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt:
               "Dr. Shikha Goel and Dr. Ambika Sharma MDS Periodontist at Goel Dental Malviya Nagar South Delhi",
             badge: "DIRECTOR & RESTORATIVE DENTIST (FULL-TIME ON-SITE)",
@@ -609,7 +609,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt: "Dr. Shikha Goel MDS Endodontist and microscopic root canal specialist in South Delhi",
             badge: "DIRECTOR & ENDODONTIC SPECIALIST (FULL-TIME ON-SITE)",
             title: "Dr. Shikha Goel — Director & Endodontic Specialist (Full-Time On-Site)",
@@ -923,7 +923,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt: "Dr. Shikha Goel MDS Conservative Dentistry and Endodontics specialist in South Delhi",
             badge: "DIRECTOR & SENIOR ENDODONTIST (FULL-TIME ON-SITE)",
             title: "Dr. Shikha Goel — Director & Senior Endodontist (Full-Time On-Site)",
@@ -1221,7 +1221,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             initials: "SG",
             name: "Dr. Shikha Goel",
-            image: "/images/clinic/dr-shikha-portrait.webp",
+            image: "/images/clinic/dr-shikha-goel.webp",
             imageAlt: "Dr. Shikha Goel MDS Conservative Dentistry specialist in Malviya Nagar South Delhi",
             badge: "DIRECTOR & CONSERVATIVE DENTISTRY SPECIALIST (FULL-TIME ON-SITE)",
             title: "Dr. Shikha Goel — Director & Conservative Dentistry Specialist (Full-Time On-Site)",

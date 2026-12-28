@@ -527,7 +527,7 @@ export function DentalVeneersContent() {
 
             <article className="whitening-specialist-grid braces-team-card">
               <Image
-                src="/images/clinic/dr-shikha-portrait.webp"
+                src="/images/clinic/dr-shikha-goel.webp"
                 alt="Dr. Shikha Goel MDS cosmetic dentist and porcelain veneer specialist in Malviya Nagar South Delhi"
                 width={320}
                 height={400}

@@ -414,7 +414,7 @@ export function KidsRootCanalContent() {
             <div className="braces-team-pair">
               <article className="whitening-specialist-grid braces-team-card">
                 <Image
-                  src="/images/clinic/dr-shikha-portrait.webp"
+                  src="/images/clinic/dr-shikha-goel.webp"
                   alt="Dr. Shikha Goel Endodontist and Dr. Pravesh Bhardwaj Pedodontist at Goel Dental South Delhi"
                   width={320}
                   height={400}

@@ -46,7 +46,7 @@ export interface FeeCategory {
 
 export const PORTRAIT_CLINIC_IMAGES = new Set([
   "/images/clinic/dr-shikha-implant.webp",
-  "/images/clinic/dr-shikha-portrait.webp",
+  "/images/clinic/dr-shikha-goel.webp",
   "/images/clinic/dr-loveleen-gupta.webp",
   "/images/clinic/dr-prince-bedi.webp",
   "/images/clinic/dr-pravesh-bhardwaj.webp",
@@ -128,7 +128,7 @@ export const DOCTORS: DoctorProfile[] = [
       "E.max Veneers & Smile Design",
       "3D CBCT Dental Implants",
     ],
-    image: "/images/clinic/dr-shikha-portrait.webp",
+    image: "/images/clinic/dr-shikha-goel.webp",
     initials: "SG",
     phone: "+91 93102 07552",
   },

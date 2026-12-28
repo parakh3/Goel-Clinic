@@ -38,23 +38,82 @@ import {
   DOCTORS,
 } from "@/data/clinic";
 
+const HOME_FAQS = [
+  {
+    question: "Are fees shared in writing before starting any treatment?",
+    answer:
+      "Yes—after your specialist examination and any digital X-ray/scan, we present a clear written treatment plan with exact fee options before beginning.",
+  },
+  {
+    question: "Is Goel Dental open on Sundays, and how fast do you confirm bookings?",
+    answer:
+      "Yes, we are open Saturday through Thursday (9:30 AM – 8:00 PM), including Sundays (closed on Fridays). Our front desk confirms requests within 30 minutes during clinic hours.",
+  },
+  {
+    question: "How do you keep root canals and extractions comfortable for anxious patients?",
+    answer:
+      "Every procedure starts with topical numbing gel and targeted local anesthesia, plus optional Nitrous Oxide (laughing gas) conscious sedation for nervous adults and children.",
+  },
+  {
+    question: "How are dental instruments sterilized between patients?",
+    answer:
+      "All instruments follow a QCI-certified 7-step sterilization protocol using Class-B vacuum autoclaves, individually sealed pouches, and chairside opening in front of each patient.",
+  },
+  {
+    question: "How do I find a trusted dentist near me in Malviya Nagar for same-day appointments?",
+    answer:
+      "If you are searching for a trusted dentist near me in Malviya Nagar, Goel Dental is conveniently located on Main Shivalik Road (14/185-186, Lower Ground Floor, Malviya Nagar, New Delhi 110017), just minutes from Saket, Hauz Khas, Green Park, Panchsheel Park, and Khirki Extension. Led by Dr. Shikha Goel with a team of MDS specialists, our QCI-certified clinic offers painless single-sitting root canals, dental implants, teeth cleaning, and urgent toothache relief—online appointment booking and same-day walk-in slots available.",
+  },
+];
+
 export function HomePage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   const dentistSchema = {
     "@context": "https://schema.org",
     "@type": "Dentist",
     "@id": "https://www.goeldentalcare.com/#dentist",
     name: "Goel Dental",
+    alternateName: "Goel Dental Care",
+    description:
+      "QCI-certified multispecialty dental clinic on Main Shivalik Road, Malviya Nagar, South Delhi. Led by Dr. Shikha Goel (MDS) offering same-day appointments, microscopic root canals, dental implants, CEREC crowns, veneers, EMS GBT cleaning, and Invisalign.",
     url: "https://www.goeldentalcare.com/",
     image: "https://www.goeldentalcare.com/images/clinic/tour-reception.webp",
     logo: "https://www.goeldentalcare.com/goel-dental-logo.png",
+    hasMap: CLINIC_INFO.malviyaNagar.mapUrl,
     telephone: "+919310207552",
     email: "info@goeldentalcare.com",
     priceRange: "₹₹",
+    currenciesAccepted: "INR",
     founder: {
       "@type": "Person",
       name: "Dr. Shikha Goel",
       jobTitle: "Founder & Clinical Director",
+      image: "https://www.goeldentalcare.com/images/clinic/dr-shikha-goel.webp",
     },
+    areaServed: [
+      { "@type": "Place", name: "Malviya Nagar, New Delhi" },
+      { "@type": "Place", name: "Shivalik, New Delhi" },
+      { "@type": "Place", name: "Saket, New Delhi" },
+      { "@type": "Place", name: "Hauz Khas, New Delhi" },
+      { "@type": "Place", name: "Green Park, New Delhi" },
+      { "@type": "Place", name: "Panchsheel Park, New Delhi" },
+      { "@type": "Place", name: "Khirki Extension, New Delhi" },
+      { "@type": "Place", name: "Sheikh Sarai, New Delhi" },
+      { "@type": "Place", name: "Greater Kailash, New Delhi" },
+      { "@type": "AdministrativeArea", name: "South Delhi" },
+    ],
     medicalSpecialty: [
       "Endodontics",
       "Cosmetic Dentistry",
@@ -65,10 +124,20 @@ export function HomePage() {
       "Oral Surgery",
       "Pediatric Dentistry",
     ],
+    availableService: [
+      { "@type": "MedicalProcedure", name: "Single-Sitting & Microscopic Root Canal Treatment" },
+      { "@type": "MedicalProcedure", name: "Dental Implants (3D CBCT-Guided)" },
+      { "@type": "MedicalProcedure", name: "Teeth Cleaning & Swiss EMS GBT Airflow" },
+      { "@type": "MedicalProcedure", name: "Same-Day CEREC CAD/CAM Crowns & Veneers" },
+      { "@type": "MedicalProcedure", name: "Invisalign & Clear Aligners" },
+      { "@type": "MedicalProcedure", name: "Philips Zoom! Teeth Whitening" },
+      { "@type": "MedicalProcedure", name: "Wisdom Tooth Extraction" },
+      { "@type": "MedicalProcedure", name: "Emergency Dental Care" },
+    ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "14/185-186, Lower Ground Floor, Main Shivalik Road",
-      addressLocality: "Malviya Nagar, New Delhi",
+      streetAddress: "14/185-186, Lower Ground Floor, Main Shivalik Road, Malviya Nagar",
+      addressLocality: "New Delhi",
       postalCode: "110017",
       addressRegion: "Delhi",
       addressCountry: "IN",
@@ -306,30 +375,7 @@ export function HomePage() {
                     <h3>Common Questions Patients Ask Goel Dental</h3>
                   </div>
                   <div className="difference-faq-dark">
-                    <FaqAccordion
-                      items={[
-                        {
-                          question: "Are fees shared in writing before starting any treatment?",
-                          answer:
-                            "Yes—after your specialist examination and any digital X-ray/scan, we present a clear written treatment plan with exact fee options before beginning.",
-                        },
-                        {
-                          question: "Is Goel Dental open on Sundays, and how fast do you confirm bookings?",
-                          answer:
-                            "Yes, we are open Saturday through Thursday (9:30 AM – 8:00 PM), including Sundays (closed on Fridays). Our front desk confirms requests within 30 minutes during clinic hours.",
-                        },
-                        {
-                          question: "How do you keep root canals and extractions comfortable for anxious patients?",
-                          answer:
-                            "Every procedure starts with topical numbing gel and targeted local anesthesia, plus optional Nitrous Oxide (laughing gas) conscious sedation for nervous adults and children.",
-                        },
-                        {
-                          question: "How are dental instruments sterilized between patients?",
-                          answer:
-                            "All instruments follow a QCI-certified 7-step sterilization protocol using Class-B vacuum autoclaves, individually sealed pouches, and chairside opening in front of each patient.",
-                        },
-                      ]}
-                    />
+                    <FaqAccordion items={HOME_FAQS} />
                   </div>
                 </div>
               </RevealOnScroll>
@@ -598,6 +644,11 @@ export function HomePage() {
                   ))}
                 </ul>
 
+                <p className="gd-location-areas">
+                  <strong>Serving nearby:</strong> Malviya Nagar, Shivalik, Saket, Hauz Khas, Green Park, Panchsheel
+                  Park, Khirki Extension &amp; Greater Kailash — same-day &amp; walk-in slots available.
+                </p>
+
                 <a
                   href={CLINIC_INFO.malviyaNagar.mapUrl}
                   target="_blank"
@@ -635,6 +686,7 @@ export function HomePage() {
       </main>
       <SiteFooter />
       <JsonLd data={dentistSchema} />
+      <JsonLd data={faqSchema} />
     </>
   );
 }

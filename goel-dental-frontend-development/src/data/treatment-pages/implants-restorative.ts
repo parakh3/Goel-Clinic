@@ -223,7 +223,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Director and Lead Restorative Implantologist in Malviya Nagar South Delhi",
         badge: "DIRECTOR & LEAD RESTORATIVE IMPLANTOLOGIST",
         title: "Dr. Shikha Goel — Director & Lead Restorative Implantologist",
@@ -552,7 +552,7 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Conservative Dentistry and Endodontics specialist in Malviya Nagar Delhi",
         badge: "DIRECTOR · ENDODONTIST & CONSERVATIVE DENTIST",
         title: "Dr. Shikha Goel — Director, Endodontist & Conservative Dentist",
@@ -889,7 +889,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Restorative and CAD CAM crown specialist in Malviya Nagar South Delhi",
         badge: "DIRECTOR · ENDODONTIST & RESTORATIVE DENTIST",
         title: "Dr. Shikha Goel — Director, Endodontist & Restorative Dentist",
@@ -1303,7 +1303,7 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
       {
         initials: "SG",
         name: "Dr. Shikha Goel",
-        image: "/images/clinic/dr-shikha-portrait.webp",
+        image: "/images/clinic/dr-shikha-goel.webp",
         imageAlt: "Dr. Shikha Goel MDS Endodontist and restorative dental bridge specialist in Malviya Nagar South Delhi",
         badge: "DIRECTOR · ENDODONTIST & RESTORATIVE DENTIST",
         title: "Dr. Shikha Goel — Director, Endodontist & Restorative Dentist",

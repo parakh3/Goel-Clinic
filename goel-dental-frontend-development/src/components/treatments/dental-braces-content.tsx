@@ -545,7 +545,7 @@ export function DentalBracesContent() {
 
               <article className="whitening-specialist-grid braces-team-card">
                 <Image
-                  src="/images/clinic/dr-shikha-portrait.webp"
+                  src="/images/clinic/dr-shikha-goel.webp"
                   alt="Dr. Prince Bedi MDS Orthodontist and Dr. Shikha Goel at Goel Dental Malviya Nagar South Delhi"
                   width={320}
                   height={400}

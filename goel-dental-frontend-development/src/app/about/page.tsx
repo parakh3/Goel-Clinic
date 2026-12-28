@@ -96,11 +96,11 @@ const TRAINING_BADGES = [
   "Robotic & Digital Dentistry",
 ];
 
-const SAFETY_STANDARDS = [
-  { icon: BadgeCheck, label: "Strict MDS Selection Criteria" },
-  { icon: Hospital, label: "Hospital Tie-Ups for GA Surgeries" },
-  { icon: Clock3, label: "Minimal Waiting Time Scheduling" },
-];
+// const SAFETY_STANDARDS = [
+//   { icon: BadgeCheck, label: "Strict MDS Selection Criteria" },
+//   { icon: Hospital, label: "Hospital Tie-Ups for GA Surgeries" },
+//   { icon: Clock3, label: "Minimal Waiting Time Scheduling" },
+// ];
 
 const ABOUT_CARDS = [
   {
@@ -356,13 +356,13 @@ export default function AboutPage() {
                   />
                 </div>
 
-                <div className="about-safety-pills about-safety-pills-stack">
+                {/* <div className="about-safety-pills about-safety-pills-stack">
                   {SAFETY_STANDARDS.map(({ icon: Icon, label }) => (
                     <span key={label} className="about-safety-pill">
                       <Icon size={16} aria-hidden="true" /> {label}
                     </span>
                   ))}
-                </div>
+                </div> */}
               </div>
 
               <div className="about-leader-copy">

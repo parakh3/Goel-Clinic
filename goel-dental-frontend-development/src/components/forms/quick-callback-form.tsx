@@ -20,7 +20,8 @@ const TOPIC_OPTIONS = [
   "Dental Implants / Bridges",
   "Invisalign / Braces",
   "Kids Dentistry",
-  "Wisdom Tooth / Extraction",
+  "Wisdom Tooth Extraction",
+  "Simple Tooth Extraction",
   "Night / Sports Guard",
   "Gum Depigmentation / Dentures",
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { isPortraitClinicImage } from "@/data/clinic";
@@ -11,6 +11,7 @@ export interface StepPhotoItem {
   alt: string;
   caption?: string;
   description?: string;
+  descriptionNode?: ReactNode;
 }
 
 const READ_MORE_THRESHOLD = 88;
@@ -53,12 +54,12 @@ export function StepPhotosStrip({ photos }: { photos: StepPhotoItem[] }) {
                     <span className="gd-step-photo-text">{cleanCaption}</span>
                   </div>
                 )}
-                {cleanDesc && (
+                {(cleanDesc || photo.descriptionNode) && (
                   <div className="gd-step-photo-desc-wrap">
                     <p
                       className={`gd-step-photo-desc${needsToggle && !isOpen ? " is-clamped" : ""}`}
                     >
-                      {cleanDesc}
+                      {photo.descriptionNode ?? cleanDesc}
                     </p>
                     {needsToggle && (
                       <button

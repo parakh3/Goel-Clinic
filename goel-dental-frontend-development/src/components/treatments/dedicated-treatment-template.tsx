@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
@@ -45,6 +45,7 @@ export interface TechStripSpec {
 
 export interface DedicatedTreatmentSpec {
   slug: string;
+  disableAutoSchema?: boolean;
   schema: {
     name: string;
     description: string;
@@ -98,6 +99,7 @@ export interface DedicatedTreatmentSpec {
       };
     }[];
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
+    checklistSideImage?: { src: string; alt: string };
     figure?: {
       src: string;
       alt: string;
@@ -116,7 +118,9 @@ export interface DedicatedTreatmentSpec {
       detail: RichContent;
       subPoints?: { label: string; text: RichContent }[];
     }[];
+    hideStepCards?: boolean;
     stepPhotos?: { step?: string; src: string; alt: string; caption?: string; description?: string }[];
+    stepPhotosNote?: string;
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     interactiveWidget?: "restoration-3d";
     figures?: {
@@ -147,6 +151,14 @@ export interface DedicatedTreatmentSpec {
       caption: RichContent;
       objectPosition?: "top" | "center";
       cta?: { label: string; href: string };
+    };
+    journey?: {
+      heading: string;
+      imageSrc: string;
+      imageAlt: string;
+      ctaLabel?: string;
+      ctaHref?: string;
+      download?: boolean;
     };
     warranty?: {
       heading: string;
@@ -225,6 +237,7 @@ export interface DedicatedTreatmentSpec {
     heading: string;
     imageSrc: string;
     imageAlt: string;
+    imageContain?: boolean;
     badgeTitle: string;
     detail: RichContent;
     linkHref?: string;
@@ -521,26 +534,61 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               ))}
 
             {spec.signs.checklist && (
-              <div className="braces-inclusions-box">
-                <h3>
-                  <RichText content={spec.signs.checklist.heading} />
-                </h3>
-                <ul>
-                  {spec.signs.checklist.items.map((item, idx) => (
-                    <li key={idx}>
-                      <CheckCircle2 size={17} />
-                      <span>
-                        <RichText content={item} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {spec.signs.checklist.note && (
-                  <p className="braces-aligner-note">
-                    <RichText content={spec.signs.checklist.note} />
-                  </p>
-                )}
-              </div>
+              spec.signs.checklistSideImage ? (
+                <div className="gd-checklist-split">
+                  <div className="braces-inclusions-box">
+                    <h3>
+                      <RichText content={spec.signs.checklist.heading} />
+                    </h3>
+                    <ul>
+                      {spec.signs.checklist.items.map((item, idx) => (
+                        <li key={idx}>
+                          <CheckCircle2 size={17} />
+                          <span>
+                            <RichText content={item} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {spec.signs.checklist.note && (
+                      <p className="braces-aligner-note">
+                        <RichText content={spec.signs.checklist.note} />
+                      </p>
+                    )}
+                  </div>
+                  <div className="gd-checklist-split-media">
+                    <Image
+                      src={spec.signs.checklistSideImage.src}
+                      alt={spec.signs.checklistSideImage.alt}
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 960px) 100vw, 48vw"
+                      className="gd-checklist-split-img"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="braces-inclusions-box">
+                  <h3>
+                    <RichText content={spec.signs.checklist.heading} />
+                  </h3>
+                  <ul>
+                    {spec.signs.checklist.items.map((item, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2 size={17} />
+                        <span>
+                          <RichText content={item} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {spec.signs.checklist.note && (
+                    <p className="braces-aligner-note">
+                      <RichText content={spec.signs.checklist.note} />
+                    </p>
+                  )}
+                </div>
+              )
             )}
 
             {spec.signs.figure && (
@@ -586,43 +634,53 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
               <RichText content={spec.steps.intro} />
             </p>
 
-            <div className="whitening-protocol-grid">
-              {spec.steps.items.map((step) => (
-                <article key={step.num}>
-                  <span>{step.num}</span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    {step.detail && (
-                      <p>
-                        <RichText content={step.detail} />
-                      </p>
-                    )}
-                    {step.subPoints && step.subPoints.length > 0 && (
-                      <ul style={{ marginTop: 8, paddingLeft: 18, display: "grid", gap: 6, fontSize: 13.5, lineHeight: 1.55, color: "#364a60" }}>
-                        {step.subPoints.map((sp) => (
-                          <li key={sp.label}>
-                            <strong>{sp.label}: </strong>
-                            <RichText content={sp.text} />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
+            {!spec.steps.hideStepCards && (
+              <div className="whitening-protocol-grid">
+                {spec.steps.items.map((step) => (
+                  <article key={step.num}>
+                    <span>{step.num}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      {step.detail && (
+                        <p>
+                          <RichText content={step.detail} />
+                        </p>
+                      )}
+                      {step.subPoints && step.subPoints.length > 0 && (
+                        <ul style={{ marginTop: 8, paddingLeft: 18, display: "grid", gap: 6, fontSize: 13.5, lineHeight: 1.55, color: "#364a60" }}>
+                          {step.subPoints.map((sp) => (
+                            <li key={sp.label}>
+                              <strong>{sp.label}: </strong>
+                              <RichText content={sp.text} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
 
             {spec.steps.stepPhotos && spec.steps.stepPhotos.length > 0 && (
-              <StepPhotosStrip
-                photos={spec.steps.stepPhotos.map((photo, idx) => ({
-                  ...photo,
-                  description:
-                    photo.description ??
-                    (spec.steps.items[idx]
-                      ? richContentToText(spec.steps.items[idx].detail)
-                      : undefined),
-                }))}
-              />
+              <>
+                <StepPhotosStrip
+                  photos={spec.steps.stepPhotos.map((photo, idx) => ({
+                    ...photo,
+                    description:
+                      photo.description ??
+                      (spec.steps.items[idx]
+                        ? richContentToText(spec.steps.items[idx].detail)
+                        : undefined),
+                    descriptionNode: spec.steps.items[idx]?.detail ? (
+                      <RichText content={spec.steps.items[idx].detail} />
+                    ) : undefined,
+                  }))}
+                />
+                {spec.steps.stepPhotosNote && (
+                  <p className="gd-step-photos-note">{spec.steps.stepPhotosNote}</p>
+                )}
+              </>
             )}
 
             {spec.steps.interactiveWidget === "restoration-3d" && <Restoration3DPreview />}
@@ -817,6 +875,35 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                   )}
                 </figcaption>
               </figure>
+            )}
+
+            {spec.pricing.journey && (
+              <div className="gd-journey-section">
+                <h2>{spec.pricing.journey.heading}</h2>
+                <div className="gd-journey-media">
+                  <Image
+                    src={spec.pricing.journey.imageSrc}
+                    alt={spec.pricing.journey.imageAlt}
+                    width={1344}
+                    height={756}
+                    sizes="(max-width: 960px) 100vw, 1140px"
+                    className="gd-journey-img"
+                  />
+                </div>
+                {spec.pricing.journey.ctaLabel && spec.pricing.journey.ctaHref && (
+                  <div className="gd-journey-cta">
+                    <a
+                      href={spec.pricing.journey.ctaHref}
+                      download={spec.pricing.journey.download ? true : undefined}
+                      target={spec.pricing.journey.download ? undefined : "_blank"}
+                      rel={spec.pricing.journey.download ? undefined : "noopener noreferrer"}
+                      className="button button-primary"
+                    >
+                      <Download size={16} aria-hidden="true" /> {spec.pricing.journey.ctaLabel}
+                    </a>
+                  </div>
+                )}
+              </div>
             )}
 
             {spec.pricing.warranty && (
@@ -1084,7 +1171,8 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                     src={spec.infectionControl.imageSrc}
                     alt={spec.infectionControl.imageAlt}
                     width={420}
-                    height={280}
+                    height={spec.infectionControl.imageContain ? 420 : 280}
+                    className={spec.infectionControl.imageContain ? "is-contain" : undefined}
                   />
                 </div>
                 <div className="gd-sterilization-body">
@@ -1182,8 +1270,8 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
         </section>
       </main>
       <SiteFooter />
-      <JsonLd data={procedureSchema} />
-      <JsonLd data={faqSchema} />
+      {!spec.disableAutoSchema && <JsonLd data={procedureSchema} />}
+      {!spec.disableAutoSchema && <JsonLd data={faqSchema} />}
     </>
   );
 }

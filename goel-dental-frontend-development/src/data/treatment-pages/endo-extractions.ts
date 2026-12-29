@@ -641,6 +641,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
 
 export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
   slug: "wisdom-tooth-extraction",
+  disableAutoSchema: true,
   schema: {
     name: "Wisdom & Surgical Tooth Extraction in Malviya Nagar, South Delhi",
     description:
@@ -699,12 +700,17 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         [{ strong: "Recurring cheek biting, bad taste, or cyst/infection" }, " around an unerupted tooth"],
       ],
     },
+    checklistSideImage: {
+      src: "/images/wisdom-tooth/signs-of-impacted-wisdom-tooth-extraction.webp",
+      alt: "Causes of Wisdom Teeth Pain",
+    },
   },
   steps: {
     eyebrow: "DIAGNOSIS & SURGERY UNDER ONE ROOF",
     heading: "Same-Visit Wisdom Tooth Surgery with In-House OPG, PRF & 7-Step Sterilization",
     intro:
       "You never have to waste hours visiting an outside diagnostic lab for a full-mouth X-ray before your treatment. Everything is completed under one roof at our Main Shivalik Road clinic:",
+    hideStepCards: true,
     items: [
       {
         num: "01",
@@ -743,23 +749,25 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       },
       {
         step: "Step 02",
-        src: "/images/clinic/dr-shikha-reception.webp",
-        alt: "Topical gel and gentle local anesthesia before surgical extraction at Goel Dental",
+        src: "/images/wisdom-tooth/two-step-comfort-anesthesia-wisdom-tooth.webp",
+        alt: "Dentist preparing flavored topical numbing gel applicator for painless local anesthesia at Goel Dental Delhi",
         caption: "Two-Step Comfort Anesthesia",
       },
       {
         step: "Step 03",
-        src: "/images/clinic/tour-operatories.webp",
-        alt: "Sterile surgical operatory for impacted wisdom tooth extraction at Goel Dental",
+        src: "/images/wisdom-tooth/class-b-autoclave-sterilized-microsurgical-instruments.webp",
+        alt: "Individually pouched Class-B autoclave sterilized micro-surgical dental instruments on sterile tray at Goel Dental",
         caption: "Minimally Invasive Removal",
       },
       {
         step: "Step 04",
-        src: "/images/clinic/tour-consultation.webp",
-        alt: "PRF socket healing and post-surgical care at Goel Dental Malviya Nagar",
+        src: "/images/wisdom-tooth/in-house-prf-centrifuge-wisdom-tooth-healing.webp",
+        alt: "Clinical PRF centrifuge machine and sterile glass tubes for accelerated wisdom tooth socket healing at Goel Dental",
         caption: "In-House PRF Faster Healing",
       },
     ],
+    stepPhotosNote:
+      "*Note: Images are for representational purpose only, actual equipment shown may differ",
   },
   pricing: {
     eyebrow: "SURGICAL VS. SIMPLE EXTRACTION FEES",
@@ -770,20 +778,41 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
         headers: ["Procedure Type", "When It Is Needed", "Diagnostic & Healing Support", "Starting Fee"],
         rows: [
           [
-            { strong: "Wisdom / Surgical Tooth Extraction" },
-            "Impacted wisdom teeth (vertical, angular, or horizontal), half-erupted molars & broken roots below the gumline",
+            { strong: "Wisdom / Surgical Tooth Extraction Category 1" },
+            "Impacted wisdom teeth (Partially Erupted, soft tissue impaction)",
             "In-house Digital OPG + Local Anesthesia + optional PRF faster-healing socket graft (30–45 mins)",
-            "₹2,500 onwards (varies by impaction depth & PRF)",
+            { strong: "₹2,500 – ₹5,500" },
+          ],
+          [
+            { strong: "Wisdom / Surgical Tooth Extraction Category 2" },
+            "Deep Bony / Horizontal Impaction / Cyst / Partially Broken",
+            "In-house Digital OPG + Local Anesthesia + optional PRF faster-healing socket graft (30–45 mins)",
+            { strong: "₹5,500 – ₹8,500" },
+          ],
+          [
+            { strong: "Optional In-House PRF Faster-Healing Membrane" },
+            "Prepared in house with 5 – 10 ml of your own blood",
+            "Placed at extraction site for faster healing",
+            { strong: "₹1,500" },
           ],
           [
             { strong: "Simple (Non-Surgical) Extraction" },
             "Fully erupted loose teeth, severely decayed crowns above the gums & milk teeth",
             "Digital RVG X-ray + Local Anesthesia; 15–20 mins; no stitches",
-            "₹1,500 onwards",
+            { strong: "₹1,500 - ₹2,500" },
           ],
         ],
       },
     ],
+    journey: {
+      heading: "Painless Wisdom Tooth Extraction Journey",
+      imageSrc: "/images/wisdom-tooth/wisdom-tooth-extraction-7-day-recovery-journey.webp",
+      imageAlt:
+        "7-day wisdom tooth extraction journey at Goel Dental South Delhi: Day 1 OPG/CBCT scan, same-day extraction and optional PRF, Days 2 to 6 recovery and medication, and Day 7 stitch removal",
+      ctaLabel: "Download Post Extraction Instructions",
+      ctaHref: "/downloads/post-extraction-care-instructions.pdf",
+      download: true,
+    },
     banner: {
       eyebrow: "SAME-DAY IN-HOUSE OPG EVALUATION",
       heading: "Have an Existing OPG X-Ray or Experiencing Acute Wisdom Tooth Swelling?",
@@ -830,8 +859,9 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
     id: "strict-infection-control",
     eyebrow: "PATIENT SAFETY & SURGICAL STERILIZATION",
     heading: "Strict Infection Control & Safety",
-    imageSrc: "/images/clinic/tour-sterilisation.webp",
-    imageAlt: "Class-B autoclaved surgical kits and 7-step sterilization bay at Goel Dental South Delhi",
+    imageSrc: "/images/wisdom-tooth/qci-certified-7-step-sterilization-badge.webp",
+    imageAlt: "QCI Certified Clinic 7-Step Class-B Sterilization Protocol trust badge at Goel Dental South Delhi",
+    imageContain: true,
     badgeTitle: "Strict Infection Control & Safety",
     detail: [
       "Single-use surgical blades, sterile saline irrigation, and individually pouched ",

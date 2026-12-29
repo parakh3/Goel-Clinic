@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, ImageIcon, Phone } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroBanner } from "@/components/ui/hero-banner";
@@ -131,14 +131,7 @@ export default function TechnologyPage() {
                         style={tech.imagePosition ? { objectPosition: tech.imagePosition } : undefined}
                       />
                     ) : (
-                      <div
-                        className="tech-card-placeholder"
-                        aria-label={tech.imageAlt ?? `${tech.name} image placeholder`}
-                      >
-                        <ImageIcon size={30} aria-hidden="true" />
-                        <strong>{tech.name}</strong>
-                        <span>Image coming soon</span>
-                      </div>
+                      <div className="tech-card-placeholder" aria-hidden="true" />
                     )}
                   </div>
 

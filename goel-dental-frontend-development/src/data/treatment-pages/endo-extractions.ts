@@ -793,7 +793,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
             { strong: "Optional In-House PRF Faster-Healing Membrane" },
             "Prepared in house with 5 – 10 ml of your own blood",
             "Placed at extraction site for faster healing",
-            { strong: "₹1,500" },
+            { strong: "₹2,500" },
           ],
           [
             { strong: "Simple (Non-Surgical) Extraction" },

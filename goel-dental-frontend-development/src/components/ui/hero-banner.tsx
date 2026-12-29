@@ -11,6 +11,7 @@ interface HeroBannerProps {
   lead: string;
   actions?: ReactNode;
   showTrustStrips?: boolean;
+  quickCallDefaultTopic?: string;
   image?: {
     src: string;
     alt: string;
@@ -25,6 +26,7 @@ export function HeroBanner({
   lead,
   actions,
   showTrustStrips = true,
+  quickCallDefaultTopic,
   image,
 }: HeroBannerProps) {
   const bgSrc = image?.src ?? "/images/clinic/hero-reception.webp";
@@ -60,7 +62,10 @@ export function HeroBanner({
           </div>
 
           <QuickCallbackForm
-            defaultTopic={breadcrumbs[breadcrumbs.length - 1]?.label || "General Enquiry"}
+            defaultTopic={
+              quickCallDefaultTopic ??
+              (breadcrumbs[breadcrumbs.length - 1]?.label || "General Enquiry")
+            }
           />
         </div>
       </div>

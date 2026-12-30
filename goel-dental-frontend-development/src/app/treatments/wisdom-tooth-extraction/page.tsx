@@ -21,10 +21,10 @@ const WISDOM_EXTRACTION_GRAPH_SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalClinic",
-      "@id": "https://goeldentalcare.com/#clinic",
+      "@type": ["Dentist", "MedicalClinic"],
+      "@id": "https://www.goeldentalcare.com/#clinic",
       name: "Goel Dental",
-      url: "https://goeldentalcare.com/",
+      url: "https://www.goeldentalcare.com/",
       telephone: "+91-93102-07552",
       address: {
         "@type": "PostalAddress",
@@ -36,10 +36,10 @@ const WISDOM_EXTRACTION_GRAPH_SCHEMA = {
     },
     {
       "@type": "MedicalProcedure",
-      "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#procedure",
+      "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#procedure",
       name: "Wisdom Tooth Extraction",
       alternateName: ["Surgical Third Molar Removal", "Akal Daad Extraction"],
-      url: "https://goeldentalcare.com/treatments/wisdom-tooth-extraction",
+      url: "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction",
       procedureType: "https://schema.org/SurgicalProcedure",
       bodyLocation: "Mandible and Maxilla (Third Molar)",
       preparation:
@@ -65,46 +65,46 @@ const WISDOM_EXTRACTION_GRAPH_SCHEMA = {
         identifier: "A-12918",
       },
       provider: {
-        "@id": "https://goeldentalcare.com/#clinic",
+        "@id": "https://www.goeldentalcare.com/#clinic",
       },
       mainEntityOfPage: {
-        "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
+        "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
       },
     },
     {
       "@type": "WebSite",
-      "@id": "https://goeldentalcare.com/#website",
-      url: "https://goeldentalcare.com/",
+      "@id": "https://www.goeldentalcare.com/#website",
+      url: "https://www.goeldentalcare.com/",
       name: "Goel Dental",
       publisher: {
-        "@id": "https://goeldentalcare.com/#clinic",
+        "@id": "https://www.goeldentalcare.com/#clinic",
       },
     },
     {
       "@type": "WebPage",
-      "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
-      url: "https://goeldentalcare.com/treatments/wisdom-tooth-extraction",
+      "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
+      url: "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction",
       name: "Wisdom Tooth Extraction in South Delhi | Goel Dental",
       isPartOf: {
-        "@id": "https://goeldentalcare.com/#website",
+        "@id": "https://www.goeldentalcare.com/#website",
       },
       about: {
-        "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#procedure",
+        "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#procedure",
       },
       mainEntity: {
-        "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#faq",
+        "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#faq",
       },
       publisher: {
-        "@id": "https://goeldentalcare.com/#clinic",
+        "@id": "https://www.goeldentalcare.com/#clinic",
       },
     },
     {
       "@type": "FAQPage",
-      "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#faq",
-      url: "https://goeldentalcare.com/treatments/wisdom-tooth-extraction",
+      "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#faq",
+      url: "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction",
       name: "Wisdom Tooth Extraction FAQs",
       isPartOf: {
-        "@id": "https://goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
+        "@id": "https://www.goeldentalcare.com/treatments/wisdom-tooth-extraction#webpage",
       },
       mainEntity: [
         {

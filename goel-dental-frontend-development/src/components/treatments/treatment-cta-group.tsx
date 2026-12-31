@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, FileText, MessageCircle, Phone } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 import { useBookingModal } from "@/components/forms/booking-provider";
@@ -20,6 +20,7 @@ export interface TreatmentCtaGroupProps {
   checkOfferLabel?: string;
   checkOfferSublabel?: string;
   checkOfferMode?: "whitening" | "quote" | "veneers" | "rct" | "scaling";
+  ctaLink?: { label: string; href: string; download?: boolean };
 }
 
 export function TreatmentCtaGroup({
@@ -35,6 +36,7 @@ export function TreatmentCtaGroup({
   checkOfferLabel,
   checkOfferSublabel,
   checkOfferMode = "veneers",
+  ctaLink,
 }: TreatmentCtaGroupProps) {
   const { openBookingModal } = useBookingModal();
   const [offerOpen, setOfferOpen] = useState(false);
@@ -96,14 +98,38 @@ export function TreatmentCtaGroup({
               : `WhatsApp +91 ${CLINIC_INFO.phoneShort}`)}
         </a>
 
-        {checkOfferLabel && !cleanSublabel && (
-          <button
-            type="button"
+        {ctaLink ? (
+          <a
+            href={ctaLink.href}
+            download={ctaLink.download ? true : undefined}
+            target={ctaLink.download ? undefined : "_blank"}
+            rel={ctaLink.download ? undefined : "noopener noreferrer"}
             className="button button-accent"
-            onClick={handleOpenOffer}
+            onClick={() =>
+              trackEvent("download_care_guide", {
+                event_category: category,
+                location,
+              })
+            }
           >
-            {checkOfferLabel} <ArrowUpRight size={16} />
-          </button>
+            {ctaLink.download ? (
+              <Download size={16} aria-hidden="true" />
+            ) : (
+              <FileText size={16} aria-hidden="true" />
+            )}{" "}
+            {ctaLink.label}
+          </a>
+        ) : (
+          checkOfferLabel &&
+          !cleanSublabel && (
+            <button
+              type="button"
+              className="button button-accent"
+              onClick={handleOpenOffer}
+            >
+              {checkOfferLabel} <ArrowUpRight size={16} />
+            </button>
+          )
         )}
 
         <a

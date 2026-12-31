@@ -196,10 +196,10 @@ export function HomePage() {
                   <ClinicStatusBadge />
                 </div>
 
-                <h1>Expert Dental Care with Advanced Technology</h1>
+                <h1>Trusted Dentist &amp; Dental Clinic Near Me in Malviya Nagar, South Delhi</h1>
                 <p>
-                  World-class dental treatments, advanced technology and a patient-centric experience – all in one trusted
-                  clinic in Malviya Nagar, South Delhi.
+                  Experience world-class, painless dental care with advanced digital technology, QCI-certified
+                  sterilization, and 8 MDS specialists under one roof on Main Shivalik Road.
                 </p>
 
                 <div className="gd-hero-actions">

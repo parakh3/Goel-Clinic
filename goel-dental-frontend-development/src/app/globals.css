@@ -6255,10 +6255,32 @@ img {
   box-shadow: 0 10px 26px rgba(11, 43, 74, 0.06);
 }
 
+.gd-checklist-split-title {
+  margin: 0;
+  padding: 13px 16px 11px;
+  font: 700 15px/1.35 var(--heading);
+  color: var(--forest);
+  text-align: center;
+  background: #fff7ee;
+  border-bottom: 1px solid #f0e1d1;
+}
+
 .gd-checklist-split-img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.gd-checklist-split-footnote {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0b2b4a;
+  text-align: center;
+  background: #fff3e5;
+  border-top: 1px solid #ebd2b8;
 }
 
 .gd-step-photos-note {
@@ -7543,6 +7565,13 @@ img {
   object-position: center;
   background: #faf6f2;
   padding: 6px;
+}
+
+.gd-step-photo-media img.gd-media-contain-white {
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+  padding: 8px;
 }
 
 .gd-step-photo-badge {
@@ -8928,6 +8957,47 @@ img {
   overflow: hidden;
 }
 
+.gd-step-photo-desc.is-clamped-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gd-step-photos-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.gd-step-photos-scroll-hint {
+  display: none;
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll {
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .gd-step-photos-scroll-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll {
+    grid-template-columns: repeat(5, minmax(205px, 1fr));
+    gap: 12px;
+  }
+}
+
 .gd-step-photo-toggle {
   appearance: none;
   -webkit-appearance: none;
@@ -10119,6 +10189,30 @@ img {
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid #ead8c8;
+}
+
+.gd-rct-est-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 10px;
+  align-items: end;
+}
+
+.gd-rct-est-field,
+.gd-rct-est-qty {
+  display: grid;
+  gap: 5px;
+}
+
+.gd-rct-est-footnote {
+  margin: -4px 0 4px;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .gd-rct-est-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gd-mini-est-jump {

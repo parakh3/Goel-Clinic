@@ -99,7 +99,7 @@ export interface DedicatedTreatmentSpec {
       };
     }[];
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
-    checklistSideImage?: { src: string; alt: string };
+    checklistSideImage?: { src: string; alt: string; title?: string; footnote?: string };
     figure?: {
       src: string;
       alt: string;
@@ -119,8 +119,17 @@ export interface DedicatedTreatmentSpec {
       subPoints?: { label: string; text: RichContent }[];
     }[];
     hideStepCards?: boolean;
-    stepPhotos?: { step?: string; src: string; alt: string; caption?: string; description?: string }[];
+    stepPhotos?: {
+      step?: string;
+      src: string;
+      alt: string;
+      caption?: string;
+      description?: string;
+      contain?: boolean;
+    }[];
     stepPhotosNote?: string;
+    stepPhotosClampLines?: 1 | 2;
+    stepPhotosFivePerRowScroll?: boolean;
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     interactiveWidget?: "restoration-3d";
     figures?: {
@@ -183,6 +192,7 @@ export interface DedicatedTreatmentSpec {
       whatsappButtonText?: string;
       checkOfferLabel?: string;
       checkOfferMode?: OfferMode;
+      ctaLink?: { label: string; href: string; download?: boolean };
     };
   };
   specialists: {
@@ -557,6 +567,11 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                     )}
                   </div>
                   <div className="gd-checklist-split-media">
+                    {spec.signs.checklistSideImage.title && (
+                      <p className="gd-checklist-split-title">
+                        {spec.signs.checklistSideImage.title}
+                      </p>
+                    )}
                     <Image
                       src={spec.signs.checklistSideImage.src}
                       alt={spec.signs.checklistSideImage.alt}
@@ -565,6 +580,11 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                       sizes="(max-width: 960px) 100vw, 48vw"
                       className="gd-checklist-split-img"
                     />
+                    {spec.signs.checklistSideImage.footnote && (
+                      <p className="gd-checklist-split-footnote">
+                        {spec.signs.checklistSideImage.footnote}
+                      </p>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -665,6 +685,8 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
             {spec.steps.stepPhotos && spec.steps.stepPhotos.length > 0 && (
               <>
                 <StepPhotosStrip
+                  clampLines={spec.steps.stepPhotosClampLines}
+                  fivePerRowScroll={spec.steps.stepPhotosFivePerRowScroll}
                   photos={spec.steps.stepPhotos.map((photo, idx) => ({
                     ...photo,
                     description:
@@ -972,6 +994,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
                       whatsappButtonText={spec.pricing.banner.whatsappButtonText}
                       checkOfferLabel={spec.pricing.banner.checkOfferLabel}
                       checkOfferMode={spec.pricing.banner.checkOfferMode}
+                      ctaLink={spec.pricing.banner.ctaLink}
                     />
                   </div>
                 </div>

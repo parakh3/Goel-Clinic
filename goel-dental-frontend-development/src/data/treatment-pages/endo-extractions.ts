@@ -2,17 +2,18 @@ import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-t
 
 export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
   slug: "root-canal-treatment",
+  disableAutoSchema: true,
   schema: {
-    name: "Root Canal Treatment in Malviya Nagar, South Delhi",
+    name: "Painless Root Canal Treatment in Malviya Nagar, South Delhi",
     description:
-      "Painless 1–2 visit Endodontic Root Canal Treatment (₹4,500–₹6,500), Repeat RCT (₹5,500–₹7,500), Microscopic RCT (₹10,000), and Same-Day CEREC crowns at Goel Dental Malviya Nagar.",
+      "Painless Endodontic Root Canal Treatment (₹4,500–₹6,500), Repeat RCT (₹5,500–₹7,500), Microscopic RCT (₹8,000–₹12,000), and Same-Day CEREC crowns at Goel Dental Malviya Nagar.",
     procedureType: "Endodontics",
     performers: [{ name: "Dr. Shikha Goel", specialty: "Conservative Dentistry & Endodontics" }],
   },
   hero: {
     breadcrumbLabel: "Root Canal Treatment",
     eyebrow: "SIRONA RVG · SYSTEM-B · SAME-DAY CEREC CROWN SUITE",
-    h1: "Root Canal Treatment in Malviya Nagar, South Delhi",
+    h1: "Painless Root Canal Treatment in Malviya Nagar, South Delhi",
     lead: [
       "Save your natural tooth from extraction in ",
       { strong: "1 to 2 visits" },
@@ -70,72 +71,153 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
         ],
       ],
     },
+    checklistSideImage: {
+      src: "/images/rct/signs-you-need-root-canal-treatment.webp",
+      title: "6 Warning Signs You Need a Root Canal Treatment",
+      alt: "Six warning signs you need root canal treatment: hot and cold sensitivity, pain when biting down, spontaneous night toothache, swollen gums or gum pimple, darkened tooth, and deep decay or cracked tooth at Goel Dental South Delhi",
+      footnote: "Book an Endodontic Evaluation immediately if you have any of these 6 signs",
+    },
   },
   steps: {
     eyebrow: "ENDODONTIC PRECISION & 1–2 VISIT CEREC ADVANTAGE",
-    heading: "Step-by-Step Endodontic Root Canal Procedure & Technology",
+    heading: "Step-by-Step Painless Root Canal Procedure at Goel Dental",
     intro:
-      "While a routine root canal and crown typically require 3 to 5 separate clinic visits elsewhere, Goel Dental streamlines your care into 1 or 2 visits—depending solely on your tooth's infection settlement, with zero extra visits needed for in-house CEREC crowns:",
+      "While a routine painless root canal and crown may take 3 to 5 visits elsewhere, Goel Dental streamlines your care into 1 to 3 visits—relying on advanced root canal and crown technology.",
+    hideStepCards: true,
+    stepPhotosClampLines: 1,
+    stepPhotosFivePerRowScroll: true,
+    stepPhotosNote:
+      "*The 10-step sequence above illustrates our complete endodontic capabilities and is intended for informational purposes only.",
     items: [
       {
         num: "01",
-        title: "Digital X-Ray (Sirona RVG) & Comfort Anesthesia with Rubber Dam",
+        title: "High-Definition Sirona RVG X-Ray & Microscopic Evaluation",
         detail:
-          "We capture a low-radiation, high-definition digital X-ray to map root canal curvature, numb the tooth completely with targeted local anesthesia, and isolate it with a protective Rubber Dam so saliva and bacteria cannot enter.",
+          "We start with an instant, low-radiation Sirona Digital RVG X-ray—paired with high-magnification optics or our 25× dental operating microscope—to map your exact root anatomy and detect hidden or calcified canals.",
       },
       {
         num: "02",
-        title: "Rotary Canal Cleaning & Electronic Apex Locator",
+        title: "Topical Numbing Gel & Painless Local Anesthesia",
         detail:
-          "Smooth, vibration-controlled electronic handpieces, flexible rotary files, and serial X-rays with a digital root-tip sensor measure canal length precisely and clear infected pulp gently.",
+          "A flavored topical numbing jelly is applied to your gum first so you barely feel the gentle local anesthesia, ensuring your tooth is completely numb before treatment begins.",
       },
       {
         num: "03",
-        title: "3D Warm Obturation (Sybron Endo System B)",
+        title: "Sterile Tooth Isolation (Rubber Dam or Cotton Isolation)",
         detail:
-          "Cleaned canals are sealed three-dimensionally with warm, flowable gutta-percha to create a bacteria-tight seal from root tip to crown.",
+          "Your tooth is isolated using a protective Rubber Dam sheet or sterile cotton rolls to keep the area dry, clean, and free from saliva or bacteria throughout the procedure.",
       },
       {
         num: "04",
-        title: "Same-Visit CEREC Crown or Custom Cap of Your Choice",
+        title: "Vibration-Free Access with Electronic High-Speed Handpiece",
         detail:
-          "Once your tooth is pain-free on your final RCT visit, we digitally scan, mill, and cement a permanent CEREC Ceramic or Zirconia crown in the very same sitting—or craft a custom lab cap of your choice.",
+          "Using a precision electronic high-speed handpiece, we create a smooth, vibration-free opening into the tooth without the jarring noise or chatter of conventional drills.",
+      },
+      {
+        num: "05",
+        title: "Gentle Pulp Removal & Rotary Shaping (Dentsply X-Smart Pro+)",
+        detail:
+          "Infected nerve tissue is gently cleared using flexible NiTi files on the Dentsply Sirona X-Smart Pro+ endomotor—and if any deep sensitivity remains, Endodontist Dr. Shikha Goel uses targeted intracanal anesthesia for complete comfort.",
+      },
+      {
+        num: "06",
+        title: "Deep Canal Disinfection & Ultrasonic Irrigation",
+        detail:
+          "The shaped root canals are thoroughly flushed with antimicrobial irrigants to eliminate bacteria from microscopic side branches inside the root.",
+      },
+      {
+        num: "07",
+        title: "Precision Root-Tip Measurement (J. Morita / Integrated Apex Locator)",
+        detail:
+          "Using a Japanese J. Morita electronic apex locator and the X-Smart Pro+ integrated sensor, we pinpoint the exact tip of every root down to a fraction of a millimeter—preventing over-instrumentation or post-op soreness.",
+      },
+      {
+        num: "08",
+        title: "Intracanal Medication or Single-Sitting Readiness Check",
+        detail:
+          "If active pus or swelling is present, a soothing antibacterial dressing is placed inside the canal for a few days; if the canal is clean and dry, we proceed directly to permanent sealing in the very same visit.",
+      },
+      {
+        num: "09",
+        title: "Bacteria-Tight 3D Root Sealing (System-B Warm Obturation)",
+        detail:
+          "Finally, the disinfected canals are sealed permanently from root tip to crown using biocompatible gutta-percha and our SybronEndo Elements System-B warm obturation unit to lock out future infection.",
+      },
+      {
+        num: "10",
+        title: "Protective Core Buildup & Same-Day CEREC Crown",
+        detail:
+          "Once the root canals are sealed, we rebuild the tooth's core strength and digitally scan, mill, and bond a permanent CEREC Ceramic or Zirconia crown right in the clinic—protecting your tooth against fracture in the very same sitting without extra lab visits.",
       },
     ],
-    techStrip: {
-      title: "Precision Endodontic & Same-Day CEREC Technology",
-      items: [
-        {
-          src: "/images/clinic/microscope.webp",
-          alt: "25x Dental Operating Microscope for complex root canal treatment at Goel Dental",
-          label: "25× Dental Operating Microscope",
-        },
-        {
-          src: "/images/clinic/opg-machine.webp",
-          alt: "Sirona Digital OPG and RVG X-ray diagnostics at Goel Dental Malviya Nagar",
-          label: "Sirona Digital X-Ray & OPG",
-        },
-        {
-          src: "/images/clinic/tour-operatories.webp",
-          alt: "Endodontic operatory suite with Class-B sterilization at Goel Dental South Delhi",
-          label: "Dedicated Endodontic Operatory",
-        },
-        {
-          src: "/images/clinic/rct-model.webp",
-          alt: "Sybron Endo System-B 3D warm obturation model at Goel Dental",
-          label: "System-B 3D Warm Obturation",
-        },
-        {
-          src: "/images/clinic/tour-digital-zone.webp",
-          alt: "CEREC CAD/CAM digital milling zone for same-day crowns at Goel Dental",
-          label: "CEREC Digital Crown Zone",
-        },
-      ],
-      cta: {
-        label: "Explore Microscopic Root Canal Treatment",
-        href: "/advanced-dentistry/microscopic-root-canal",
+    stepPhotos: [
+      {
+        step: "STEP 01",
+        src: "/images/rct/sirona-digital-rvg.webp",
+        alt: "Sirona digital RVG X-ray and 25x dental operating microscope for root canal diagnosis at Goel Dental South Delhi",
+        caption: "High-Definition Sirona RVG X-Ray & Microscopic Evaluation",
+        contain: true,
       },
-    },
+      {
+        step: "STEP 02",
+        src: "/images/rct/topical-numbing-gel-painless-rct-anesthesia.webp",
+        alt: "Flavored topical numbing gel and gentle local anesthesia for painless root canal treatment in Malviya Nagar",
+        caption: "Topical Numbing Gel & Painless Local Anesthesia",
+      },
+      {
+        step: "STEP 03",
+        src: "/images/rct/rubber-dam-tooth-isolation-root-canal.webp",
+        alt: "Protective dental rubber dam isolation keeping tooth dry and sterile during endodontic RCT in South Delhi",
+        caption: "Sterile Tooth Isolation (Rubber Dam or Cotton Isolation)",
+      },
+      {
+        step: "STEP 04",
+        src: "/images/rct/electronic-high-speed-handpiece-vibration-free.webp",
+        alt: "Precision electronic high-speed dental handpiece for smooth vibration-free root canal access at Goel Dental",
+        caption: "Vibration-Free Access with Electronic High-Speed Handpiece",
+      },
+      {
+        step: "STEP 05",
+        src: "/images/technology/dentsply-sirona-x-smart-pro-plus-endomotor.webp",
+        alt: "Dentsply Sirona X-Smart Pro Plus rotary endomotor used by Dr. Shikha Goel for gentle pulp cleaning in Delhi",
+        caption: "Gentle Pulp Removal & Rotary Shaping (Dentsply X-Smart Pro+)",
+        contain: true,
+      },
+      {
+        step: "STEP 06",
+        src: "/images/rct/ultrasonic-root-canal-disinfection-irrigation.webp",
+        alt: "Deep antimicrobial irrigation and ultrasonic disinfection of shaped root canals at Goel Dental Malviya Nagar",
+        caption: "Deep Canal Disinfection & Ultrasonic Irrigation",
+        contain: true,
+      },
+      {
+        step: "STEP 07",
+        src: "/images/technology/electronic-apex-locator-root-canal.webp",
+        alt: "J Morita and integrated electronic apex locator measuring exact root tip length during RCT in South Delhi",
+        caption: "Precision Root-Tip Measurement (J. Morita / Integrated Apex Locator)",
+        contain: true,
+      },
+      {
+        step: "STEP 08",
+        src: "/images/rct/intracanal-medication-single-sitting-rct-check.webp",
+        alt: "Antibacterial intracanal dressing and dryness check for single-sitting or two-visit root canal at Goel Dental",
+        caption: "Intracanal Medication or Single-Sitting Readiness Check",
+      },
+      {
+        step: "STEP 09",
+        src: "/images/technology/sybronendo-elements-system-b-obturation.webp",
+        alt: "SybronEndo Elements System B 3D warm gutta-percha obturation sealing root canals permanently in South Delhi",
+        caption: "Bacteria-Tight 3D Root Sealing (System-B Warm Obturation)",
+        contain: true,
+      },
+      {
+        step: "STEP 10",
+        src: "/images/technology/dentsply-sirona-cerec-cad-cam-suite.webp",
+        alt: "Chairside CEREC CAD CAM scanner and milling unit crafting same-day ceramic crown after RCT at Goel Dental",
+        caption: "Protective Core Buildup & Same-Day CEREC Crown",
+        contain: true,
+      },
+    ],
   },
   pricing: {
     eyebrow: "STAGE-WISE TRANSPARENT PRICING",
@@ -163,7 +245,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
             [{ strong: "Microscopic Root Canal Treatment" }, " (", { link: { label: "25× Magnification", href: "/advanced-dentistry/microscopic-root-canal" } }, ")"],
             "Calcified canals, extra molar anatomy & broken instrument retrieval",
             "1–2 Visits",
-            "₹10,000",
+            "₹8,000 – ₹12,000",
           ],
         ],
       },
@@ -210,8 +292,11 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       bookLabel: "Book Appointment",
       note: "Root Canal + Same-Day CEREC Crown Consultation",
       whatsappText: "Hi Goel Dental, I would like to claim the RCT + Same-Day CEREC Crown offer.",
-      checkOfferLabel: "Check Offer",
-      checkOfferMode: "rct",
+      ctaLink: {
+        label: "Post RCT Care Guide",
+        href: "/downloads/post-rct-care-guide.pdf",
+        download: false,
+      },
     },
   },
   specialists: {
@@ -237,23 +322,8 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
   },
   results: {
     eyebrow: "VERIFIED CLINICAL RESULTS",
-    heading: "Real Tooth-Saving RCT & Crown Results at Goel Dental",
-    sliders: [
-      {
-        id: "gd-rc01",
-        title: "Endodontic RCT & Same-Day CEREC Zirconia Crown",
-        system: "System-B Warm Obturation + CEREC Crown",
-        shadeOrResult: "2 Visits · Same-Day CEREC Crown",
-        summary:
-          "Deep molar decay restored via 2-visit Endodontic RCT and same-day chairside CEREC Zirconia crown (shared with written patient consent).",
-        beforeImage: "/images/clinic/ba-veneers-before.webp",
-        afterImage: "/images/clinic/ba-veneers-after.webp",
-        beforeLabel: "Before RCT + Cap",
-        afterLabel: "After CEREC Crown",
-        altBefore: "Before root canal treatment showing fractured and decayed tooth at Goel Dental Delhi",
-        altAfter: "After root canal treatment and same-day CEREC ceramic crown at Goel Dental South Delhi",
-      },
-    ],
+    heading: "Patient Reviews for Root Canal Treatment at Goel Dental",
+    sliders: [],
     reviews: [
       {
         quote:
@@ -274,7 +344,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       {
         question: "1. How much does root canal treatment cost in South Delhi?",
         answer:
-          "At Goel Dental in Malviya Nagar, standard root canal treatment performed by MDS Endodontist Dr. Shikha Goel costs ₹4,500 to ₹6,500 per tooth, depending on whether it is a single-rooted front tooth or a multi-rooted back molar. Repeat RCT costs ₹5,500 to ₹7,500, and Microscopic RCT is ₹10,000.",
+          "At Goel Dental in Malviya Nagar, standard root canal treatment performed by MDS Endodontist Dr. Shikha Goel costs ₹4,500 to ₹6,500 per tooth, depending on whether it is a single-rooted front tooth or a multi-rooted back molar. Repeat RCT costs ₹5,500 to ₹7,500, and Microscopic RCT is ₹8,000 – ₹12,000.",
       },
       {
         question: "2. After how many days of RCT is capping done, and how much does a cap cost?",
@@ -300,6 +370,21 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
         question: "6. What if my tooth is badly broken or my child needs a root canal?",
         answer:
           "If very little natural crown remains above the gumline, we strengthen the foundation first using a fiber Post and Core before placing your cap. For young patients with deep milk-tooth cavities, explore our dedicated Kids Root Canal Treatment service.",
+      },
+      {
+        question: "7. What happens if I delay or avoid a root canal treatment?",
+        answer:
+          "Delaying a needed root canal allows bacteria inside the infected pulp to spread deeper into the root tip and surrounding jawbone, forming a painful dental abscess, facial swelling, or bone loss. Painkillers and antibiotics only calm symptoms temporarily without removing the trapped infection—and waiting too long often leaves the tooth too damaged to save, requiring extraction and a costlier dental implant or bridge later.",
+      },
+      {
+        question: "8. Single-sitting RCT vs. 2-visit RCT: Which is better for my tooth?",
+        answer:
+          "Both approaches have the exact same long-term success rate when matched to the right clinical condition. Uncomplicated, vital teeth without active pus are ideal for our Single-Sitting Root Canal & Same-Day CEREC Crown protocol—saving you extra travel across South Delhi—whereas teeth with acute infection, swelling, or complex curved canals benefit from a 2-visit protocol with a soothing antibacterial dressing in between so the root heals completely before sealing.",
+      },
+      {
+        question: "9. What can I eat after a root canal, and when can I chew normally?",
+        answer:
+          "Once the local anesthesia wears off (usually 2 to 3 hours after your appointment), you can eat soft foods like dal-rice, khichdi, curd, smoothies, or soft idlis while chewing on the opposite side of your mouth. Avoid biting hard nuts, ice, or sticky foods on the treated tooth until your permanent CEREC or lab crown is cemented—once your protective cap is in place, you can chew comfortably and normally again.",
       },
     ],
   },

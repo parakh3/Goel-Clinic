@@ -12,25 +12,43 @@ export interface StepPhotoItem {
   caption?: string;
   description?: string;
   descriptionNode?: ReactNode;
+  contain?: boolean;
 }
 
 const READ_MORE_THRESHOLD = 88;
+const READ_MORE_THRESHOLD_SINGLE_LINE = 36;
 
-export function StepPhotosStrip({ photos }: { photos: StepPhotoItem[] }) {
+export function StepPhotosStrip({
+  photos,
+  clampLines = 2,
+  fivePerRowScroll = false,
+}: {
+  photos: StepPhotoItem[];
+  clampLines?: 1 | 2;
+  fivePerRowScroll?: boolean;
+}) {
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
 
   if (!photos.length) return null;
 
-  const isFive = photos.length === 5;
-  return (
-    <div className={`gd-step-photos-grid${isFive ? " gd-step-photos-grid-5" : ""}`}>
+  const isFive = photos.length === 5 || fivePerRowScroll;
+  const threshold = clampLines === 1 ? READ_MORE_THRESHOLD_SINGLE_LINE : READ_MORE_THRESHOLD;
+  const clampClass = clampLines === 1 ? "is-clamped-1" : "is-clamped";
+
+  const grid = (
+    <div
+      className={`gd-step-photos-grid${isFive ? " gd-step-photos-grid-5" : ""}${
+        fivePerRowScroll ? " gd-step-photos-grid-5-scroll" : ""
+      }`}
+    >
       {photos.map((photo, idx) => {
         const cleanCaption = photo.caption
           ? photo.caption.replace(/^0?\d+\s*[·\-:]\s*/, "")
           : undefined;
         const cleanDesc = photo.description?.replace(/\s+/g, " ").trim();
-        const needsToggle = Boolean(cleanDesc && cleanDesc.length > READ_MORE_THRESHOLD);
+        const needsToggle = Boolean(cleanDesc && cleanDesc.length > threshold);
         const isOpen = Boolean(expanded[idx]);
+        const shouldContain = Boolean(photo.contain || isPortraitClinicImage(photo.src));
 
         return (
           <figure key={`${photo.src}-${idx}`} className="gd-step-photo-card">
@@ -40,8 +58,18 @@ export function StepPhotosStrip({ photos }: { photos: StepPhotoItem[] }) {
                 alt={photo.alt}
                 width={360}
                 height={270}
-                sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 25vw"
-                className={isPortraitClinicImage(photo.src) ? "gd-media-contain" : undefined}
+                sizes={
+                  fivePerRowScroll
+                    ? "(max-width: 1080px) 220px, 20vw"
+                    : "(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 25vw"
+                }
+                className={
+                  photo.contain
+                    ? "gd-media-contain-white"
+                    : shouldContain
+                      ? "gd-media-contain"
+                      : undefined
+                }
                 loading="eager"
               />
               {photo.step && <span className="gd-step-photo-badge">{photo.step}</span>}
@@ -57,7 +85,7 @@ export function StepPhotosStrip({ photos }: { photos: StepPhotoItem[] }) {
                 {(cleanDesc || photo.descriptionNode) && (
                   <div className="gd-step-photo-desc-wrap">
                     <p
-                      className={`gd-step-photo-desc${needsToggle && !isOpen ? " is-clamped" : ""}`}
+                      className={`gd-step-photo-desc${needsToggle && !isOpen ? ` ${clampClass}` : ""}`}
                     >
                       {photo.descriptionNode ?? cleanDesc}
                     </p>
@@ -90,5 +118,16 @@ export function StepPhotosStrip({ photos }: { photos: StepPhotoItem[] }) {
       })}
     </div>
   );
+
+  if (fivePerRowScroll) {
+    return (
+      <div className="gd-step-photos-scroll" role="region" aria-label="Step-by-step procedure gallery">
+        {grid}
+        <p className="gd-step-photos-scroll-hint">Swipe horizontally to view all 5 steps in each row →</p>
+      </div>
+    );
+  }
+
+  return grid;
 }
 

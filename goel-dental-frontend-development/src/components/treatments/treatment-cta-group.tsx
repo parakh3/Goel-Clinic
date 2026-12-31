@@ -104,7 +104,7 @@ export function TreatmentCtaGroup({
             download={ctaLink.download ? true : undefined}
             target={ctaLink.download ? undefined : "_blank"}
             rel={ctaLink.download ? undefined : "noopener noreferrer"}
-            className="button button-accent"
+            className={variant === "dark" ? "button button-light" : "button button-outline"}
             onClick={() =>
               trackEvent("download_care_guide", {
                 event_category: category,

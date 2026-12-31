@@ -19,6 +19,7 @@ import { COUNTRY_CODES, normalizePhoneInput, validatePhoneNumber } from "@/lib/v
 import { getAttributionParams, trackEvent } from "@/lib/analytics";
 import { useBookingModal } from "@/components/forms/booking-provider";
 import { VeneerCostEstimator } from "@/components/treatments/veneer-cost-estimator";
+import { RctCostEstimator } from "@/components/treatments/rct-cost-estimator";
 
 export type TreatmentEstimatorPreset =
   | "veneers"
@@ -70,13 +71,16 @@ export function TreatmentEstimator({ preset }: TreatmentEstimatorProps) {
   if (preset === "veneers") {
     return <VeneerCostEstimator />;
   }
+  if (preset === "rct-crown") {
+    return <RctCostEstimator />;
+  }
   return <StandardTreatmentEstimator preset={preset} />;
 }
 
 function StandardTreatmentEstimator({
   preset,
 }: {
-  preset: Exclude<TreatmentEstimatorPreset, "veneers">;
+  preset: Exclude<TreatmentEstimatorPreset, "veneers" | "rct-crown">;
 }) {
   const { openBookingModal } = useBookingModal();
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -85,16 +89,6 @@ function StandardTreatmentEstimator({
   const [cbType, setCbType] = useState<"crown" | "bridge">("crown");
   const [cbMat, setCbMat] = useState<"pfm" | "lab" | "3m" | "cerec">("lab");
   const [cbUnits, setCbUnits] = useState(1);
-
-  // Preset 3: RCT + Crown (Dropdown options + multipliers up to 20)
-  const [rctOption, setRctOption] = useState<
-    "fresh" | "repeat" | "single" | "micro_fresh" | "micro_repeat"
-  >("fresh");
-  const [rctTeethCount, setRctTeethCount] = useState(1);
-  const [rctCrown, setRctCrown] = useState<
-    "none" | "metal" | "pfm" | "unbranded" | "branded" | "cerec"
-  >("cerec");
-  const [rctCrownCount, setRctCrownCount] = useState(1);
 
   // Preset 4: GBT + Whitening
   const [gbtMode, setGbtMode] = useState<"solo" | "duo" | "group">("solo");
@@ -148,95 +142,6 @@ function StandardTreatmentEstimator({
       };
     }
 
-    if (preset === "rct-crown") {
-      const rctOptions = {
-        fresh: { label: "Fresh Root Canal", min: 4500, max: 6500 },
-        repeat: { label: "Repeat Root Canal", min: 5500, max: 7500 },
-        single: { label: "Single Visit Root Canal", min: 4500, max: 8500 },
-        micro_fresh: { label: "Fresh Microscopic Root Canal", min: 8000, max: 10000 },
-        micro_repeat: { label: "Repeat Microscopic Root Canal", min: 10000, max: 12000 },
-      };
-      const crownOptions = {
-        none: { label: "Proceed Without Crown", price: 0 },
-        metal: { label: "Metal Crown", price: 2500 },
-        pfm: { label: "Porcelain Metal (PFM) Crown", price: 6500 },
-        unbranded: {
-          label: "Outsourced Metal Free Crown Unbranded (5 Year Warranty)",
-          price: 8000,
-        },
-        branded: {
-          label: "Outsourced Metal Free Crown Branded (10 Year Warranty)",
-          price: 12000,
-        },
-        cerec: {
-          label: "CEREC Same Day Metal Free Crown (10 Year Warranty)",
-          price: 14000,
-        },
-      };
-
-      const selectedRct = rctOptions[rctOption];
-      const selectedCrown = crownOptions[rctCrown];
-      const teethQty = Math.min(20, Math.max(1, rctTeethCount));
-      const crownQty = rctCrown === "none" ? 0 : Math.min(20, Math.max(1, rctCrownCount));
-
-      const rawMin = selectedRct.min * teethQty + selectedCrown.price * crownQty;
-      const rawMax = selectedRct.max * teethQty + selectedCrown.price * crownQty;
-
-      const applyPrivilege = (total: number) => {
-        if (total > 50000) return { final: Math.round(total * 0.85), tier: 3 as const };
-        if (total >= 30001) return { final: Math.round(total * 0.9), tier: 2 as const };
-        if (total > 18500) return { final: Math.max(0, total - 1000), tier: 1 as const };
-        return { final: total, tier: 0 as const };
-      };
-
-      const minCalc = applyPrivilege(rawMin);
-      const maxCalc = applyPrivilege(rawMax);
-      const hasPrivilege = minCalc.tier > 0 || maxCalc.tier > 0;
-
-      const tierText = (tier: 0 | 1 | 2 | 3) => {
-        if (tier === 3) return "15% Discount";
-        if (tier === 2) return "10% Discount";
-        if (tier === 1) return "₹1,000 Discount + Free Consultation + Free Digital X-ray";
-        return "";
-      };
-
-      const privilegeLabel =
-        maxCalc.tier === minCalc.tier
-          ? tierText(maxCalc.tier)
-          : minCalc.tier === 0
-            ? `Up to ${tierText(maxCalc.tier)}*`
-            : `${tierText(minCalc.tier)} – ${tierText(maxCalc.tier)}`;
-
-      return {
-        title: "Root Canal + Crown Cost Estimator",
-        subtitle:
-          "Choose your root canal type, crown option, and tooth count to calculate your estimated fee and eligible privileges.",
-        breakdown:
-          crownQty === 0
-            ? `${teethQty} × ${selectedRct.label} (no crown selected)`
-            : `${teethQty} × ${selectedRct.label} + ${crownQty} × ${selectedCrown.label}`,
-        savingsNote: hasPrivilege ? `${privilegeLabel} applied` : null,
-        rawMin,
-        rawMax,
-        finalMin: minCalc.final,
-        finalMax: maxCalc.final,
-        needsGate: hasPrivilege,
-        voucherTitle:
-          maxCalc.tier === 3
-            ? "15% OFF Root Canal + Crown Privilege Voucher"
-            : maxCalc.tier === 2
-              ? "10% OFF Root Canal + Crown Privilege Voucher"
-              : "₹1,000 OFF + Free Consultation & X-ray Voucher",
-        savingsLabel: privilegeLabel.toUpperCase(),
-        summaryText:
-          crownQty === 0
-            ? `${teethQty}× ${selectedRct.label}`
-            : `${teethQty}× ${selectedRct.label} + ${crownQty}× ${selectedCrown.label}`,
-        badge: hasPrivilege ? privilegeLabel : null,
-        bookingConcern: "Tooth Pain",
-      };
-    }
-
     // Preset 4: gbt-whitening
     const gbtCount = Math.max(3, gbtGroupCount);
     const gbtTotal = gbtMode === "solo" ? 8000 : gbtMode === "duo" ? 13000 : 6000 * gbtCount;
@@ -272,19 +177,7 @@ function StandardTreatmentEstimator({
       badge: hasCombo ? "₹2,500 EMS GBT + Whitening Combo Applied!" : null,
       bookingConcern: "Cleaning/GBT",
     };
-  }, [
-    preset,
-    cbType,
-    cbMat,
-    cbUnits,
-    rctOption,
-    rctTeethCount,
-    rctCrown,
-    rctCrownCount,
-    gbtMode,
-    gbtGroupCount,
-    gbtWhite,
-  ]);
+  }, [preset, cbType, cbMat, cbUnits, gbtMode, gbtGroupCount, gbtWhite]);
 
   const isLocked = calc.needsGate && !voucherCode;
 
@@ -401,110 +294,6 @@ function StandardTreatmentEstimator({
           </div>
         )}
 
-        {preset === "rct-crown" && (
-          <div className="gd-mini-est-inputs">
-            <div className="gd-rct-est-row">
-              <label className="gd-rct-est-field">
-                <span className="gd-est-sublabel">Step 1 · Choose Root Canal Option</span>
-                <select
-                  className="gd-est-select"
-                  aria-label="Choose root canal option"
-                  value={rctOption}
-                  onChange={(e) =>
-                    setRctOption(
-                      e.target.value as
-                        | "fresh"
-                        | "repeat"
-                        | "single"
-                        | "micro_fresh"
-                        | "micro_repeat"
-                    )
-                  }
-                >
-                  <option value="fresh">Fresh Root Canal</option>
-                  <option value="repeat">Repeat Root Canal</option>
-                  <option value="single">Single Visit Root Canal</option>
-                  <option value="micro_fresh">Fresh Microscopic Root Canal</option>
-                  <option value="micro_repeat">Repeat Microscopic Root Canal</option>
-                </select>
-              </label>
-              <label className="gd-rct-est-qty">
-                <span className="gd-est-sublabel">No. of Teeth</span>
-                <select
-                  className="gd-est-select"
-                  aria-label="Number of teeth for root canal"
-                  value={rctTeethCount}
-                  onChange={(e) => setRctTeethCount(Number(e.target.value))}
-                >
-                  {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <p className="gd-est-hint gd-rct-est-footnote">
-              *Exact price depends on tooth type and its condition.
-            </p>
-
-            <div className="gd-rct-est-row">
-              <label className="gd-rct-est-field">
-                <span className="gd-est-sublabel">Step 2 · Add Crown Option</span>
-                <select
-                  className="gd-est-select"
-                  aria-label="Choose crown option"
-                  value={rctCrown}
-                  onChange={(e) => {
-                    const next = e.target.value as
-                      | "none"
-                      | "metal"
-                      | "pfm"
-                      | "unbranded"
-                      | "branded"
-                      | "cerec";
-                    setRctCrown(next);
-                    if (next !== "none" && rctCrownCount < 1) setRctCrownCount(1);
-                  }}
-                >
-                  <option value="none">Proceed Without Crown</option>
-                  <option value="metal">Metal Crown</option>
-                  <option value="pfm">Porcelain Metal (PFM) Crown</option>
-                  <option value="unbranded">
-                    Outsourced Metal Free Crown Unbranded (5 Year Warranty)
-                  </option>
-                  <option value="branded">
-                    Outsourced Metal Free Crown Branded (10 Year Warranty)
-                  </option>
-                  <option value="cerec">
-                    CEREC Same Day Metal Free Crown (10 Year Warranty)
-                  </option>
-                </select>
-              </label>
-              <label className="gd-rct-est-qty">
-                <span className="gd-est-sublabel">No. of Crowns</span>
-                <select
-                  className="gd-est-select"
-                  aria-label="Number of crowns"
-                  disabled={rctCrown === "none"}
-                  value={rctCrown === "none" ? 0 : rctCrownCount}
-                  onChange={(e) => setRctCrownCount(Number(e.target.value))}
-                >
-                  {rctCrown === "none" ? (
-                    <option value={0}>0</option>
-                  ) : (
-                    Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
-                      <option key={n} value={n}>
-                        {n}
-                      </option>
-                    ))
-                  )}
-                </select>
-              </label>
-            </div>
-          </div>
-        )}
-
         {preset === "gbt-whitening" && (
           <div className="gd-mini-est-inputs">
             <span className="gd-est-sublabel">1. Choose EMS GBT Mode</span>
@@ -586,8 +375,8 @@ function StandardTreatmentEstimator({
         )}
 
         <div className="gd-mini-est-total">
-          {calc.finalMin < calc.rawMin && (
-            <small className={isLocked ? "gd-est-blurred-lg" : undefined}>
+          {!isLocked && (calc.finalMin < calc.rawMin || calc.finalMax < calc.rawMax) && (
+            <small>
               <s>{formatMoneyRange(calc.rawMin, calc.rawMax, "INR")}</s>
             </small>
           )}
@@ -603,6 +392,8 @@ function StandardTreatmentEstimator({
               <Lock size={14} /> Unlock discounted total &amp; 15-day voucher
             </p>
             <input
+              id="gd-est-voucher-name"
+              name="voucherName"
               type="text"
               required
               maxLength={80}
@@ -614,6 +405,8 @@ function StandardTreatmentEstimator({
             />
             <div className="gd-est-gate-phone">
               <select
+                id="gd-est-voucher-country"
+                name="voucherCountry"
                 aria-label="Country code"
                 value={country}
                 onChange={(e) => {
@@ -629,6 +422,8 @@ function StandardTreatmentEstimator({
                 ))}
               </select>
               <input
+                id="gd-est-voucher-phone"
+                name="voucherPhone"
                 type="tel"
                 required
                 inputMode="numeric"

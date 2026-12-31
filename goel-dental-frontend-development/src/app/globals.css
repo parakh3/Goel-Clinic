@@ -564,7 +564,94 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 22px;
+}
+
+.gd-hero-local-strip {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.gd-hero-local-strip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--forest);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(11, 43, 74, 0.12);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+
+.gd-hero-local-strip li svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.gd-hero-local-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+}
+
+.gd-hero-local-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(11, 43, 74, 0.35);
+}
+
+.gd-hero-local-links a svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.gd-hero-local-links a:hover {
+  color: var(--primary-dark);
+}
+
+@media (max-width: 640px) {
+  .gd-hero-copy h1 {
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .gd-hero-copy > p {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .gd-hero-local-strip {
+    margin-top: 12px;
+    gap: 6px 8px;
+  }
+
+  .gd-hero-local-strip li {
+    font-size: 11.5px;
+    padding: 4px 9px;
+  }
+
+  .gd-hero-actions {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .gd-hero-local-links {
+    margin-top: 10px;
+  }
 }
 
 .gd-hero-visual {
@@ -2178,7 +2265,7 @@ img {
 
 @media (max-width: 900px) {
   .split-step-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .split-step-media {
@@ -3368,9 +3455,16 @@ img {
 .fee-table td:last-child {
   font-weight: 800;
   color: var(--forest);
-  white-space: normal;
-  min-width: 112px;
-  max-width: 240px;
+  white-space: nowrap;
+  min-width: 136px;
+  max-width: 260px;
+}
+
+@media (max-width: 640px) {
+  .whitening-table td:last-child,
+  .fee-table td:last-child {
+    min-width: 128px;
+  }
 }
 
 .whitening-combo {
@@ -8962,18 +9056,43 @@ img {
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.gd-step-photos-scroll-wrap {
+  width: 100%;
+  min-width: 0;
 }
 
 .gd-step-photos-scroll {
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
+}
+
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll {
+  align-items: start;
+}
+
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll .gd-step-photo-card,
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll .gd-step-photo-body,
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll .gd-step-photo-desc-wrap,
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll .gd-step-photo-desc {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll .gd-step-photo-media {
+  background: #ffffff;
 }
 
 .gd-step-photos-scroll-hint {
   display: none;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
@@ -8981,9 +9100,9 @@ img {
 
 @media (max-width: 1080px) {
   .gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll {
-    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    grid-template-columns: repeat(5, 240px);
     width: max-content;
-    min-width: 100%;
+    gap: 14px;
   }
 
   .gd-step-photos-scroll-hint {
@@ -8993,7 +9112,8 @@ img {
 
 @media (max-width: 640px) {
   .gd-step-photos-grid.gd-step-photos-grid-5.gd-step-photos-grid-5-scroll {
-    grid-template-columns: repeat(5, minmax(205px, 1fr));
+    grid-template-columns: repeat(5, 232px);
+    width: max-content;
     gap: 12px;
   }
 }
@@ -9665,8 +9785,10 @@ img {
 
 .gd-est-select {
   width: 100%;
-  min-height: 40px;
-  padding: 0 12px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 0 32px 0 12px;
   border-radius: 9px;
   border: 1px solid #d9c5b2;
   background: #fff;
@@ -9674,6 +9796,16 @@ img {
   font-family: var(--body);
   font-size: 13px;
   color-scheme: light;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.gd-est-select:disabled {
+  background: #efeae4;
+  color: #7c8996;
+  border-color: #ddd4cb;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 .gd-est-two-selects {
@@ -10155,6 +10287,7 @@ img {
 .gd-mini-est-controls {
   display: grid;
   gap: 10px;
+  min-width: 0;
 }
 
 .gd-mini-est-controls h3 {
@@ -10175,6 +10308,7 @@ img {
   display: grid;
   gap: 10px;
   margin-top: 6px;
+  min-width: 0;
 }
 
 .gd-est-seg-3 {
@@ -10196,12 +10330,14 @@ img {
   grid-template-columns: minmax(0, 1fr) 118px;
   gap: 10px;
   align-items: end;
+  min-width: 0;
 }
 
 .gd-rct-est-field,
 .gd-rct-est-qty {
   display: grid;
   gap: 5px;
+  min-width: 0;
 }
 
 .gd-rct-est-footnote {
@@ -10209,9 +10345,378 @@ img {
   font-style: italic;
 }
 
+.gd-rct-tiers-card {
+  margin-top: 8px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ead4bf;
+  display: grid;
+  gap: 8px;
+}
+
+.gd-rct-tiers-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+}
+
+.gd-rct-tiers-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.gd-rct-tiers-card li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding-top: 6px;
+  border-top: 1px dashed #ebd8c6;
+}
+
+.gd-rct-tiers-card li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.gd-rct-tiers-card li strong {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.gd-rct-tiers-card li span {
+  color: #146c3a;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .gd-rct-est-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   RCT Cost Estimator (matches Homepage SmileCostEstimator design)
+   ========================================================================== */
+.gd-rct-home-est {
+  margin: 28px 0;
+}
+
+.gd-rct-home-est .gd-est-groups {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gd-rct-config-card {
+  box-shadow: 0 6px 18px rgba(11, 43, 74, 0.05);
+}
+
+.gd-rct-config-head-endo {
+  background: #fff3eb;
+  color: #a83c17;
+  border-bottom-color: #f0c7b0;
+}
+
+.gd-rct-config-head-crown {
+  background: #edf4fc;
+  color: #155091;
+  border-bottom-color: #bfd8f1;
+}
+
+.gd-rct-step-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(168, 60, 23, 0.12);
+  color: #8f3102;
+  letter-spacing: 0.4px;
+}
+
+.gd-rct-step-pill.is-crown {
+  background: rgba(21, 80, 145, 0.12);
+  color: #155091;
+}
+
+.gd-rct-tiers-card li.is-active {
+  background: #eef9f2;
+  margin: 0 -8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border-top-color: transparent;
+}
+
+.gd-rct-tiers-card li.is-active strong {
+  color: #0e6334;
+}
+
+.gd-rct-raw-strike {
+  display: block;
+  font-size: 13px;
+  color: #9fb3c8;
+  margin-bottom: 2px;
+}
+
+.gd-rct-voucher-dl {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.gd-mini-est-stepper-row.is-disabled {
+  background: #f4f1ed;
+  border-color: #e2dbd3;
+  opacity: 0.72;
+}
+
+.gd-est-stepper.is-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@keyframes gd-offer-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gd-rct-dynamic-offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #eef9f2 0%, #e1f5e9 100%);
+  border: 1.5px solid #9fd8b5;
+  color: #0e5a30;
+  animation: gd-offer-pop 0.28s ease-out;
+}
+
+.gd-rct-dynamic-offer-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #127c42;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gd-rct-dynamic-offer div {
+  display: grid;
+  gap: 2px;
+}
+
+.gd-rct-dynamic-offer strong {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0b4a26;
+}
+
+.gd-rct-dynamic-offer span:last-child {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0e5a30;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   10-Step Procedure Carousel + 5×2 Responsive Thumbnail Strip
+   ========================================================================== */
+.gd-proc-carousel {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gd-proc-carousel-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gd-proc-carousel-media {
+  background: #ffffff;
+  min-width: 0;
+}
+
+.gd-proc-carousel-card .split-step-img.is-contain {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 16px;
+}
+
+@media (max-width: 640px) {
+  .gd-proc-thumb {
+    min-width: 128px;
+  }
+}
+
+.gd-proc-carousel-card .split-step-copy .eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.gd-proc-thumbs-outer {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.gd-proc-thumbs-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.gd-proc-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gd-proc-thumb {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.gd-proc-thumb:hover {
+  border-color: #e9a369;
+  transform: translateY(-1px);
+}
+
+.gd-proc-thumb.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(237, 116, 31, 0.2);
+}
+
+.gd-proc-thumb-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.gd-proc-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gd-proc-thumb-img img.is-contain {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 6px;
+}
+
+.gd-proc-thumb-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(11, 43, 74, 0.88);
+  color: #ffb879;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.gd-proc-thumb.is-active .gd-proc-thumb-badge {
+  background: var(--primary);
+  color: #fff;
+}
+
+.gd-proc-thumb-title {
+  margin: 7px 9px 9px;
+  padding: 0;
+  font: 700 11.5px/1.35 var(--body);
+  color: var(--forest);
+  height: calc(11.5px * 1.35 * 2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gd-proc-thumb-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-bottom: 1px solid #f2e5d7;
+}
+
+@media (max-width: 1080px) {
+  .gd-proc-thumbs {
+    grid-template-columns: repeat(5, 142px);
+    width: max-content;
+    gap: 10px;
+  }
+
+  .gd-proc-thumbs-outer .gd-proc-scroll-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .gd-proc-thumbs {
+    grid-template-columns: repeat(5, 128px);
+    gap: 8px;
+  }
+
+  .gd-proc-carousel-card .split-step-dots {
+    gap: 5px;
+  }
+  .gd-proc-carousel-card .split-step-dots button.is-active {
+    width: 16px;
+  }
+  .gd-proc-carousel-card .split-step-body {
+    padding: 20px 16px;
+  }
+  .gd-proc-carousel-card .split-step-img.is-contain {
+    padding: 10px;
   }
 }
 

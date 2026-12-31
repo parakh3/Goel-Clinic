@@ -121,9 +121,17 @@ export function StepPhotosStrip({
 
   if (fivePerRowScroll) {
     return (
-      <div className="gd-step-photos-scroll" role="region" aria-label="Step-by-step procedure gallery">
-        {grid}
-        <p className="gd-step-photos-scroll-hint">Swipe horizontally to view all 5 steps in each row →</p>
+      <div className="gd-step-photos-scroll-wrap">
+        <div
+          className="gd-step-photos-scroll"
+          role="region"
+          aria-label="Step-by-step procedure gallery"
+        >
+          {grid}
+        </div>
+        <p className="gd-step-photos-scroll-hint">
+          Swipe horizontally to view all 5 steps in each row →
+        </p>
       </div>
     );
   }

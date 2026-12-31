@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { StepPhotosStrip } from "@/components/ui/step-photos-strip";
+import { StepProcedureCarousel } from "@/components/treatments/step-procedure-carousel";
 import {
   WarrantyCardVisual,
   type WarrantyCardVisualProps,
@@ -130,6 +131,7 @@ export interface DedicatedTreatmentSpec {
     stepPhotosNote?: string;
     stepPhotosClampLines?: 1 | 2;
     stepPhotosFivePerRowScroll?: boolean;
+    stepPhotosLayout?: "strip" | "carousel";
     checklist?: { heading: RichContent; items: RichContent[]; note?: RichContent };
     interactiveWidget?: "restoration-3d";
     figures?: {
@@ -684,21 +686,42 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
 
             {spec.steps.stepPhotos && spec.steps.stepPhotos.length > 0 && (
               <>
-                <StepPhotosStrip
-                  clampLines={spec.steps.stepPhotosClampLines}
-                  fivePerRowScroll={spec.steps.stepPhotosFivePerRowScroll}
-                  photos={spec.steps.stepPhotos.map((photo, idx) => ({
-                    ...photo,
-                    description:
-                      photo.description ??
-                      (spec.steps.items[idx]
-                        ? richContentToText(spec.steps.items[idx].detail)
-                        : undefined),
-                    descriptionNode: spec.steps.items[idx]?.detail ? (
-                      <RichText content={spec.steps.items[idx].detail} />
-                    ) : undefined,
-                  }))}
-                />
+                {spec.steps.stepPhotosLayout === "carousel" ? (
+                  <StepProcedureCarousel
+                    ariaLabel={spec.steps.heading}
+                    slides={spec.steps.stepPhotos.map((photo, idx) => ({
+                      step: photo.step ?? `STEP ${String(idx + 1).padStart(2, "0")}`,
+                      title: photo.caption ?? spec.steps.items[idx]?.title ?? `Step ${idx + 1}`,
+                      description:
+                        photo.description ??
+                        (spec.steps.items[idx]
+                          ? richContentToText(spec.steps.items[idx].detail)
+                          : ""),
+                      descriptionNode: spec.steps.items[idx]?.detail ? (
+                        <RichText content={spec.steps.items[idx].detail} />
+                      ) : undefined,
+                      src: photo.src,
+                      alt: photo.alt,
+                      contain: photo.contain,
+                    }))}
+                  />
+                ) : (
+                  <StepPhotosStrip
+                    clampLines={spec.steps.stepPhotosClampLines}
+                    fivePerRowScroll={spec.steps.stepPhotosFivePerRowScroll}
+                    photos={spec.steps.stepPhotos.map((photo, idx) => ({
+                      ...photo,
+                      description:
+                        photo.description ??
+                        (spec.steps.items[idx]
+                          ? richContentToText(spec.steps.items[idx].detail)
+                          : undefined),
+                      descriptionNode: spec.steps.items[idx]?.detail ? (
+                        <RichText content={spec.steps.items[idx].detail} />
+                      ) : undefined,
+                    }))}
+                  />
+                )}
                 {spec.steps.stepPhotosNote && (
                   <p className="gd-step-photos-note">{spec.steps.stepPhotosNote}</p>
                 )}

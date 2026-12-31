@@ -84,6 +84,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     intro:
       "While a routine painless root canal and crown may take 3 to 5 visits elsewhere, Goel Dental streamlines your care into 1 to 3 visits—relying on advanced root canal and crown technology.",
     hideStepCards: true,
+    stepPhotosLayout: "carousel",
     stepPhotosClampLines: 1,
     stepPhotosFivePerRowScroll: true,
     stepPhotosNote:
@@ -205,10 +206,9 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       },
       {
         step: "STEP 09",
-        src: "/images/technology/sybronendo-elements-system-b-obturation.webp",
+        src: "/images/rct/sybronendo-elements-system-b-obturation.webp",
         alt: "SybronEndo Elements System B 3D warm gutta-percha obturation sealing root canals permanently in South Delhi",
         caption: "Bacteria-Tight 3D Root Sealing (System-B Warm Obturation)",
-        contain: true,
       },
       {
         step: "STEP 10",
@@ -288,7 +288,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     banner: {
       eyebrow: "RCT + SAME-DAY CEREC CROWN PRIVILEGE",
       heading: "Planning Both RCT & a Same-Day CEREC Crown?",
-      copy: "Enter your name and mobile number to unlock a Privilege Voucher toward your in-house CEREC Ceramic or Zirconia crown when completed after your root canal at Goel Dental.",
+      copy: "Use the Cost Estimator above to check your eligible discount tier and unlock a 15-day Privilege Voucher toward your in-house CEREC Ceramic or Zirconia crown, or open our Post RCT Care Guide below.",
       bookLabel: "Book Appointment",
       note: "Root Canal + Same-Day CEREC Crown Consultation",
       whatsappText: "Hi Goel Dental, I would like to claim the RCT + Same-Day CEREC Crown offer.",

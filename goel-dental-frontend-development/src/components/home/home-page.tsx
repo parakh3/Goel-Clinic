@@ -178,7 +178,7 @@ export function HomePage() {
           <div className="gd-unified-hero-stage">
             <div className="gd-hero-backdrop">
               <Image
-                src="/goel-reference-hero.png"
+                src="/goel-reference-hero.webp"
                 alt="Happy patient smiling during dental care at Goel Dental Malviya Nagar, South Delhi"
                 fill
                 priority
@@ -202,6 +202,21 @@ export function HomePage() {
                   sterilization, and 8 MDS specialists under one roof on Main Shivalik Road.
                 </p>
 
+                <ul className="gd-hero-local-strip" aria-label="Local clinic highlights">
+                  <li>
+                    <Star size={14} fill="currentColor" aria-hidden="true" />
+                    <span>4.8★ (719+ Google Reviews)</span>
+                  </li>
+                  <li>
+                    <MapPin size={14} aria-hidden="true" />
+                    <span>Main Shivalik Rd · Near Saket &amp; Hauz Khas</span>
+                  </li>
+                  <li>
+                    <Clock size={14} aria-hidden="true" />
+                    <span>Same-Day Slots · Open Sunday</span>
+                  </li>
+                </ul>
+
                 <div className="gd-hero-actions">
                   <BookAppointmentButton className="button button-primary" source="hero">
                     Book Appointment <ArrowRight size={17} />
@@ -209,6 +224,21 @@ export function HomePage() {
                   <Link href="/treatments" className="button button-secondary">
                     Explore Treatments
                   </Link>
+                </div>
+
+                <div className="gd-hero-local-links">
+                  <a href={`tel:${CLINIC_INFO.phoneRaw}`}>
+                    <Phone size={13} aria-hidden="true" />
+                    Call {CLINIC_INFO.phoneShort}
+                  </a>
+                  <a
+                    href={CLINIC_INFO.malviyaNagar.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin size={13} aria-hidden="true" />
+                    Get Directions
+                  </a>
                 </div>
               </div>
 

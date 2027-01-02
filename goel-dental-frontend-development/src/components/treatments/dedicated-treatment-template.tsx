@@ -1141,7 +1141,7 @@ export function DedicatedTreatmentTemplate({ spec }: { spec: DedicatedTreatmentS
 
             {spec.results.reviews.length > 0 && (
               <div className="gd-results-reviews-block">
-                <span className="gd-results-reviews-eyebrow">Verified Google Reviews · 4.8★ (719+ Reviews)</span>
+                <span className="gd-results-reviews-eyebrow">Verified Google Reviews · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</span>
                 <h3 className="gd-results-reviews-heading">
                   {spec.results.reviewsHeading || "Read Real Reviews from Real People"}
                 </h3>

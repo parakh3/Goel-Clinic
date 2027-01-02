@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedAdvancedPageEntry } from "@/data/treatment-pages/advanced-tooth-saving";
 
 export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = {
@@ -590,7 +591,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
           {
             quote:
               "Clean clinic, clear written fees before starting, and seamless digital care with Dr. Shikha Goel and her specialist team in Malviya Nagar.",
-            cite: "— Verified Patient, South Delhi (★★★★★ Verified Google Review from 719+ Listings)",
+            cite: `— Verified Patient, South Delhi (★★★★★ Verified Google Review from ${GOOGLE_REVIEW_COUNT}+ Listings)`,
           },
         ],
       },

@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-treatment-template";
 
 export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
@@ -263,7 +264,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "State of art center with readily available diagnostics, experts and implants, trained and courteous staff make it a seamless, hassle free and excellent experience supplemented with the expertise and thoroughness of Dr Shikha Bansal Goel. Overall excellent management and client experience.",
-        cite: "— Anubhav Srivastava, South Delhi (★★★★★) · Verified Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Anubhav Srivastava, South Delhi (★★★★★) · Verified Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -590,7 +591,7 @@ export const INLAYS_ONLAYS_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Dr Shikha is having very good hand, you will really feel the difference and moreover all new technology. Hence better to visit and get your treatment done. The staff is also responsible and knows the work, good coordination and expertise with experience. Amazed.",
-        cite: "— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -927,7 +928,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one wisdom tooth removed and one root canal done... I got a single-day crown also in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -1341,7 +1342,7 @@ export const DENTAL_BRIDGES_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one wisdom tooth removed and one root canal done... I got a single-day crown also in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },

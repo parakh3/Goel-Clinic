@@ -228,8 +228,10 @@ function StandardTreatmentEstimator({
     }
   };
 
+  const estimatorId = preset === "crowns-bridges" ? "crowns-estimator" : "gbt-estimator";
+
   return (
-    <div className="gd-mini-est" aria-label={calc.title}>
+    <div id={estimatorId} className="gd-mini-est scroll-mt-24" aria-label={calc.title}>
       <div className="gd-mini-est-controls">
         <span className="eyebrow">
           <Calculator size={13} /> INTERACTIVE 2027 MINI-ESTIMATOR

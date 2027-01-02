@@ -10420,7 +10420,11 @@ img {
   margin: 28px 0;
 }
 
-#rct-estimator {
+#rct-estimator,
+#crowns-estimator,
+#gbt-estimator,
+#fee-estimator,
+#veneer-estimator {
   /* Combined with html scroll-padding-top: 112px -> ~164px total clearance below 143-148px sticky header */
   scroll-margin-top: 52px;
 }

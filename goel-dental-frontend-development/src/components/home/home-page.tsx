@@ -158,7 +158,7 @@ export function HomePage() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.8",
-      reviewCount: "719",
+      reviewCount: String(CLINIC_INFO.googleReviewCount),
       bestRating: "5",
     },
     sameAs: [
@@ -205,7 +205,7 @@ export function HomePage() {
                 <ul className="gd-hero-local-strip" aria-label="Local clinic highlights">
                   <li>
                     <Star size={14} fill="currentColor" aria-hidden="true" />
-                    <span>4.8★ (719+ Google Reviews)</span>
+                    <span>4.8★ ({CLINIC_INFO.googleReviewCount}+ Google Reviews)</span>
                   </li>
                   <li>
                     <MapPin size={14} aria-hidden="true" />
@@ -608,7 +608,7 @@ export function HomePage() {
         <section className="section-pad" id="testimonials">
           <div className="container">
             <SectionHeader
-              eyebrow="4.8★ ON GOOGLE • 719+ PATIENT REVIEWS"
+              eyebrow={`4.8★ ON GOOGLE • ${CLINIC_INFO.googleReviewCount}+ PATIENT REVIEWS`}
               title={
                 <>
                   Real experiences. <em>More reasons to smile.</em>
@@ -663,7 +663,7 @@ export function HomePage() {
 
                 <div className="gd-location-rating">
                   <Star size={14} fill="#f59e0b" color="#f59e0b" />
-                  <strong>Goel Dental · 4.8★ (719+ Reviews)</strong>
+                  <strong>Goel Dental · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</strong>
                 </div>
 
                 <ul className="gd-location-bullets">

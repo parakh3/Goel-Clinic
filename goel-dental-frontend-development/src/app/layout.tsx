@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GOOGLE_REVIEW_COUNT } from "@/data/clinic";
 import { Inter, Manrope, Fraunces } from "next/font/google";
 import "./globals.css";
 import { FloatingCtaDock } from "@/components/ui/floating-cta-dock";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Goel Dental",
   },
   description:
-    "World-class dental treatments, dental microscope endodontics, CEREC same-day crowns, Erkoform appliances, dental lasers, Invisalign, and Philips Zoom! whitening in Malviya Nagar, South Delhi. 4.8★ (719+ Google Reviews).",
+    `World-class dental treatments, dental microscope endodontics, CEREC same-day crowns, Erkoform appliances, dental lasers, Invisalign, and Philips Zoom! whitening in Malviya Nagar, South Delhi. 4.8★ (${GOOGLE_REVIEW_COUNT}+ Google Reviews).`,
   keywords: [
     "Goel Dental",
     "Dentist in Malviya Nagar",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "Goel Dental",
     title: "Goel Dental | Expert Dental Care with Advanced Technology in South Delhi",
     description:
-      "QCI-certified multispecialty dental clinic in Malviya Nagar, South Delhi. 4.8★ (719+ Reviews).",
+      `QCI-certified multispecialty dental clinic in Malviya Nagar, South Delhi. 4.8★ (${GOOGLE_REVIEW_COUNT}+ Reviews).`,
   },
   robots: {
     index: true,

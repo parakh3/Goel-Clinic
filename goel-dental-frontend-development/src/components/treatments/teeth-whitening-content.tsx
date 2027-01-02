@@ -441,14 +441,14 @@ export function TeethWhiteningContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
-              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Read Teeth Whitening Real Reviews</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>
                 <p>
                   &ldquo;Clean clinic, clear written fees before starting, and genuinely gentle care. My EMS Airflow cleaning and whitening removed stubborn coffee stains without sensitivity.&rdquo;
                 </p>
-                <cite>Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
+                <cite>Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across {CLINIC_INFO.googleReviewCount}+ reviews)</cite>
               </blockquote>
             </div>
           </div>

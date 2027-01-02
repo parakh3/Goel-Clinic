@@ -220,7 +220,7 @@ export default function AboutPage() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.8",
-      reviewCount: "719",
+      reviewCount: String(CLINIC_INFO.googleReviewCount),
       bestRating: "5",
     },
   };
@@ -262,7 +262,7 @@ export default function AboutPage() {
             alt: "Dr. Shikha Goel at Goel Dental reception in Malviya Nagar South Delhi",
             badge: (
               <>
-                <BadgeCheck size={16} /> 4.8★ Google (719+ Reviews) • QCI Certified
+                <BadgeCheck size={16} /> 4.8★ Google ({CLINIC_INFO.googleReviewCount}+ Reviews) • QCI Certified
               </>
             ),
           }}

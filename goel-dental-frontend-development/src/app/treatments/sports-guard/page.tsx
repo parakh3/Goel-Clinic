@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GOOGLE_REVIEW_COUNT } from "@/data/clinic";
 import {
   DedicatedTreatmentTemplate,
   type DedicatedTreatmentSpec,
@@ -176,7 +177,7 @@ const SPORTS_GUARD_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Clean clinic, helpful staff, and thorough dental guidance under one roof with quick in-house turnaround.",
-        cite: "— Verified Goel Dental Patient · Malviya Nagar (4.8★ across 719+ Reviews)",
+        cite: `— Verified Goel Dental Patient · Malviya Nagar (4.8★ across ${GOOGLE_REVIEW_COUNT}+ Reviews)`,
       },
     ],
   },

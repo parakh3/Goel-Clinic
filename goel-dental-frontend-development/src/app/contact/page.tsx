@@ -82,7 +82,7 @@ export default function ContactPage() {
                 </p>
                 <div className="gd-location-rating" style={{ marginTop: 10 }}>
                   <Star size={14} fill="#f59e0b" color="#f59e0b" />
-                  <strong>Goel Dental · 4.8★ (719+ Reviews)</strong>
+                  <strong>Goel Dental · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</strong>
                 </div>
                 <ul className="gd-location-bullets">
                   {CLINIC_INFO.malviyaNagar.facilities.map((item) => (

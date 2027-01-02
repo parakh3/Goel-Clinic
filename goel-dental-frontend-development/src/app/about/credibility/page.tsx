@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GOOGLE_REVIEW_COUNT } from "@/data/clinic";
 import Link from "next/link";
 import { ArrowUpRight, Award, BadgeCheck, ShieldCheck, Star } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,16 +11,16 @@ import { VideoTestimonialsGrid } from "@/components/ui/video-testimonials-grid";
 import { ClinicCtaBanner } from "@/components/ui/clinic-cta-banner";
 
 export const metadata: Metadata = {
-  title: "Credibility, QCI Certification & 719+ Patient Reviews | Goel Dental",
+  title: `Credibility, QCI Certification & ${GOOGLE_REVIEW_COUNT}+ Patient Reviews | Goel Dental`,
   description:
-    "4.8★ Google rating across 719+ verified reviews, QCI-certified clinic standards, 16+ years in South Delhi, and real video testimonials at Goel Dental.",
+    `4.8★ Google rating across ${GOOGLE_REVIEW_COUNT}+ verified reviews, QCI-certified clinic standards, 16+ years in South Delhi, and real video testimonials at Goel Dental.`,
   alternates: { canonical: "/about/credibility" },
 };
 
 const CREDENTIALS = [
   {
     icon: Star,
-    stat: "4.8★ (719+)",
+    stat: `4.8★ (${GOOGLE_REVIEW_COUNT}+)`,
     title: "Verified Google Reviews",
     detail: "Consistently rated 4.8 stars across South Delhi patients for clear explanations, gentle root canals, and punctual appointments.",
   },
@@ -59,7 +60,7 @@ export default function CredibilityPage() {
               <span className="eyebrow-dot" /> TRUST SIGNALS &amp; PATIENT FEEDBACK
             </>
           }
-          title="Built on clinical credentials, audited hygiene, and 719+ real reviews."
+          title={`Built on clinical credentials, audited hygiene, and ${GOOGLE_REVIEW_COUNT}+ real reviews.`}
           lead="Choosing a dentist means trusting someone with your health and comfort. Here are the verified quality benchmarks behind Goel Dental."
         />
 

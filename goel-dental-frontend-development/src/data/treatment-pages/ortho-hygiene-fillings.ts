@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-treatment-template";
 
 export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
@@ -292,7 +293,7 @@ export const INVISALIGN_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I couldn't be more satisfied with the care he's receiving. Dr. Shikha Goel is both humble and extremely knowledgeable. Thank you so much for your excellent service.",
-        cite: "— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -571,7 +572,7 @@ export const TEETH_RETAINERS_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "My son is currently undergoing treatment for teeth alignment with Dr. Shikha Goel, and I couldn't be more satisfied with the care he's receiving. Dr. Shikha Goel is both humble and extremely knowledgeable. Thank you so much for your excellent service.",
-        cite: "— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -819,7 +820,7 @@ export const NIGHT_GUARD_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "State of art center with readily available diagnostics, experts and implants, trained and courteous staff make it a seamless, hassle free and excellent experience supplemented with the expertise and thoroughness of Dr Shikha Bansal Goel. Overall excellent management and client experience.",
-        cite: "— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -1072,7 +1073,7 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Clean clinic, clear written fees before starting, and genuinely gentle care. My cleaning removed stubborn coffee stains without any sensitivity.",
-        cite: "— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -1346,7 +1347,7 @@ export const TOOTH_COLORED_FILLINGS_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Clean clinic, clear written fees before starting, and genuinely gentle care. My restorations feel completely natural when chewing and invisible when smiling.",
-        cite: "— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },

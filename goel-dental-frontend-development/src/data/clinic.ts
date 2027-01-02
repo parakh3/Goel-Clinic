@@ -67,13 +67,22 @@ export function isPortraitClinicImage(src: string): boolean {
   return PORTRAIT_CLINIC_IMAGES.has(src);
 }
 
+/**
+ * Single source of truth for Google rating & review count across the entire site.
+ * Update GOOGLE_REVIEW_COUNT here to update every page, badge, meta tag, and JSON-LD schema.
+ */
+export const GOOGLE_RATING = "4.8";
+export const GOOGLE_REVIEW_COUNT = 723;
+
 export const CLINIC_INFO = {
   brandName: "Goel Dental",
   tagline: "Advanced Dentistry | India",
-  trustStrip: "4.8 (719+ Google Reviews) • QCI Certified • 16+ Years in South Delhi",
+  googleRating: GOOGLE_RATING,
+  googleReviewCount: GOOGLE_REVIEW_COUNT,
+  trustStrip: `${GOOGLE_RATING} (${GOOGLE_REVIEW_COUNT}+ Google Reviews) • QCI Certified • 16+ Years in South Delhi`,
   trustTickerItems: [
     "QCI Certified",
-    "719+ Google Reviews",
+    `${GOOGLE_REVIEW_COUNT}+ Google Reviews`,
     "800+ Practo Reviews",
     "900+ Just Dial Reviews",
     "7 Step Strict Sterilization",

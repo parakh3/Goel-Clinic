@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-treatment-template";
 
 export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
@@ -276,7 +277,7 @@ export const SPORTS_MOUTHGUARD_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "State of art center with readily available diagnostics, experts and in-house lab making everything seamless and fast. Trained and courteous staff make every visit effortless.",
-        cite: "— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Review (From 719+ Clinic Reviews)",
+        cite: `— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -605,7 +606,7 @@ export const GUM_DEPIGMENTATION_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Clean clinic, clear written fees before starting, and genuinely gentle care with Dr. Shikha Goel and her specialist team in South Delhi.",
-        cite: "— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Review (From 719+ Clinic Reviews)",
+        cite: `— Ananya Verma, Saket, New Delhi (★★★★★) · Verified Google Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -900,7 +901,7 @@ export const POST_AND_CORE_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one root canal done and a single-day crown in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -1228,7 +1229,7 @@ export const DENTURES_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "Trained and courteous staff make it a seamless, hassle-free experience supplemented with thorough specialist care.",
-        cite: "— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Review (From 719+ Clinic Reviews)",
+        cite: `— Anubhav Srivastava, South Delhi (★★★★★) · Verified Google Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },

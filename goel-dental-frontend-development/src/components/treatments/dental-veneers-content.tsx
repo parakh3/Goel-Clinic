@@ -575,7 +575,7 @@ export function DentalVeneersContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
-              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Hear from our Smiling Patients</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>
@@ -584,7 +584,7 @@ export function DentalVeneersContent() {
                   advanced CEREC digital technology—I got my front smile restored seamlessly in one sitting without
                   feeling rushed.&rdquo;
                 </p>
-                <cite>— Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across 719+ reviews)</cite>
+                <cite>— Verified Google Patient Review · Goel Dental Malviya Nagar (4.8★ across {CLINIC_INFO.googleReviewCount}+ reviews)</cite>
               </blockquote>
             </div>
           </div>

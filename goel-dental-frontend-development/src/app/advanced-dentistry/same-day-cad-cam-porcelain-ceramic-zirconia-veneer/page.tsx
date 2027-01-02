@@ -610,7 +610,7 @@ export default function SameDayCadCamVeneerPage() {
 
             <div className="gd-results-reviews-block" style={{ marginTop: 36 }}>
               <span className="gd-results-reviews-eyebrow">
-                Verified Google Reviews · 4.8★ (719+ Reviews)
+                Verified Google Reviews · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)
               </span>
               <h3 className="gd-results-reviews-heading">Verified Patient Feedback</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>

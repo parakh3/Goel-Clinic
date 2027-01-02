@@ -488,7 +488,7 @@ export function KidsOrthodonticsContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
-              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Happy Reviews from Satisfied Parents</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>
@@ -497,7 +497,7 @@ export function KidsOrthodonticsContent() {
                   couldn&apos;t be more satisfied with the care he&apos;s receiving. Dr. Shikha Goel is both humble and
                   extremely knowledgeable. Thank you so much for your excellent service.&rdquo;
                 </p>
-                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+                <cite>— Richa Hora, South Delhi (★★★★★) · Verified Google Patient Review (From {CLINIC_INFO.googleReviewCount}+ Clinic Reviews)</cite>
               </blockquote>
             </div>
           </div>

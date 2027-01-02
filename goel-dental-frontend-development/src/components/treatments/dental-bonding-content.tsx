@@ -501,7 +501,7 @@ export function DentalBondingContent() {
               ))}
             </div>
             <div className="gd-results-reviews-block">
-              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ (719+ Reviews)</span>
+              <span className="gd-results-reviews-eyebrow">Verified Google Review · 4.8★ ({CLINIC_INFO.googleReviewCount}+ Reviews)</span>
               <h3 className="gd-results-reviews-heading">Hear from our Happy Bonded Patients</h3>
               <blockquote className="whitening-review" style={{ marginTop: 0 }}>
                 <div aria-label="5 out of 5 stars">★★★★★</div>
@@ -510,7 +510,7 @@ export function DentalBondingContent() {
                   technology. Hence better to visit and get your treatment done. The staff is also responsible and knows
                   the work, good coordination and expertise with experience. Amazed.&rdquo;
                 </p>
-                <cite>— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)</cite>
+                <cite>— Ginni G, South Delhi (★★★★★) · Verified Google Patient Review (From {CLINIC_INFO.googleReviewCount}+ Clinic Reviews)</cite>
               </blockquote>
             </div>
           </div>

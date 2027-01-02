@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { GOOGLE_REVIEW_COUNT } from "@/data/clinic";
 
 export const size = {
   width: 1200,
@@ -52,7 +53,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            4.8 / 5 (719+ Reviews) | QCI Certified
+            {`4.8 / 5 (${GOOGLE_REVIEW_COUNT}+ Reviews) | QCI Certified`}
           </div>
         </div>
 

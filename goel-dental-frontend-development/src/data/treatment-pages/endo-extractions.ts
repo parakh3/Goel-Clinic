@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-treatment-template";
 
 export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
@@ -328,7 +329,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one wisdom tooth removed and one root canal done... I got a single-day crown also in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
       {
         quote:
@@ -633,7 +634,7 @@ export const NON_SURGICAL_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one wisdom tooth removed and one root canal done... I got a single-day crown also in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },
@@ -936,7 +937,7 @@ export const WISDOM_EXTRACTION_SPEC: DedicatedTreatmentSpec = {
       {
         quote:
           "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause and treatment in detail. I got one wisdom tooth removed and one root canal done... I got a single-day crown also in 1 hour, which saved me a visit.",
-        cite: "— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From 719+ Clinic Reviews)",
+        cite: `— Rekha Uniyal, South Delhi (★★★★★) · Verified Google Patient Review (From ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
       },
     ],
   },

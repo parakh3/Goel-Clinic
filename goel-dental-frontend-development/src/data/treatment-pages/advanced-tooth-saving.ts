@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "../clinic";
 import type { DedicatedTreatmentSpec } from "@/components/treatments/dedicated-treatment-template";
 
 export interface DedicatedAdvancedPageEntry {
@@ -326,7 +327,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             quote:
               "Clean clinic, clear written fees before starting, and genuinely gentle care. My EMS Airflow cleaning removed stubborn coffee stains without any sensitivity.",
-            cite: "— Ananya Verma, Saket, New Delhi (★★★★★ Verified Google Review from 719+ Clinic Reviews)",
+            cite: `— Ananya Verma, Saket, New Delhi (★★★★★ Verified Google Review from ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
           },
         ],
       },
@@ -631,7 +632,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             quote:
               "I visited Dr Shikha Goel due to severe tooth pain. She explained the cause in detail, completed my root canal comfortably, and delivered my permanent crown in one hour—saving me an extra visit.",
-            cite: "— Rekha Uniyal, South Delhi (★★★★★ Verified Google Review from 719+ Clinic Reviews)",
+            cite: `— Rekha Uniyal, South Delhi (★★★★★ Verified Google Review from ${GOOGLE_REVIEW_COUNT}+ Clinic Reviews)`,
           },
         ],
       },
@@ -953,7 +954,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             quote:
               "Smooth, well-explained treatment by Dr. Shikha Goel. Everything was completed cleanly without repeated visits or discomfort.",
-            cite: "— Verified Patient, South Delhi (★★★★★ Verified Google Review from 719+ Clinic Listings)",
+            cite: `— Verified Patient, South Delhi (★★★★★ Verified Google Review from ${GOOGLE_REVIEW_COUNT}+ Clinic Listings)`,
           },
         ],
       },
@@ -1250,7 +1251,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
           {
             quote:
               "Dr. Shikha Goel took the time to explain everything clearly and restored my tooth gently with zero sensitivity afterward.",
-            cite: "— Verified Patient, South Delhi (★★★★★ Verified Google Review from 719+ Clinic Listings)",
+            cite: `— Verified Patient, South Delhi (★★★★★ Verified Google Review from ${GOOGLE_REVIEW_COUNT}+ Clinic Listings)`,
           },
         ],
       },

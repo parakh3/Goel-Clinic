@@ -377,7 +377,7 @@ export function SmileCostEstimator() {
           countryCode: gateCountry,
           mobile: phoneCheck.digits,
           email: trimmedEmail,
-          treatment: `2026 Fee Estimator (${selected.length} items)`,
+          treatment: `2027 Fee Estimator (${selected.length} items)`,
           message: `${planLabel} | Est: ${formatMoneyRange(summary.finalMin, summary.finalMax, "INR")}`.slice(
             0,
             390
@@ -1084,7 +1084,7 @@ export function SmileCostEstimator() {
           <h3>Build your custom visit estimate</h3>
           <p>
             Choose up to {MAX_ESTIMATOR_SELECTIONS} treatments below to customize your plan and see
-            your tailored 2026 fee summary on the right.
+            your tailored 2027 fee summary on the right.
           </p>
         </div>
 
@@ -1278,7 +1278,7 @@ export function SmileCostEstimator() {
                     : `${selected.length} Treatment${selected.length > 1 ? "s" : ""} Ready`}
                 </strong>
                 <p className="gd-est-ready-sub">
-                  Enter your details once to view your section-wise 2026 calculation, savings, and
+                  Enter your details once to view your section-wise 2027 calculation, savings, and
                   final estimate.
                 </p>
               </div>
@@ -1474,7 +1474,7 @@ export function SmileCostEstimator() {
               <span className="gd-est-gate-icon" aria-hidden="true">
                 <Sparkles size={19} />
               </span>
-              <h3 id="gd-est-gate-modal-title">Get Your Exact 2026 Fee Estimate</h3>
+              <h3 id="gd-est-gate-modal-title">Get Your Exact 2027 Fee Estimate</h3>
               <p>
                 Enter your name, mobile number, and email to reveal your section-wise fee breakdown,
                 combo savings, and final total instantly.

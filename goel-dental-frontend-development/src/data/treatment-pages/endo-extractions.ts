@@ -40,7 +40,7 @@ export const ROOT_CANAL_SPEC: DedicatedTreatmentSpec = {
     },
   },
   quickAnswer: {
-    eyebrow: "QUICK ANSWER · 2026 SOUTH DELHI RCT FEES",
+    eyebrow: "QUICK ANSWER · 2027 SOUTH DELHI RCT FEES",
     question: "What is root canal treatment, and how much does RCT with a cap cost in Delhi?",
     answer: [
       "Root canal treatment (RCT) removes infected nerve tissue from inside a decayed or cracked tooth to save it from extraction. At Goel Dental in Malviya Nagar, South Delhi, MDS Endodontist Dr. Shikha Goel performs RCT starting at ",

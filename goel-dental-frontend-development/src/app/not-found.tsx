@@ -18,8 +18,8 @@ export default function NotFound() {
               We could not find that page.
             </h1>
             <p style={{ color: "var(--muted)", fontSize: 15 }}>
-              The page you followed may have moved to our updated 2026 treatment directory. Explore our treatments,
-              check 2026 fees, or book directly with our Malviya Nagar clinic.
+              The page you followed may have moved to our updated 2027 treatment directory. Explore our treatments,
+              check 2027 fees, or book directly with our Malviya Nagar clinic.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginTop: 8 }}>
               <Link href="/" className="button button-primary">

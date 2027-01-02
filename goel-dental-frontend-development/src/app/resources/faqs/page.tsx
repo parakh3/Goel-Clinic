@@ -9,7 +9,7 @@ import { getAllWebsiteFaqGroups } from "@/data/all-faqs";
 export const metadata: Metadata = {
   title: "All Dental FAQs | Costs, Recovery, Safety & Treatments | Goel Dental",
   description:
-    "Search every dentist-reviewed FAQ from across Goel Dental—covering cleanings, fillings, root canals, implants, veneers, Invisalign, braces, dentures, kids care & 2026 costs.",
+    "Search every dentist-reviewed FAQ from across Goel Dental—covering cleanings, fillings, root canals, implants, veneers, Invisalign, braces, dentures, kids care & 2027 costs.",
   alternates: { canonical: "/resources/faqs" },
 };
 
@@ -49,7 +49,7 @@ export default function AllFaqsPage() {
             </>
           }
           title={`All Dental FAQs in One Place (${totalCount}+)`}
-          lead="Instant answers across preventive care, root canals, implants, veneers, clear aligners, dentures, kids dentistry, and 2026 fees in Malviya Nagar, South Delhi."
+          lead="Instant answers across preventive care, root canals, implants, veneers, clear aligners, dentures, kids dentistry, and 2027 fees in Malviya Nagar, South Delhi."
           image={{
             src: "/images/clinic/tour-consultation.webp",
             alt: "Dentist-reviewed FAQ hub at Goel Dental Malviya Nagar",

@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     const email = sanitizeText(body.email, 120);
     const treatment =
       sanitizeText(body.treatment, 100) ||
-      (type === "quick_call" ? "Quick Callback Request" : type === "contact" ? "General Enquiry" : "2026 Fee Guide");
+      (type === "quick_call" ? "Quick Callback Request" : type === "contact" ? "General Enquiry" : "2027 Fee Guide");
     const notes = sanitizeText(body.message ?? body.notes, 400);
     const pagePath = sanitizeText(body.pagePath, 140);
     const utmSource = sanitizeText(body.utmSource, 60);

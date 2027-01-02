@@ -220,7 +220,7 @@ export function DentalBracesContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 SOUTH DELHI PRICING</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 SOUTH DELHI PRICING</span>
             <h2>How much do dental braces cost in South Delhi, and what is included?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, all-inclusive orthodontic braces start at{" "}
@@ -397,7 +397,7 @@ export function DentalBracesContent() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">TRANSPARENT 2026 PACKAGES</span>
+                <span className="eyebrow">TRANSPARENT 2027 PACKAGES</span>
                 <h2>Compare Metal, Ceramic &amp; Lingual Braces Costs in South Delhi</h2>
               </div>
             </div>

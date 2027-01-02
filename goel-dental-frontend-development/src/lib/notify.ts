@@ -12,7 +12,7 @@ function formatLeadTypeLabel(type: LeadRecord["type"]): string {
     case "video_consult":
       return "International / Video Pre-Consult";
     case "fee_guide":
-      return "2026 Fee Guide Unlock";
+      return "2027 Fee Guide Unlock";
     case "offer_unlock":
       return "Combo Offer Unlock";
     case "estimator_unlock":

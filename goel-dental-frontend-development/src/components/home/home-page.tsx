@@ -341,7 +341,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 6-Tab Treatment Cards (100% Synced With Locked 2026 Fees + Mobile Horizontal Scroll) */}
+        {/* 6-Tab Treatment Cards (100% Synced With Locked 2027 Fees + Mobile Horizontal Scroll) */}
         <section className="treatments-section section-pad" id="services">
           <div className="container">
             <RevealOnScroll>
@@ -349,7 +349,7 @@ export function HomePage() {
                 eyebrow="23 SPECIALIST TREATMENTS UNDER ONE ROOF"
                 title={
                   <>
-                    Specialist Treatments. <em>Transparent 2026 Fees.</em>
+                    Specialist Treatments. <em>Transparent 2027 Fees.</em>
                   </>
                 }
                 action={
@@ -363,7 +363,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Interactive 2026 Cost & Combo Estimator */}
+        {/* Interactive 2027 Cost & Combo Estimator */}
         <section className="section-pad">
           <div className="container">
             <RevealOnScroll>

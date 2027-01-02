@@ -81,7 +81,7 @@ export function SiteHeader() {
           </span>
           <div className="trust-strip-right">
             <Link href="/fees" className="trust-strip-link">
-              Get 2026 Fee Guide
+              Get 2027 Fee Guide
             </Link>
             <Link href="/emergency-dental-care" className="trust-strip-link">
               <ShieldCheck size={12} /> Emergency Care

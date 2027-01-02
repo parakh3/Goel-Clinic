@@ -159,7 +159,7 @@ export function KidsFillingsContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 PEDIATRIC FEES</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 PEDIATRIC FEES</span>
             <h2>How much do kids tooth fillings and dental sealants cost in South Delhi?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi,{" "}
@@ -278,7 +278,7 @@ export function KidsFillingsContent() {
           </div>
         </section>
 
-        {/* Block 5: Kids Filling Materials, Preventive Sealants & Transparent 2026 Fees */}
+        {/* Block 5: Kids Filling Materials, Preventive Sealants & Transparent 2027 Fees */}
         <section className="section-pad whitening-pricing">
           <div className="container">
             <div className="section-heading">
@@ -300,7 +300,7 @@ export function KidsFillingsContent() {
                     <th>Key Clinical Benefit</th>
                     <th>Best For</th>
                     <th>Duration</th>
-                    <th>2026 Fee (INR)</th>
+                    <th>2027 Fee (INR)</th>
                   </tr>
                 </thead>
                 <tbody>

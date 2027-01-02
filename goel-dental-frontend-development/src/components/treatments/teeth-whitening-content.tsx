@@ -149,7 +149,7 @@ export function TeethWhiteningContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 SOUTH DELHI PRICING</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 SOUTH DELHI PRICING</span>
             <h2>How much does professional teeth whitening cost in South Delhi?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, in-office teeth whitening costs ₹6,000 for Pola Office, ₹8,000 for Philips Dash, and ₹18,000 for Philips Zoom! LED Whitening (45–60 minutes). Pre-whitening scaling and desensitizing gels are billed separately, with up to ₹2,500 off EMS GBT + Whitening combos.
@@ -312,12 +312,12 @@ export function TeethWhiteningContent() {
           </div>
         </section>
 
-        {/* Block 5: Compare Whitening Systems, 2026 Fees & Gated Combo Offer */}
+        {/* Block 5: Compare Whitening Systems, 2027 Fees & Gated Combo Offer */}
         <section className="section-pad whitening-pricing">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">2026 FEES &amp; OPTIONS</span>
+                <span className="eyebrow">2027 FEES &amp; OPTIONS</span>
                 <h2>Teeth Whitening Cost in South Delhi: Pola Office vs. Philips Dash vs. Philips Zoom!</h2>
               </div>
             </div>

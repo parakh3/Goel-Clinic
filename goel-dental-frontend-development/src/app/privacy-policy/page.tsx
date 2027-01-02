@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             </>
           }
           title="Privacy Policy"
-          lead="Effective Date: December 2026 · Last Updated: December 2026"
+          lead="Effective Date: January 2027 · Last Updated: January 2027"
         />
 
         <section className="section-pad">
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong>Privilege Vouchers &amp; Custom Quote Requests:</strong> Details entered into our Interactive
-                  2026 Fee Estimator or Custom Quote form to generate treatment estimates and downloadable privilege
+                  2027 Fee Estimator or Custom Quote form to generate treatment estimates and downloadable privilege
                   vouchers.
                 </li>
                 <li>
@@ -177,7 +177,7 @@ export default function PrivacyPolicyPage() {
             <article className="gd-card">
               <h2>7. Medical Disclaimer</h2>
               <p>
-                Information published on <strong>goeldentalcare.com</strong>—including treatment guides, indicative 2026
+                Information published on <strong>goeldentalcare.com</strong>—including treatment guides, indicative 2027
                 fee ranges, and interactive fee estimator totals—is provided for general patient education and planning
                 purposes only. Every final diagnosis, treatment plan, and exact written fee is confirmed only after an
                 in-person clinical examination and diagnostic imaging by a qualified dentist at Goel Dental.

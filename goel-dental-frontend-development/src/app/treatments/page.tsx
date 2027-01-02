@@ -28,7 +28,7 @@ export default function TreatmentsListingPage() {
               <span className="eyebrow-dot" /> COMPLETE DENTAL CARE DIRECTORY
             </>
           }
-          title="Every treatment explained clearly, with published 2026 fees."
+          title="Every treatment explained clearly, with published 2027 fees."
           lead="Filter by clinical specialty or search below to review procedures, specialist leads, and upfront pricing—or explore our Advanced Dentistry studio."
           actions={
             <>
@@ -36,7 +36,7 @@ export default function TreatmentsListingPage() {
                 Explore Advanced Dentistry
               </Link>
               <Link href="/fees" className="button button-outline">
-                View 2026 Fee Guide
+                View 2027 Fee Guide
               </Link>
             </>
           }
@@ -51,7 +51,7 @@ export default function TreatmentsListingPage() {
         <ClinicCtaBanner
           eyebrow="NOT SURE WHICH TREATMENT FITS?"
           heading="Start with a specialist exam and written treatment roadmap."
-          secondaryLabel="View Full 2026 Fee Guide"
+          secondaryLabel="View Full 2027 Fee Guide"
           secondaryHref="/fees"
         />
       </main>

@@ -186,7 +186,7 @@ export default function TechnologyPage() {
               <em>can save your natural tooth?</em>
             </h2>
             <p>
-              Visit our Malviya Nagar studio for a detailed MDS consultation and written 2026
+              Visit our Malviya Nagar studio for a detailed MDS consultation and written 2027
               treatment plan—no outside scan runs or multi-week lab delays.
             </p>
             <p>
@@ -197,7 +197,7 @@ export default function TechnologyPage() {
                 Book Consultation <ArrowUpRight size={16} />
               </BookAppointmentButton>
               <Link href="/fees" className="button button-light">
-                View 2026 Fee Guide
+                View 2027 Fee Guide
               </Link>
               <a className="whitening-call-link" href={`tel:${CLINIC_INFO.phoneRaw}`}>
                 <Phone size={16} /> Call {CLINIC_INFO.phoneDisplay}

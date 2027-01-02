@@ -814,7 +814,7 @@ export const POST_AND_CORE_SPEC: DedicatedTreatmentSpec = {
     ],
   },
   pricing: {
-    eyebrow: "POST & CORE OPTIONS, BRANDS & TRANSPARENT 2026 FEE RANGE",
+    eyebrow: "POST & CORE OPTIONS, BRANDS & TRANSPARENT 2027 FEE RANGE",
     heading: "Fiber Post vs. Metal Post vs. Custom Cast Post & Fee in South Delhi",
     intro:
       "At Goel Dental, all major international post systems and brands are available, and fees stay within a clear, predictable range based on post design and visits required:",
@@ -824,7 +824,7 @@ export const POST_AND_CORE_SPEC: DedicatedTreatmentSpec = {
           "Post & Core Type",
           "Clinical Advantage & Best Use",
           "Visits Required",
-          "2026 Fee Range (Per Tooth)",
+          "2027 Fee Range (Per Tooth)",
         ],
         rows: [
           [

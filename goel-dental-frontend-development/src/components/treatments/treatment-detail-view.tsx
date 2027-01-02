@@ -272,14 +272,14 @@ export function TreatmentDetailView({ treatment }: { treatment: TreatmentItem })
                   <span className="eyebrow">TRANSPARENT PRICING</span>
                   <h3>Written Estimate Before Starting</h3>
                   <p>
-                    Estimated range: <strong>{treatment.priceLabel}</strong>. Unlock our full 2026 published fee schedule or claim clinic offers.
+                    Estimated range: <strong>{treatment.priceLabel}</strong>. Unlock our full 2027 published fee schedule or claim clinic offers.
                   </p>
                   <button
                     type="button"
                     className="button button-primary"
                     onClick={() => setOfferOpen(true)}
                   >
-                    Unlock 2026 Fee Guide <ArrowUpRight size={16} />
+                    Unlock 2027 Fee Guide <ArrowUpRight size={16} />
                   </button>
                 </div>
               </aside>

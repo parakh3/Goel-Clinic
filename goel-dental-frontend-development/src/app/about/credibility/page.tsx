@@ -39,7 +39,7 @@ const CREDENTIALS = [
     icon: BadgeCheck,
     stat: "100% Written",
     title: "Published Transparent Fees",
-    detail: "2026 fee schedule published openly, with a written cost estimate approved by you before starting any procedure.",
+    detail: "2027 fee schedule published openly, with a written cost estimate approved by you before starting any procedure.",
   },
 ];
 

@@ -37,7 +37,7 @@ export const DENTAL_IMPLANTS_SPEC: DedicatedTreatmentSpec = {
     },
   },
   quickAnswer: {
-    eyebrow: "QUICK ANSWER · 2026 SOUTH DELHI IMPLANT PRICING",
+    eyebrow: "QUICK ANSWER · 2027 SOUTH DELHI IMPLANT PRICING",
     question: "How much do dental implants cost in South Delhi, and how long does treatment take?",
     answer: [
       "At Goel Dental in Malviya Nagar, South Delhi, single dental implant fixtures cost ",
@@ -702,7 +702,7 @@ export const DENTAL_CROWNS_SPEC: DedicatedTreatmentSpec = {
     },
   },
   quickAnswer: {
-    eyebrow: "QUICK ANSWER · 2026 CROWN & TOOTH CAP FEES",
+    eyebrow: "QUICK ANSWER · 2027 CROWN & TOOTH CAP FEES",
     question: "How much does a dental crown or tooth cap cost in South Delhi?",
     answer: [
       "At Goel Dental in Malviya Nagar, South Delhi, tooth cap prices start at ",

@@ -53,7 +53,7 @@ export default function InternationalPatientsPage() {
                 <MessageCircle size={16} /> Quick Connect on WhatsApp
               </a>
               <Link href="/fees" className="button button-outline">
-                See Full 2026 Fee Guide
+                See Full 2027 Fee Guide
               </Link>
             </>
           }
@@ -118,7 +118,7 @@ export default function InternationalPatientsPage() {
                   <tr>
                     <th>Procedure</th>
                     <th>Typical US / UK / AU Fee</th>
-                    <th>Goel Dental Published 2026 Fee</th>
+                    <th>Goel Dental Published 2027 Fee</th>
                   </tr>
                 </thead>
                 <tbody>

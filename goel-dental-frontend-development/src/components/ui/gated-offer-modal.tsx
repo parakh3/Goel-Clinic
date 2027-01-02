@@ -130,7 +130,7 @@ export function GatedOfferModal({
         ? "the Scaling & Polishing Hygiene Offer (10% Off 1 Person / 15% Off 2 People)"
         : isWhitening
         ? "the Hygiene + Whitening Combo Offer"
-        : "the 2026 Fee Quote"
+        : "the 2027 Fee Quote"
     } for ${treatment}. My reference code is ${refCode}.`
   );
 
@@ -159,7 +159,7 @@ export function GatedOfferModal({
                 ? "HYGIENE & SCALING PRIVILEGE"
                 : isWhitening
                 ? "HYGIENE + WHITENING COMBO PRIVILEGE"
-                : "UNLOCK 2026 FEE GUIDE & QUOTE"}
+                : "UNLOCK 2027 FEE GUIDE & QUOTE"}
             </span>
             <h2 id="offer-modal-title">
               {isVeneers
@@ -181,7 +181,7 @@ export function GatedOfferModal({
                 ? "Enter your name and mobile number to reveal your solo (10% OFF) or duo (15% OFF) Scaling & Polishing voucher instantly."
                 : isWhitening
                 ? "Enter your name and mobile number to reveal our Hygiene + Whitening combo privileges instantly."
-                : "Share your name and mobile number to unlock our full published 2026 treatment fee table and clinic offer."}
+                : "Share your name and mobile number to unlock our full published 2027 treatment fee table and clinic offer."}
             </p>
             <form className="gd-modal-form" onSubmit={handleSubmit} noValidate>
               <div className="gd-honeypot" aria-hidden="true">
@@ -288,7 +288,7 @@ export function GatedOfferModal({
                       ? "Reveal 10%–15% Hygiene Offer"
                       : isWhitening
                       ? "Check Offer & Reveal Vouchers"
-                      : "Unlock 2026 Fee Guide"}{" "}
+                      : "Unlock 2027 Fee Guide"}{" "}
                     <ArrowUpRight size={16} />
                   </>
                 )}
@@ -367,7 +367,7 @@ export function GatedOfferModal({
                 Send Voucher on WhatsApp <ArrowUpRight size={16} />
               </a>
               <Link href="/fees" className="button button-outline" onClick={onClose}>
-                Full 2026 Fee Sheet
+                Full 2027 Fee Sheet
               </Link>
             </div>
           </div>

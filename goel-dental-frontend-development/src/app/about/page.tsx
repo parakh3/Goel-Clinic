@@ -458,7 +458,7 @@ export default function AboutPage() {
                 Book Consultation <ArrowUpRight size={16} />
               </BookAppointmentButton>
               <Link href="/fees" className="button button-light">
-                View 2026 Fee Guide
+                View 2027 Fee Guide
               </Link>
               <a
                 href={`${CLINIC_INFO.whatsappBase}?text=${encodeURIComponent(

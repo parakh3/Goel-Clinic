@@ -9,7 +9,7 @@ import { getAllWebsiteFaqGroups } from "@/data/all-faqs";
 export const metadata: Metadata = {
   title: "Patient Resources | All FAQs, Forms & Fee Guide | Goel Dental",
   description:
-    "Access every Goel Dental FAQ in one searchable hub, all appointment & callback forms, the 2026 fee guide, and emergency care guidance in Malviya Nagar, South Delhi.",
+    "Access every Goel Dental FAQ in one searchable hub, all appointment & callback forms, the 2027 fee guide, and emergency care guidance in Malviya Nagar, South Delhi.",
   alternates: { canonical: "/resources" },
 };
 
@@ -32,7 +32,7 @@ export default function ResourcesPage() {
             </>
           }
           title="Everything you need before your visit—in one place."
-          lead="Browse all dentist-reviewed FAQs from across the website, submit a quick callback or appointment form, review transparent 2026 fees, or reach urgent pain care."
+          lead="Browse all dentist-reviewed FAQs from across the website, submit a quick callback or appointment form, review transparent 2027 fees, or reach urgent pain care."
           image={{
             src: "/images/clinic/tour-consultation.webp",
             alt: "Goel Dental patient consultation lounge and resources hub",
@@ -69,7 +69,7 @@ export default function ResourcesPage() {
                 <span className="gd-strip-icon">
                   <BookOpen size={22} />
                 </span>
-                <h2>2026 Fee Guide</h2>
+                <h2>2027 Fee Guide</h2>
                 <p>Transparent published fee ranges for preventive, endodontic, cosmetic, implant, and orthodontic care.</p>
                 <span className="text-link">
                   View Fee Guide <ArrowUpRight size={15} />

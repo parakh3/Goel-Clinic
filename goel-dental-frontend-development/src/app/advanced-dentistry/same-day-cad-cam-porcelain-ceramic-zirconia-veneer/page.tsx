@@ -468,7 +468,7 @@ export default function SameDayCadCamVeneerPage() {
                   <tr>
                     <th>CAD/CAM Block Material</th>
                     <th>Best Clinical Indication</th>
-                    <th>2026 Fee</th>
+                    <th>2027 Fee</th>
                     <th>Timeline &amp; Warranty</th>
                   </tr>
                 </thead>

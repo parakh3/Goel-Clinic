@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     absolute: "Dental Crown & Tooth Cap Price in South Delhi | Goel Dental",
   },
   description:
-    "Get same-day CEREC Emax, 3M & Zirconia tooth caps in Malviya Nagar, South Delhi. Milled in 30 mins with a 10-year CAD/CAM warranty. Check 2026 cap prices.",
+    "Get same-day CEREC Emax, 3M & Zirconia tooth caps in Malviya Nagar, South Delhi. Milled in 30 mins with a 10-year CAD/CAM warranty. Check 2027 cap prices.",
   alternates: { canonical: "/treatments/dental-crowns" },
   openGraph: {
     title: "Dental Crown & Tooth Cap Price in South Delhi | Goel Dental",
     description:
-      "Get same-day CEREC Emax, 3M & Zirconia tooth caps in Malviya Nagar, South Delhi. Milled in 30 mins with a 10-year CAD/CAM warranty. Check 2026 cap prices.",
+      "Get same-day CEREC Emax, 3M & Zirconia tooth caps in Malviya Nagar, South Delhi. Milled in 30 mins with a 10-year CAD/CAM warranty. Check 2027 cap prices.",
     url: "https://www.goeldentalcare.com/treatments/dental-crowns",
   },
 };

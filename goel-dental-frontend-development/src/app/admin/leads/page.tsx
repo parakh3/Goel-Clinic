@@ -31,7 +31,7 @@ export default async function AdminLeadsPage() {
             </span>
             <h1 className="gd-subpage-h1">Patient Enquiries &amp; Appointments</h1>
             <p className="td-hero-lead">
-              View real-time appointment bookings, video pre-consultation requests, and 2026 fee guide unlocks from
+              View real-time appointment bookings, video pre-consultation requests, and 2027 fee guide unlocks from
               patients.
             </p>
           </div>

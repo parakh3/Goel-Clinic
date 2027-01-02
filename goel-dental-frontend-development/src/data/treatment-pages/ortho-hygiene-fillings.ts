@@ -932,7 +932,7 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
     },
   },
   quickAnswer: {
-    eyebrow: "QUICK ANSWER · 2026 SCALING & POLISHING FEES",
+    eyebrow: "QUICK ANSWER · 2027 SCALING & POLISHING FEES",
     question: "What is professional teeth cleaning and scaling, and how much does it cost in Delhi?",
     answer: [
       "Professional teeth cleaning (scaling and polishing) removes hardened tartar, bacterial plaque, and surface stains using gentle ultrasonic vibrations and prophylactic polishing. At Goel Dental in Malviya Nagar, South Delhi, treatment is completed in ",
@@ -989,7 +989,7 @@ export const TEETH_CLEANING_SPEC: DedicatedTreatmentSpec = {
     ],
   },
   pricing: {
-    eyebrow: "TRANSPARENT 2026 HYGIENE FEES · SOLO & DUO PRIVILEGE",
+    eyebrow: "TRANSPARENT 2027 HYGIENE FEES · SOLO & DUO PRIVILEGE",
     heading: "Compare Teeth Cleaning Options & Costs in South Delhi",
     intro: "Compare routine ultrasonic scaling & polishing with deep periodontal cleaning and root planing:",
     tables: [

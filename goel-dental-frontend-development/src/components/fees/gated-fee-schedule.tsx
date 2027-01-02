@@ -38,7 +38,7 @@ export function GatedFeeSchedule() {
     }
 
     if (!consent) {
-      setErrorMsg("Please accept the consent checkbox to unlock the 2026 fee sheet.");
+      setErrorMsg("Please accept the consent checkbox to unlock the 2027 fee sheet.");
       return;
     }
 
@@ -83,7 +83,7 @@ export function GatedFeeSchedule() {
   };
 
   const waText = encodeURIComponent(
-    `Hi Goel Dental, I unlocked the 2026 Fee Guide (${refCode}) for ${treatment}. Please send the clinic location & offer details.`
+    `Hi Goel Dental, I unlocked the 2027 Fee Guide (${refCode}) for ${treatment}. Please send the clinic location & offer details.`
   );
 
   return (
@@ -92,14 +92,14 @@ export function GatedFeeSchedule() {
         <div className="fee-gate-banner">
           <div style={{ maxWidth: 500 }}>
             <span className="eyebrow">
-              <Lock size={13} /> UNLOCK 2026 TREATMENT FEE LIST / GET INSTANT QUOTE
+              <Lock size={13} /> UNLOCK 2027 TREATMENT FEE LIST / GET INSTANT QUOTE
             </span>
             <h2 style={{ font: "700 clamp(24px, 3vw, 32px)/1.2 var(--heading)", margin: "10px 0 8px" }}>
-              See every exact 2026 fee &amp; combo offer immediately.
+              See every exact 2027 fee &amp; combo offer immediately.
             </h2>
             <p style={{ fontSize: 14, color: "#46596e" }}>
               Treatment descriptions remain visible below for clarity. Enter your name and 10-digit mobile number to
-              unlock all 2026 INR fee tables on screen right away plus receive your reference code.
+              unlock all 2027 INR fee tables on screen right away plus receive your reference code.
             </p>
           </div>
 
@@ -163,7 +163,7 @@ export function GatedFeeSchedule() {
                 onChange={(e) => setConsent(e.target.checked)}
                 required
               />
-              <span>I agree to receive my 2026 fee guide and clinic location via WhatsApp or phone.</span>
+              <span>I agree to receive my 2027 fee guide and clinic location via WhatsApp or phone.</span>
             </label>
             {errorMsg && (
               <p className="gd-form-error" role="alert">
@@ -177,7 +177,7 @@ export function GatedFeeSchedule() {
                 </>
               ) : (
                 <>
-                  Unlock 2026 Fees Now <ArrowUpRight size={16} />
+                  Unlock 2027 Fees Now <ArrowUpRight size={16} />
                 </>
               )}
             </button>
@@ -196,10 +196,10 @@ export function GatedFeeSchedule() {
           >
             <div>
               <span className="eyebrow">
-                <Unlock size={13} /> 2026 FEE GUIDE UNLOCKED · REF {refCode}
+                <Unlock size={13} /> 2027 FEE GUIDE UNLOCKED · REF {refCode}
               </span>
               <h2 style={{ font: "700 22px var(--heading)", margin: "6px 0 4px" }}>
-                Full 2026 fee schedule unlocked for {name}.
+                Full 2027 fee schedule unlocked for {name}.
               </h2>
               <p>
                 Save reference <strong>{refCode}</strong> to claim ₹2,500 OFF EMS GBT + Whitening or 10% OFF Implants
@@ -231,7 +231,7 @@ export function GatedFeeSchedule() {
                 <tr>
                   <th>Treatment / Diagnostic Item</th>
                   <th>Clinical Note</th>
-                  <th>2026 Published Fee (INR)</th>
+                  <th>2027 Published Fee (INR)</th>
                 </tr>
               </thead>
               <tbody>

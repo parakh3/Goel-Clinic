@@ -42,7 +42,7 @@ export function InternationalBanner() {
               <Video size={16} /> Book Video Pre-Consult <ArrowUpRight size={16} />
             </button>
             <a href="#fee-estimator" className="button intl-outline-light">
-              Compare 2026 USD/INR Fees <ArrowUpRight size={16} />
+              Compare 2027 USD/INR Fees <ArrowUpRight size={16} />
             </a>
           </div>
         </div>

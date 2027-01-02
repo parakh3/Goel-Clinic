@@ -310,12 +310,12 @@ export const RESOURCES_NAV_ITEMS: NavLinkItem[] = [
     keywords: "schedule visit slot booking appointment form",
   },
   {
-    label: "2026 Fee Estimator",
+    label: "2027 Fee Estimator",
     href: "/#fee-estimator",
     keywords: "calculator cost estimate quote price",
   },
   {
-    label: "2026 Fee Guide",
+    label: "2027 Fee Guide",
     href: "/fees",
     keywords: "cost pricing fee list rates",
   },
@@ -347,7 +347,7 @@ export const FOOTER_EXPLORE_LINKS: NavLinkItem[] = [
   { label: "All FAQs Hub", href: "/resources/faqs" },
   { label: "All Forms & Call Back", href: "/resources/forms" },
   { label: "International Patients", href: "/international-patients" },
-  { label: "2026 Fee Guide", href: "/fees" },
+  { label: "2027 Fee Guide", href: "/fees" },
   { label: "Contact Us", href: "/contact" },
 ];
 

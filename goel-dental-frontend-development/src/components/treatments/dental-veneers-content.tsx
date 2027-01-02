@@ -214,7 +214,7 @@ export function DentalVeneersContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 SOUTH DELHI PRICING</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 SOUTH DELHI PRICING</span>
             <h2>How much do dental veneers cost in South Delhi, and how fast are they placed?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, custom veneers cost{" "}
@@ -328,7 +328,7 @@ export function DentalVeneersContent() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">2026 VENEER OPTIONS &amp; WARRANTIES</span>
+                <span className="eyebrow">2027 VENEER OPTIONS &amp; WARRANTIES</span>
                 <h2>Dental Veneers Cost in South Delhi (Per Tooth, 2 Front Teeth &amp; Smile Packages)</h2>
               </div>
             </div>

@@ -144,7 +144,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
         ],
       },
       pricing: {
-        eyebrow: "CHAIRSIDE CEREC CROWN MATERIALS, 2026 FEE & 10-YEAR WARRANTY",
+        eyebrow: "CHAIRSIDE CEREC CROWN MATERIALS, 2027 FEE & 10-YEAR WARRANTY",
         heading: "Same-Day Ceramic & Zirconia Crown Options and Fee in South Delhi",
         intro:
           "Compare all three chairside CAD/CAM ceramic materials—each delivered in a single visit at one transparent ₹14,000 fee.",
@@ -156,7 +156,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
               "Material Strength & Aesthetics",
               "Best Clinical Indication",
               "Delivery Time",
-              "2026 Fee (Per Crown)",
+              "2027 Fee (Per Crown)",
             ],
             rows: [
               [
@@ -493,7 +493,7 @@ export const ADVANCED_CEREC_PAGES: Record<string, DedicatedAdvancedPageEntry> = 
         tables: [
           {
             title: "Chairside CEREC Bridge Material Options",
-            headers: ["Chairside CEREC Bridge Material", "Clinical Strength & Aesthetics", "Visits & Delivery", "2026 Per-Unit Fee"],
+            headers: ["Chairside CEREC Bridge Material", "Clinical Strength & Aesthetics", "Visits & Delivery", "2027 Per-Unit Fee"],
             rows: [
               [
                 { strong: "Emax® Multi-Layered Zirconia Bridge / CEREC" },

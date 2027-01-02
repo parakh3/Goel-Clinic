@@ -5,9 +5,9 @@ import { HeroBanner } from "@/components/ui/hero-banner";
 import { GatedFeeSchedule } from "@/components/fees/gated-fee-schedule";
 
 export const metadata: Metadata = {
-  title: "2026 Dental Treatment Fees & Price List in South Delhi | Goel Dental",
+  title: "2027 Dental Treatment Fees & Price List in South Delhi | Goel Dental",
   description:
-    "Unlock Goel Dental's transparent 2026 published price list for consultations, EMS GBT cleaning, root canals, CEREC crowns, dental implants, Invisalign, veneers & teeth whitening.",
+    "Unlock Goel Dental's transparent 2027 published price list for consultations, EMS GBT cleaning, root canals, CEREC crowns, dental implants, Invisalign, veneers & teeth whitening.",
   alternates: { canonical: "/fees" },
 };
 
@@ -19,11 +19,11 @@ export default function FeesPage() {
         <HeroBanner
           breadcrumbs={[
             { label: "Home", href: "/" },
-            { label: "2026 Fee Guide" },
+            { label: "2027 Fee Guide" },
           ]}
           eyebrow={
             <>
-              <span className="eyebrow-dot" /> TRANSPARENT 2026 CLINIC PRICING
+              <span className="eyebrow-dot" /> TRANSPARENT 2027 CLINIC PRICING
             </>
           }
           title="Published treatment fees—confirmed in writing before anything starts."

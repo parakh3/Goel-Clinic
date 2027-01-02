@@ -88,7 +88,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} ${fraunces.variable}`}>
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${manrope.variable} ${fraunces.variable}`}
+    >
       <body>
         {GTM_ID && (
           <noscript>

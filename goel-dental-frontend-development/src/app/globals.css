@@ -38,6 +38,16 @@ body {
   line-height: 1.6;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 [id] {
   scroll-margin-top: 112px;
 }
@@ -5496,7 +5506,7 @@ img {
   color: var(--ink);
 }
 
-/* Interactive 2026 Cost Estimator */
+/* Interactive 2027 Cost Estimator */
 .gd-estimator {
   background: #fff;
   border: 1px solid var(--line);
@@ -5928,7 +5938,7 @@ img {
 }
 
 /* ==========================================================================
-   2026 Production Enhancements: Address Ribbon, Trust Marquee, Mobile Scroll,
+   2027 Production Enhancements: Address Ribbon, Trust Marquee, Mobile Scroll,
    YouTube Facade, Direct Calendar Scheduler, Left AI Bubble & Quick Connect
    ========================================================================== */
 
@@ -9531,7 +9541,7 @@ img {
 
 
 /* ==========================================================================
-   Interactive 2026 Fee Estimator, Custom Quote Modal & Treatment Mini-Estimators
+   Interactive 2027 Fee Estimator, Custom Quote Modal & Treatment Mini-Estimators
    ========================================================================== */
 .gd-estimator-head .gd-currency-toggle {
   display: inline-flex;
@@ -10408,6 +10418,11 @@ img {
    ========================================================================== */
 .gd-rct-home-est {
   margin: 28px 0;
+}
+
+#rct-estimator {
+  /* Combined with html scroll-padding-top: 112px -> ~164px total clearance below 143-148px sticky header */
+  scroll-margin-top: 52px;
 }
 
 .gd-rct-home-est .gd-est-groups {

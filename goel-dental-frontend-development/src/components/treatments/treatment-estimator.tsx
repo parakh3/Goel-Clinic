@@ -232,7 +232,7 @@ function StandardTreatmentEstimator({
     <div className="gd-mini-est" aria-label={calc.title}>
       <div className="gd-mini-est-controls">
         <span className="eyebrow">
-          <Calculator size={13} /> INTERACTIVE 2026 MINI-ESTIMATOR
+          <Calculator size={13} /> INTERACTIVE 2027 MINI-ESTIMATOR
         </span>
         <h3>{calc.title}</h3>
         <p className="gd-mini-est-sub">{calc.subtitle}</p>
@@ -493,7 +493,7 @@ function StandardTreatmentEstimator({
         ) : (
           <div className="gd-mini-est-cta">
             <p className="gd-est-note">
-              Transparent 2026 estimate. Exact written fee confirmed after specialist examination.
+              Transparent 2027 estimate. Exact written fee confirmed after specialist examination.
             </p>
             <button
               type="button"

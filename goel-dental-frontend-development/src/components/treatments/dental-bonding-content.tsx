@@ -208,7 +208,7 @@ export function DentalBondingContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 SOUTH DELHI PRICING</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 SOUTH DELHI PRICING</span>
             <h2>How much does dental bonding cost in South Delhi, and how long does it take?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, chairside composite dental bonding costs{" "}

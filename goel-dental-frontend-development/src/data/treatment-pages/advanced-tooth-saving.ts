@@ -188,10 +188,10 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       pricing: {
-        eyebrow: "EMS GBT VS. ROUTINE SCALING & 2026 FEE TIERS",
-        heading: "EMS GBT Airflow vs. Routine Ultrasonic Scaling & 2026 Fees in South Delhi",
+        eyebrow: "EMS GBT VS. ROUTINE SCALING & 2027 FEE TIERS",
+        heading: "EMS GBT Airflow vs. Routine Ultrasonic Scaling & 2027 Fees in South Delhi",
         intro:
-          "Compare every comfort and safety factor between warm-water Swiss EMS GBT and traditional scaling, alongside our upfront 2026 individual, duo, and family packages.",
+          "Compare every comfort and safety factor between warm-water Swiss EMS GBT and traditional scaling, alongside our upfront 2027 individual, duo, and family packages.",
         tables: [
           {
             title: "Part 1: Clinical & Comfort Comparison",
@@ -225,10 +225,10 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             ],
           },
           {
-            title: "Part 2: Transparent 2026 EMS GBT Session & Group Fees",
+            title: "Part 2: Transparent 2027 EMS GBT Session & Group Fees",
             subtitle:
               "(Every session includes full-mouth EMS Airflow® + Piezon® scaling, with your ₹500 specialist consultation fee completely waived)",
-            headers: ["EMS GBT Package Tier", "Ideal For", "Session Duration", "2026 Fee (INR)"],
+            headers: ["EMS GBT Package Tier", "Ideal For", "Session Duration", "2027 Fee (INR)"],
             rows: [
               [
                 { strong: "Individual Swiss EMS GBT Session" },
@@ -539,10 +539,10 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       pricing: {
-        eyebrow: "NAKED-EYE RCT VS. 25× MICROSCOPIC RCT & 2026 FEES",
+        eyebrow: "NAKED-EYE RCT VS. 25× MICROSCOPIC RCT & 2027 FEES",
         heading: "Why 25× Microscopic Root Canal Outperforms Routine Naked-Eye RCT",
         intro:
-          "See how high-magnification endodontic protocols compare with standard root canals, plus our transparent 2026 fees in Malviya Nagar.",
+          "See how high-magnification endodontic protocols compare with standard root canals, plus our transparent 2027 fees in Malviya Nagar.",
         tables: [
           {
             title: "Part 1: Clinical & Longevity Comparison",
@@ -576,8 +576,8 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             ],
           },
           {
-            title: "Part 2: Transparent 2026 Microscopic Endodontic Fees",
-            headers: ["Microscopic Procedure Tier", "Typical Clinical Indication", "2026 Fee (INR)"],
+            title: "Part 2: Transparent 2027 Microscopic Endodontic Fees",
+            headers: ["Microscopic Procedure Tier", "Typical Clinical Indication", "2027 Fee (INR)"],
             rows: [
               [
                 { strong: "Primary Microscopic Root Canal (Front, Premolar or 4-Canal Molar)" },
@@ -860,7 +860,7 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       pricing: {
-        eyebrow: "SINGLE-SITTING RCT VS. TRADITIONAL MULTI-VISIT RCT + 2026 FEES",
+        eyebrow: "SINGLE-SITTING RCT VS. TRADITIONAL MULTI-VISIT RCT + 2027 FEES",
         heading: "Single-Sitting RCT vs. Traditional 3-Visit Root Canal",
         intro:
           "Zero extra 'fast-track' surcharge—our single-sitting root canal fee stays priced at par with routine multi-visit endodontist care.",
@@ -889,9 +889,9 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             ],
           },
           {
-            title: "Part 2: Transparent 2026 Single-Sitting Endodontic Fees",
+            title: "Part 2: Transparent 2027 Single-Sitting Endodontic Fees",
             subtitle: "(Zero extra fast-track markup—priced at par with standard endodontist RCT.)",
-            headers: ["Tooth Category", "Included Protocol", "2026 Fee (INR)"],
+            headers: ["Tooth Category", "Included Protocol", "2027 Fee (INR)"],
             rows: [
               [
                 { strong: "Single-Sitting Root Canal (Front Tooth / Premolar)" },
@@ -1158,10 +1158,10 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
         ],
       },
       pricing: {
-        eyebrow: "MICROSCOPIC VS. CONVENTIONAL FILLING & 2026 FEES",
+        eyebrow: "MICROSCOPIC VS. CONVENTIONAL FILLING & 2027 FEES",
         heading: "Microscopic Tooth Filling vs. Routine Dental Filling",
         intro: [
-          "Compare magnification precision and moisture control—and view transparent 2026 microscopic filling fees. (For routine shallow cavities, explore our standard ",
+          "Compare magnification precision and moisture control—and view transparent 2027 microscopic filling fees. (For routine shallow cavities, explore our standard ",
           { link: { label: "Tooth-Colored Fillings", href: "/treatments/tooth-colored-fillings" } },
           " starting at ₹1,200–₹1,500.)",
         ],
@@ -1188,8 +1188,8 @@ export const ADVANCED_TOOTH_SAVING_PAGES: Record<string, DedicatedAdvancedPageEn
             ],
           },
           {
-            title: "Part 2: 2026 Microscopic Filling Fees",
-            headers: ["Microscopic Restoration Tier", "Ideal Indication", "2026 Fee (INR)"],
+            title: "Part 2: 2027 Microscopic Filling Fees",
+            headers: ["Microscopic Restoration Tier", "Ideal Indication", "2027 Fee (INR)"],
             rows: [
               [
                 { strong: "Single-Surface Microscopic Composite Filling" },

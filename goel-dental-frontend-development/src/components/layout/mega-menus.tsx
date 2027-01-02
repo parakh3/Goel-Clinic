@@ -175,7 +175,7 @@ export function ResourcesMegaMenu() {
       imageAlt="Goel Dental patient resources, FAQs, and appointment forms"
       eyebrow="PATIENT RESOURCES"
       title="FAQs, Forms & Fees"
-      description="Browse every dentist-reviewed FAQ in one place, reach all booking & callback forms, or check our 2026 fee guide."
+      description="Browse every dentist-reviewed FAQ in one place, reach all booking & callback forms, or check our 2027 fee guide."
       viewAllHref="/resources"
       viewAllLabel="Open Resources Hub"
       secondaryHref="/resources/faqs"
@@ -205,14 +205,14 @@ export function TreatmentsMegaMenu() {
         </div>
         <span className="eyebrow">OUR TREATMENTS</span>
         <h3>Complete Dental Care</h3>
-        <p>Specialist dental treatments grouped cleanly across categories with transparent 2026 fees.</p>
+        <p>Specialist dental treatments grouped cleanly across categories with transparent 2027 fees.</p>
         <div className="mega-intro-links">
           <Link href="/treatments" className="mega-view-all" style={{ paddingLeft: 0 }}>
             <span>View All Treatments</span>
             <ArrowUpRight size={15} />
           </Link>
           <Link href="/fees" className="text-link" style={{ width: "fit-content" }}>
-            <Sparkles size={13} /> Unlock 2026 Fee Guide <ArrowUpRight size={14} />
+            <Sparkles size={13} /> Unlock 2027 Fee Guide <ArrowUpRight size={14} />
           </Link>
         </div>
       </div>

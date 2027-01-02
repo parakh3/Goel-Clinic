@@ -36,7 +36,7 @@ const CONCERN_CARDS: ConcernCard[] = [
     concernTitle: "“Will I be overcharged or pushed into extra treatments?”",
     solutionTitle: "Need-First Care & Upfront Written Fees",
     microCopy:
-      "We address the exact concern you came in for—never upselling unnecessary procedures. You receive a clear, itemized 2026 fee plan in writing before treatment begins and a summary of other dental issues if any.",
+      "We address the exact concern you came in for—never upselling unnecessary procedures. You receive a clear, itemized 2027 fee plan in writing before treatment begins and a summary of other dental issues if any.",
     iconKey: "pricing",
   },
   {

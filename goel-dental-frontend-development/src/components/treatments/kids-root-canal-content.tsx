@@ -144,7 +144,7 @@ export function KidsRootCanalContent() {
         {/* Block 2: 45-Word Quick Answer Box */}
         <section className="whitening-quick">
           <div className="container whitening-quick-box">
-            <span className="eyebrow">QUICK ANSWER · 2026 PEDIATRIC PULP FEES</span>
+            <span className="eyebrow">QUICK ANSWER · 2027 PEDIATRIC PULP FEES</span>
             <h2>How much does kids root canal and crown cost in South Delhi?</h2>
             <p>
               At Goel Dental in Malviya Nagar, South Delhi, <strong>kids root canal treatment (pulpotomy or pulpectomy) costs ₹4,000</strong>,
@@ -271,12 +271,12 @@ export function KidsRootCanalContent() {
           </div>
         </section>
 
-        {/* Block 5: Kids Root Canal & Pediatric Crown Cost Comparison (2026 Fees) */}
+        {/* Block 5: Kids Root Canal & Pediatric Crown Cost Comparison (2027 Fees) */}
         <section className="section-pad whitening-pricing">
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">TRANSPARENT 2026 PEDIATRIC FEES</span>
+                <span className="eyebrow">TRANSPARENT 2027 PEDIATRIC FEES</span>
                 <h2>Kids Root Canal &amp; Pediatric Crown Price Guide in South Delhi</h2>
               </div>
             </div>
@@ -295,7 +295,7 @@ export function KidsRootCanalContent() {
                     <th>Pediatric Endodontic Procedure</th>
                     <th>Clinical Indication</th>
                     <th>Visits</th>
-                    <th>2026 Fee (INR)</th>
+                    <th>2027 Fee (INR)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -335,7 +335,7 @@ export function KidsRootCanalContent() {
                     <th>Paediatric Crown Option</th>
                     <th>Appearance &amp; Clinical Advantage</th>
                     <th>Best For</th>
-                    <th>2026 Fee (INR)</th>
+                    <th>2027 Fee (INR)</th>
                   </tr>
                 </thead>
                 <tbody>

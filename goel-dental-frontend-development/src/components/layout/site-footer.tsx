@@ -115,7 +115,7 @@ export function SiteFooter() {
       </div>
 
       <div className="container footer-bottom">
-        <span>© 2026 Goel Dental. All rights reserved.</span>
+        <span>© 2027 Goel Dental. All rights reserved.</span>
         <div className="footer-bottom-links">
           <Link href="/about/credibility">QCI Certified</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>

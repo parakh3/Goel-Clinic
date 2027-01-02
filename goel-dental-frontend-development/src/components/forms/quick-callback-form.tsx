@@ -28,7 +28,7 @@ const TOPIC_OPTIONS = [
 
 const UTILITY_TOPICS = new Set([
   "all forms",
-  "2026 fee guide",
+  "2027 fee guide",
   "fees",
   "resources",
   "frequently asked questions",

@@ -208,11 +208,11 @@ export function RctCostEstimator() {
   const [gateError, setGateError] = useState("");
   const [gateBusy, setGateBusy] = useState(false);
   const [voucherCode, setVoucherCode] = useState<string>(() => {
-    if (typeof window === "undefined") return "GD-RCT-2026";
+    if (typeof window === "undefined") return "GD-RCT-2027";
     try {
-      return window.sessionStorage.getItem(VOUCHER_CODE_KEY) || "GD-RCT-2026";
+      return window.sessionStorage.getItem(VOUCHER_CODE_KEY) || "GD-RCT-2027";
     } catch {
-      return "GD-RCT-2026";
+      return "GD-RCT-2027";
     }
   });
   const loadedAtRef = useRef<number>(0);
@@ -414,13 +414,16 @@ export function RctCostEstimator() {
   };
 
   return (
-    <div className="gd-estimator gd-rct-home-est" id="rct-fee-estimator">
+    <div
+      id="rct-estimator"
+      className="gd-estimator gd-rct-home-est scroll-mt-24"
+    >
       <div className="gd-estimator-head">
         <div>
           <h3>Build your root canal &amp; crown estimate</h3>
           <p>
             Select your root canal type, optional crown, and tooth count below to view your
-            tailored 2026 fee summary and eligible privilege discounts.
+            tailored 2027 fee summary and eligible privilege discounts.
           </p>
         </div>
 
@@ -644,7 +647,7 @@ export function RctCostEstimator() {
                   {calc.cQty === 0 ? "1 Procedure Ready" : "RCT + Crown Plan Ready"}
                 </strong>
                 <p className="gd-est-ready-sub">
-                  Enter your details once to view your itemized 2026 fee range, privilege discount,
+                  Enter your details once to view your itemized 2027 fee range, privilege discount,
                   and downloadable voucher.
                 </p>
               </div>
@@ -842,7 +845,7 @@ export function RctCostEstimator() {
                 </span>
                 <h3 id="gd-rct-gate-modal-title">Get Your Exact RCT &amp; Crown Estimate</h3>
                 <p>
-                  Enter your name, mobile number, and email to reveal your itemized 2026 fee
+                  Enter your name, mobile number, and email to reveal your itemized 2027 fee
                   breakdown, savings tier, and 15-day privilege voucher instantly.
                 </p>
               </div>
